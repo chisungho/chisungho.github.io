@@ -1,6 +1,40 @@
 {
- "updated": "2026-11-29 00:10",
+ "updated": "2026-11-29 18:05",
  "items": [
+  {
+   "id": "p_1129_1740-p1",
+   "date": "2026-11-29 17:59",
+   "title": "증안펀드, 시총의 0.25%뿐이다",
+   "imgs": [
+    "info/img/p_1129_1740-p1/card1.webp",
+    "info/img/p_1129_1740-p1/card2.webp",
+    "info/img/p_1129_1740-p1/card3.webp",
+    "info/img/p_1129_1740-p1/card4.webp",
+    "info/img/p_1129_1740-p1/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "p_1128_1155-p1",
    "date": "2026-11-28 12:19",
@@ -984,40 +1018,6 @@
     {
      "label": "밴드 페이지",
      "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "p_1120_1200-p1",
-   "date": "2026-11-20 12:36",
-   "title": "사이드카 뜻, 올해만 59번째다",
-   "imgs": [
-    "info/img/p_1120_1200-p1/card1.webp",
-    "info/img/p_1120_1200-p1/card2.webp",
-    "info/img/p_1120_1200-p1/card3.webp",
-    "info/img/p_1120_1200-p1/card4.webp",
-    "info/img/p_1120_1200-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528/post/87"
-    },
-    {
-     "label": "유튜브 게시물",
-     "url": "https://www.youtube.com/post/UgkxO-kEu5hRSBDYjCcm0c8n6iuh09LvHBjr"
-    },
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
     }
    ]
   }
