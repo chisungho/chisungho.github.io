@@ -455,6 +455,12 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
       <p class="note" id="gbNote"></p>
     </div>
     <div class="card">
+      <h2>숨은 복 신살 풀이 <span class="sub">學堂 · 暗祿 · 金輿 · 紅艶 · 일간 기준</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">일간(나를 뜻하는 글자)을 기준으로 지지에서 찾는 네 가지 신살입니다. 배움·숨은 도움·좋은 인연·매력처럼 겉으로 크게 드러나지 않는 복을 보는 데 씁니다.</p>
+      <div id="hbBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="hbNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -854,6 +860,19 @@ function render(r){
    ].join('');
    const hit=[hg.length&&'괴강',hb.length&&'백호',hy.length&&'양인'].filter(Boolean);
    $('gbNote').innerHTML=(hit.length?`원국에 <b>${hit.join('·')}</b>이(가) 들어 있습니다. `:'원국에는 이 세 가지가 드러나 있지 않습니다. ')+'괴강에 壬戌·戊辰을 더하는 등 책마다 기준이 조금씩 다릅니다. 신살은 성향을 덧붙여 보는 참고 자료일 뿐 좋고 나쁨을 정해 두지 않으니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
+
+  // 숨은 복 신살 (학당귀인·암록·금여·홍염: 일간 기준 지지)
+  {const ZN={y:'년지',m:'월지',d:'일지',h:'시지'}, ks=['y','m','d'].concat(r.known&&P.h?['h']:[]), dg=P.d[0];
+   const T=[
+    ['학당귀인 · 學堂貴人',[11,6,2,9,2,9,5,0,8,3],'일간이 장생(長生)하는 자리로, 배움의 집이라는 뜻입니다. 공부를 오래 붙잡는 힘이 있고 가르치거나 연구하는 일과 잘 맞는다고 풀이합니다.'],
+    ['암록 · 暗祿',[11,10,8,7,8,7,5,4,2,1],'숨은 녹봉이라는 뜻으로, 어려울 때 뜻밖의 도움이나 숨은 후원이 따른다고 봅니다. 드러나지 않게 챙겨 주는 사람이 있다는 의미로 읽기도 합니다.'],
+    ['금여 · 金輿',[4,5,7,8,7,8,10,11,1,2],'금으로 꾸민 수레라는 뜻입니다. 생활이 안정되고 좋은 배우자·동료를 만난다고 보며, 일지나 시지에 있을 때 더 의미를 둡니다.'],
+    ['홍염살 · 紅艶殺',[6,6,2,7,4,4,10,9,0,8],'사람을 끄는 매력과 멋을 뜻합니다. 예전에는 이성 문제를 조심하라고 했지만, 요즘은 대인 관계·예술·서비스 일에서 장점으로 풀이합니다.']];
+   const box=(t,d,on)=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px${on?';border-color:#e11d48':''}"><b>${t}</b>${on?' <span class="mini" style="color:#e11d48">← 원국에 있음</span>':''}<div style="margin-top:4px;font-size:14px;line-height:1.6">${d}</div></div>`;
+   const hits=[];
+   $('hbBox').innerHTML=T.map(([t,tb,d])=>{const z=tb[dg], a=ks.filter(k=>P[k][1]===z);if(a.length)hits.push(t.split(' ')[0]);
+     return box(`${t} <span class="hz">${GAN[dg]}일간 → ${ZHI[z]}</span>`,d+(a.length?`<br><span class="mini">내 원국: ${a.map(k=>`${ZN[k]} <span class="hz">${ZHI[z]}</span>`).join(', ')}</span>`:'<br><span class="mini">내 원국에는 없습니다.</span>'),a.length);}).join('');
+   $('hbNote').innerHTML=(hits.length?`원국에 <b>${hits.join('·')}</b>이(가) 들어 있습니다. `:'원국에는 이 네 가지가 드러나 있지 않습니다. 대운·세운에서 해당 글자가 들어올 때 그 기운을 받는다고 봅니다. ')+'홍염살은 乙·戊 일간 등에서 책마다 기준이 조금 다르며, 여기서는 널리 쓰는 표를 따랐습니다. 신살은 성향을 덧붙여 보는 참고 자료일 뿐이니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
