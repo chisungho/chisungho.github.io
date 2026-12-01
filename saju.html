@@ -461,6 +461,12 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
       <p class="note" id="hbNote"></p>
     </div>
     <div class="card">
+      <h2>음양 균형 풀이 <span class="sub">陰陽 · 여덟 글자의 밝음과 그늘</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">사주 여덟 글자(시간을 모르면 여섯 글자)를 양(陽)과 음(陰)으로 나눠 어느 쪽으로 기울었는지 봅니다. 양은 드러내고 움직이는 기운, 음은 품고 다지는 기운입니다.</p>
+      <div id="yyBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="yyNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -873,6 +879,21 @@ function render(r){
    $('hbBox').innerHTML=T.map(([t,tb,d])=>{const z=tb[dg], a=ks.filter(k=>P[k][1]===z);if(a.length)hits.push(t.split(' ')[0]);
      return box(`${t} <span class="hz">${GAN[dg]}일간 → ${ZHI[z]}</span>`,d+(a.length?`<br><span class="mini">내 원국: ${a.map(k=>`${ZN[k]} <span class="hz">${ZHI[z]}</span>`).join(', ')}</span>`:'<br><span class="mini">내 원국에는 없습니다.</span>'),a.length);}).join('');
    $('hbNote').innerHTML=(hits.length?`원국에 <b>${hits.join('·')}</b>이(가) 들어 있습니다. `:'원국에는 이 네 가지가 드러나 있지 않습니다. 대운·세운에서 해당 글자가 들어올 때 그 기운을 받는다고 봅니다. ')+'홍염살은 乙·戊 일간 등에서 책마다 기준이 조금 다르며, 여기서는 널리 쓰는 표를 따랐습니다. 신살은 성향을 덧붙여 보는 참고 자료일 뿐이니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
+
+  // 음양 균형 (천간: 甲丙戊庚壬 양 / 지지: 子寅辰午申戌 양)
+  {const ZN={y:'년',m:'월',d:'일',h:'시'}, ks=['y','m','d'].concat(r.known&&P.h?['h']:[]);
+   let yg=0,yz=0;const cells=ks.map(k=>{const g=P[k][0],z=P[k][1],gy=g%2===0,zy=z%2===0;yg+=gy;yz+=zy;
+     return `<span style="display:inline-block;margin:0 10px 4px 0">${ZN[k]}주 <span class="hz">${GAN[g]}</span>${gy?'양':'음'} · <span class="hz">${ZHI[z]}</span>${zy?'양':'음'}</span>`;}).join('');
+   const n=ks.length*2, yang=yg+yz, yin=n-yang, pct=Math.round(yang/n*100);
+   const bar=`<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line)"><div style="width:${pct}%;background:#f59e0b"></div><div style="flex:1;background:#64748b"></div></div><div class="mini" style="margin-top:4px">양 ${yang}개 (${pct}%) · 음 ${yin}개 (${100-pct}%)</div>`;
+   let t,d;
+   if(yang>=n*0.75){t='양이 많이 기운 사주';d='밖으로 드러내고 먼저 움직이는 힘이 큽니다. 결단이 빠르고 활동적이지만, 쉬어 가며 속도를 조절하고 남의 말을 끝까지 듣는 습관이 균형을 잡아 준다고 봅니다.';}
+   else if(yang>n/2){t='양이 조금 많은 사주';d='적극성과 신중함이 섞여 있되, 앞으로 나서는 쪽이 조금 더 강합니다. 일을 벌이는 힘이 좋으니 마무리를 챙기면 좋다고 풀이합니다.';}
+   else if(yang===n/2){t='음양이 고르게 섞인 사주';d='드러냄과 품음이 반반이라 상황에 맞춰 태도를 바꾸는 유연함이 있다고 봅니다. 한쪽으로 치우치지 않아 무난하다는 뜻으로 읽습니다.';}
+   else if(yin>=n*0.75){t='음이 많이 기운 사주';d='안으로 생각을 다지고 차분히 준비하는 힘이 큽니다. 꼼꼼하고 깊이가 있지만, 때를 놓치지 않게 먼저 표현하고 움직여 보는 연습이 도움이 된다고 봅니다.';}
+   else {t='음이 조금 많은 사주';d='차분함이 바탕이고 필요할 때 나서는 힘도 있습니다. 준비가 충분할 때 한 걸음 먼저 내딛으면 좋다고 풀이합니다.';}
+   $('yyBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px">${bar}<div style="margin-top:8px"><b>${t}</b><div style="margin-top:4px;font-size:14px;line-height:1.6">${d}</div></div><div class="mini" style="margin-top:8px">${cells}</div><div class="mini">천간 양 ${yg}/${ks.length} · 지지 양 ${yz}/${ks.length} · 일간 <span class="hz">${GAN[P.d[0]]}</span>은(는) ${P.d[0]%2===0?'양':'음'} 일간입니다.</div></div>`;
+   $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
