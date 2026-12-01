@@ -10,7 +10,7 @@
   var A='https://script.google.com/macros/s/AKfycbx9Jf-wKeOwKCc7jlYqv27MAZrY_vBFdHXj-dIHYZJFzIGr4rzWRcH45ZbXDEAbWKbq/exec';
   var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul'}).format(new Date()).replace(/-/g,'');
   /* 2026-12-01: 봇·자동 브라우저(검색 로봇, 헤드리스, 자동화 도구)는 세지 않고 숫자만 읽는다 */
-  var ua=navigator.userAgent||'',bot=!!navigator.webdriver||/bot|crawl|spider|slurp|yeti|daumoa|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|phantom|selenium|puppeteer|playwright|python|curl|wget|httpclient|okhttp|java\//i.test(ua);
+  var ua=navigator.userAgent||'',bot=!!navigator.webdriver||/bot|crawl|spider|slurp|yeti|daumoa|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|phantom|selenium|puppeteer|playwright|python|curl|wget|httpclient|okhttp|java\/|claude\//i.test(ua);
   var seen=bot,last=null;try{seen=bot||localStorage.getItem('vc_day')===d;last=JSON.parse(localStorage.getItem('vc_last')||'null');}catch(e){}
   window.__vc={day:d,last:last,p:fetch(A+'?a=vc&op='+(seen?'get':'hit')).then(function(r){return r.json();}).then(function(j){
     if(j&&j.ok){try{localStorage.setItem('vc_last',JSON.stringify({day:j.day,today:j.today,total:j.total}));if(!seen)localStorage.setItem('vc_day',d);}catch(e){}}
