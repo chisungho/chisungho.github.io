@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-02 11:55",
+ "updated": "2026-12-02 17:43",
  "items": [
+  {
+   "id": "261202-s5-naver",
+   "date": "2026-12-02 17:27",
+   "title": "월세 세액공제, 올해부터 따로 사는 배우자도 받아요",
+   "imgs": [
+    "info/img/261202-s5-naver/card1.webp",
+    "info/img/261202-s5-naver/card2.webp",
+    "info/img/261202-s5-naver/card3.webp",
+    "info/img/261202-s5-naver/card4.webp",
+    "info/img/261202-s5-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261202-s3-naver",
    "date": "2026-12-02 11:49",
@@ -972,40 +1006,6 @@
     {
      "label": "유튜브 게시물",
      "url": "https://www.youtube.com/post/UgkxdFQNVYzbWyKFuGaNoGzS9OD-Q1KqUqTB"
-    },
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    }
-   ]
-  },
-  {
-   "id": "p_1122_0900-p1",
-   "date": "2026-11-22 09:31",
-   "title": "미국증시 휴장일, 사흘 반만 연다",
-   "imgs": [
-    "info/img/p_1122_0900-p1/card1.webp",
-    "info/img/p_1122_0900-p1/card2.webp",
-    "info/img/p_1122_0900-p1/card3.webp",
-    "info/img/p_1122_0900-p1/card4.webp",
-    "info/img/p_1122_0900-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528/post/91"
-    },
-    {
-     "label": "유튜브 게시물",
-     "url": "https://www.youtube.com/post/Ugkx6V7XnCsNoUZc7sQ2Rpdq6Ts1g9qXLTf-"
     },
     {
      "label": "인스타그램 채널",
