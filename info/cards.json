@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-02 17:43",
+ "updated": "2026-12-02 20:21",
  "items": [
+  {
+   "id": "261202-s6-naver",
+   "date": "2026-12-02 20:15",
+   "title": "주택담보대출 이자 소득공제, 한도 최대 2천만 원",
+   "imgs": [
+    "info/img/261202-s6-naver/card1.webp",
+    "info/img/261202-s6-naver/card2.webp",
+    "info/img/261202-s6-naver/card3.webp",
+    "info/img/261202-s6-naver/card4.webp",
+    "info/img/261202-s6-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261202-s5-naver",
    "date": "2026-12-02 17:27",
@@ -984,40 +1018,6 @@
     {
      "label": "밴드 페이지",
      "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "p_1122_1200-p1",
-   "date": "2026-11-22 12:35",
-   "title": "다음주 코스피 전망, 하단이 5천이다",
-   "imgs": [
-    "info/img/p_1122_1200-p1/card1.webp",
-    "info/img/p_1122_1200-p1/card2.webp",
-    "info/img/p_1122_1200-p1/card3.webp",
-    "info/img/p_1122_1200-p1/card4.webp",
-    "info/img/p_1122_1200-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528/post/92"
-    },
-    {
-     "label": "유튜브 게시물",
-     "url": "https://www.youtube.com/post/UgkxdFQNVYzbWyKFuGaNoGzS9OD-Q1KqUqTB"
-    },
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
     }
    ]
   }
