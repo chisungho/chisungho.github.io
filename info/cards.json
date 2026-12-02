@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-02 11:18",
+ "updated": "2026-12-02 11:38",
  "items": [
+  {
+   "id": "261202-s2-naver",
+   "date": "2026-12-02 11:33",
+   "title": "건강보험료 환급금, 3년 지나면 못 받는 이유와 조회법",
+   "imgs": [
+    "info/img/261202-s2-naver/card1.webp",
+    "info/img/261202-s2-naver/card2.webp",
+    "info/img/261202-s2-naver/card3.webp",
+    "info/img/261202-s2-naver/card4.webp",
+    "info/img/261202-s2-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261201-s5-naver",
    "date": "2026-12-02 11:10",
@@ -984,40 +1018,6 @@
     {
      "label": "틱톡 채널",
      "url": "https://www.tiktok.com/@hochi285"
-    }
-   ]
-  },
-  {
-   "id": "p_1121_2100-p1",
-   "date": "2026-11-21 21:32",
-   "title": "금시세, 고점보다 37% 내려왔다",
-   "imgs": [
-    "info/img/p_1121_2100-p1/card1.webp",
-    "info/img/p_1121_2100-p1/card2.webp",
-    "info/img/p_1121_2100-p1/card3.webp",
-    "info/img/p_1121_2100-p1/card4.webp",
-    "info/img/p_1121_2100-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "유튜브 게시물",
-     "url": "https://www.youtube.com/post/UgkxnbEsIKUv3-A7IiPp3Glq4jZBtZaIqltk"
-    },
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
     }
    ]
   }
