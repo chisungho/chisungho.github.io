@@ -467,6 +467,12 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
       <p class="note" id="yyNote"></p>
     </div>
     <div class="card">
+      <h2>모자란 오행 채우기 <span class="sub">五行 配屬 · 색·방향·숫자·계절</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">오행 분포에서 가장 적은 기운을 골라, 전통 오행 배속(색·방향·숫자·계절·맛)으로 생활 속에서 그 기운을 가까이하는 방법을 정리했습니다.</p>
+      <div id="fillBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="fillNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -893,6 +899,17 @@ function render(r){
    else if(yin>=n*0.75){t='음이 많이 기운 사주';d='안으로 생각을 다지고 차분히 준비하는 힘이 큽니다. 꼼꼼하고 깊이가 있지만, 때를 놓치지 않게 먼저 표현하고 움직여 보는 연습이 도움이 된다고 봅니다.';}
    else {t='음이 조금 많은 사주';d='차분함이 바탕이고 필요할 때 나서는 힘도 있습니다. 준비가 충분할 때 한 걸음 먼저 내딛으면 좋다고 풀이합니다.';}
    $('yyBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px">${bar}<div style="margin-top:8px"><b>${t}</b><div style="margin-top:4px;font-size:14px;line-height:1.6">${d}</div></div><div class="mini" style="margin-top:8px">${cells}</div><div class="mini">천간 양 ${yg}/${ks.length} · 지지 양 ${yz}/${ks.length} · 일간 <span class="hz">${GAN[P.d[0]]}</span>은(는) ${P.d[0]%2===0?'양':'음'} 일간입니다.</div></div>`;
+   {// 모자란 오행 채우기 (전통 오행 배속)
+    const PEI=[
+     {c:'초록·청색',dir:'동쪽',num:'3·8',sea:'봄',taste:'신맛',tip:'창가에 화분을 두고 아침 산책을 하며, 새 일을 시작할 때 계획표를 써 보는 습관이 목(木)의 뻗어 나가는 기운을 돕는다고 봅니다.'},
+     {c:'빨강·주황',dir:'남쪽',num:'2·7',sea:'여름',taste:'쓴맛',tip:'햇볕을 자주 쬐고 밝은 조명을 쓰며, 생각을 말과 글로 표현해 보는 것이 화(火)의 드러내는 기운을 채운다고 봅니다.'},
+     {c:'노랑·황토색',dir:'가운데',num:'5·10',sea:'환절기',taste:'단맛',tip:'식사·잠 시간을 일정하게 지키고 집 안을 정돈하는 것처럼 생활의 중심을 잡는 일이 토(土)의 받쳐 주는 기운을 돕는다고 봅니다.'},
+     {c:'흰색·은색',dir:'서쪽',num:'4·9',sea:'가을',taste:'매운맛',tip:'물건을 줄이고 마감 날짜를 정해 끊고 맺는 연습을 하는 것이 금(金)의 단단하게 거두는 기운을 채운다고 봅니다.'},
+     {c:'검정·남색',dir:'북쪽',num:'1·6',sea:'겨울',taste:'짠맛',tip:'물을 자주 마시고 잠을 충분히 자며, 하루를 돌아보는 짧은 기록을 남기는 것이 수(水)의 깊게 쌓는 기운을 돕는다고 봅니다.'}];
+    const mn=Math.min(...cnt), low=cnt.map((c,i)=>c===mn?i:-1).filter(i=>i>=0);
+    $('fillBox').innerHTML=low.map(i=>{const p=PEI[i];
+      return `<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="color:var(--${['wood','fire','earth','metal','water'][i]})">${ELH[i]} ${EL[i]}</b> <span class="mini">원국에 ${cnt[i]}개</span><div class="mini" style="margin-top:6px">색 <b>${p.c}</b> · 방향 <b>${p.dir}</b> · 숫자 <b>${p.num}</b> · 계절 <b>${p.sea}</b> · 맛 <b>${p.taste}</b></div><div style="margin-top:6px;font-size:14px;line-height:1.6">${p.tip}</div></div>`;}).join('');
+    $('fillNote').innerHTML=(low.length>1?`가장 적은 기운이 ${low.map(i=>EL[i]).join('·')} ${low.length}가지로 같아 모두 보여 드립니다. `:'')+'명리에서 실제로 필요한 기운(용신)은 일간의 강약·계절(조후)까지 함께 따져 정하므로, 가장 적은 오행이 곧 용신은 아닙니다. 색·숫자·방향은 전통 배속을 생활 습관에 빗댄 참고 자료이니 재미·참고용으로 봐 주세요.';}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
