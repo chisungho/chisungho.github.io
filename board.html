@@ -207,6 +207,7 @@ footer a{color:#67e8f9}
     var b=$('sendBtn');b.disabled=true;msg(pics.length?'사진과 함께 올리는 중... (몇 초 걸릴 수 있습니다)':'올리는 중...',true);
     post(o).then(function(j){b.disabled=false;
       if(!j.ok){msg(j.error||'올리지 못했습니다.');return;}
+      if(window.csTrack)csTrack('board_write');
       ['fTitle','fBody','fPw'].forEach(function(k){$(k).value='';});pics=[];drawPics();
       msg('글이 올라갔습니다. 고맙습니다!',true);
       load().then(function(){setTimeout(closeW,1200);if(j.id){var t=document.getElementById(j.id);if(t){t.classList.add('open');loadImgs(t);}}});
@@ -217,5 +218,6 @@ footer a{color:#67e8f9}
   load();
 })();
 </script>
+<script src="/track.js" data-k="board" defer></script>
 </body>
 </html>

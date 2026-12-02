@@ -495,7 +495,7 @@ function setMode(m){mode=m;$("mAuto").setAttribute("aria-pressed",m==="auto");$(
 $("mAuto").onclick=()=>setMode("auto"); $("mManual").onclick=()=>setMode("manual");
 let busy=false;
 $("go").onclick=async()=>{
-  if(busy) return; busy=true; $("go").disabled=true;
+  if(busy) return; busy=true; $("go").disabled=true; if(window.csTrack)csTrack("lotto_gen");
   try{
     if(LOCAL){ try{fromServer(await api("api/state"))}catch(e){} }
     const u=usage(); if(limitReached(u)){renderGames();return}
@@ -728,5 +728,6 @@ $("openFolder").onclick=()=>api("api/open",{}).catch(()=>toast("폴더를 열지
   }).catch(function(){});
 })();
 </script>
+<script src="/track.js" data-k="lotto" defer></script>
 </body>
 </html>

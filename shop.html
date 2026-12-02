@@ -180,5 +180,6 @@ footer a{color:#b45309}
 <script>
 fetch('/bg/wall.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v)document.documentElement.style.setProperty('--wall','url(/bg/wall.webp?v='+j.v+')')}).catch(function(){});
 </script>
+<script src="/track.js" data-k="shop" defer></script>
 </body>
 </html>

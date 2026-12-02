@@ -112,6 +112,8 @@ function doGet(e) {
     return out_({ ok: true, imgs: imgs_(p.id) });
   }
   if (a === 'vc') return out_(visit_(String((e.parameter || {}).op || 'get')));
+  if (a === 'ev') return out_(useHit_(String((e.parameter || {}).k || '')));
+  if (a === 'usage') return out_(useStats_());
   if (a === 'rates') {
     var r = loadRates_();
     return out_(r.ok ? r : { ok: false });
@@ -315,4 +317,40 @@ function visit_(op) {
     props.setProperties({ VC_DAY: day, VC_TODAY: String(r.today), VC_TOTAL: String(r.total), VC_HIST: JSON.stringify(kept) });
     return r;
   } finally { lock.releaseLock(); }
+}
+
+// ===== 항목별 사용 수 (2026-12-02): 어떤 도구를 많이 쓰는지 =====
+// 페이지(track.js)가 도구를 열 때·주요 버튼을 누를 때 a=ev&k=<항목>을 보낸다. 정해진 항목만 센다.
+// 날짜별 값은 스크립트 속성 'U_yyyyMMdd'(JSON {항목:수}), 누적은 'U_TOTAL'. 날짜별은 120일만 남긴다.
+var USE_KEYS = ['timer', 'fin', 'saju', 'dream', 'lotto', 'mbti', 'info', 'shop', 'board',
+  'lotto_gen', 'lotto_print', 'lotto_blank', 'board_write'];
+function useHit_(k) {
+  if (USE_KEYS.indexOf(k) < 0) return { ok: false };
+  var props = PropertiesService.getScriptProperties();
+  var day = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd');
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false, busy: true };
+  try {
+    var d = {}, t = {};
+    try { d = JSON.parse(props.getProperty('U_' + day) || '{}'); } catch (x) {}
+    try { t = JSON.parse(props.getProperty('U_TOTAL') || '{}'); } catch (x) {}
+    d[k] = (d[k] || 0) + 1; t[k] = (t[k] || 0) + 1;
+    var set = {}; set['U_' + day] = JSON.stringify(d); set.U_TOTAL = JSON.stringify(t);
+    props.setProperties(set);
+    if (d[k] === 1) { // 그날 처음일 때만 오래된 날짜 정리
+      var old = Utilities.formatDate(new Date(Date.now() - 120 * 864e5), 'Asia/Seoul', 'yyyyMMdd');
+      props.getKeys().forEach(function (key) { if (/^U_\d{8}$/.test(key) && key.slice(2) < old) props.deleteProperty(key); });
+    }
+    return { ok: true };
+  } finally { lock.releaseLock(); }
+}
+function useStats_() {
+  var all = PropertiesService.getScriptProperties().getProperties(), days = {}, total = {};
+  Object.keys(all).forEach(function (key) {
+    try {
+      if (/^U_\d{8}$/.test(key)) days[key.slice(2)] = JSON.parse(all[key]);
+      else if (key === 'U_TOTAL') total = JSON.parse(all[key]);
+    } catch (x) {}
+  });
+  return { ok: true, today: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd'), total: total, days: days };
 }

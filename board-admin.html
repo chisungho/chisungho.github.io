@@ -37,9 +37,27 @@ button:disabled{opacity:.5;cursor:default}
 .it .b{font-size:15px;white-space:pre-line;overflow-wrap:anywhere;color:#e2edf9}
 .it button{padding:6px 12px;font-size:13px;justify-self:start}
 .em{color:#9db7d0;text-align:center;padding:20px}
+.ub{display:grid;gap:8px}
+.ur{display:grid;grid-template-columns:22px 118px 1fr 64px;gap:8px;align-items:center;font-size:14px}
+.ur .n{color:#9db7d0;font-weight:800;text-align:right}.ur .l{font-weight:800}
+.ur .bar{height:14px;border-radius:99px;background:#1e3a5f;overflow:hidden}.ur .bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#6366f1);border-radius:99px}
+.ur .v{text-align:right;font-weight:800;color:#fde047}
+.uh{font-size:13px;font-weight:800;color:#67e8f9;margin-top:4px}
+@media(max-width:520px){.ur{grid-template-columns:18px 96px 1fr 52px;font-size:13px}}
 </style></head><body>
 <main class="app">
   <h1>게시판 관리<small>공개·비공개 게시글을 모두 보고 정리합니다 · <a href="/board" target="_blank">게시판 열기</a> · <a href="/admin">알림글 관리</a></small></h1>
+
+  <section class="card" id="useCard">
+    <h2>📊 항목별 사용 순위 <span class="help" id="useSum"></span></h2>
+    <div class="row" style="justify-content:space-between">
+      <div class="filt" id="useFilt"><button data-p="1">오늘</button><button data-p="7" class="on">최근 7일</button><button data-p="30">최근 30일</button><button data-p="0">전체</button></div>
+      <button class="s" id="useReload">새로고침</button>
+    </div>
+    <div class="uh">도구를 연 횟수</div><div class="ub" id="useOpen"><p class="em">불러오는 중...</p></div>
+    <div class="uh">주요 버튼을 누른 횟수</div><div class="ub" id="useAct"></div>
+    <p class="help">2026-12-02부터 셉니다. 도구 페이지를 한 번 열 때 1번, 버튼은 누를 때마다 1번이며, 검색 로봇·자동 브라우저는 빼고 셉니다. 개인정보는 모으지 않습니다.</p>
+  </section>
 
   <section class="card" id="conn">
     <h2>관리자 연결</h2>
@@ -106,5 +124,29 @@ $('discBtn').onclick=function(){try{localStorage.removeItem('csh_gh_tok');}catch
 seen=getSeen();
 if(tok()){$('tokBox').style.display='none';msg($('connMsg'),'이 브라우저는 관리자 연결이 되어 있습니다.',true);}
 load();
+</script>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbx9Jf-wKeOwKCc7jlYqv27MAZrY_vBFdHXj-dIHYZJFzIGr4rzWRcH45ZbXDEAbWKbq/exec';
+var OPEN={timer:'타임워치',fin:'은행금리비교',saju:'사주팔자',dream:'꿈해몽',lotto:'로또번호',mbti:'MBTI-128',info:'좋은 정보',shop:'상품 쇼핑',board:'게시판'};
+var ACT={lotto_gen:'로또 번호 생성',lotto_print:'로또 용지 인쇄',lotto_blank:'빈 용지 인쇄',board_write:'게시판 글쓰기'};
+var D=null,P=7;
+function sum(){var t={};if(!D)return t;
+  if(!P){return D.total||{};}
+  var keys=Object.keys(D.days||{}).sort().reverse(),y=+D.today.slice(0,4),m=+D.today.slice(4,6)-1,d=+D.today.slice(6,8);
+  var from=new Date(Date.UTC(y,m,d-(P-1))).toISOString().slice(0,10).replace(/-/g,'');
+  keys.forEach(function(k){if(k>=from&&k<=D.today){var o=D.days[k];for(var x in o)t[x]=(t[x]||0)+o[x];}});return t;}
+function draw(el,names,t){var rows=Object.keys(names).map(function(k){return[k,t[k]||0]}).sort(function(a,b){return b[1]-a[1]});
+  var mx=Math.max(1,rows[0]?rows[0][1]:1);
+  el.innerHTML=rows.map(function(r,i){return'<div class="ur"><span class="n">'+(i+1)+'</span><span class="l">'+names[r[0]]+'</span><span class="bar"><i style="width:'+(r[1]/mx*100)+'%"></i></span><span class="v">'+r[1].toLocaleString()+'회</span></div>'}).join('');}
+function render(){var t=sum(),n=0;for(var k in OPEN)n+=t[k]||0;
+  draw(document.getElementById('useOpen'),OPEN,t);draw(document.getElementById('useAct'),ACT,t);
+  document.getElementById('useSum').textContent='도구 열기 합계 '+n.toLocaleString()+'회';}
+function load(){document.getElementById('useOpen').innerHTML='<p class="em">불러오는 중...</p>';
+  fetch(API+'?a=usage&t='+Date.now()).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw 0;D=j;render();})
+  .catch(function(){document.getElementById('useOpen').innerHTML='<p class="em">사용 기록을 불러오지 못했습니다.</p>';});}
+document.querySelectorAll('#useFilt button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#useFilt button').forEach(function(x){x.classList.toggle('on',x===b)});P=+b.dataset.p;render();};});
+document.getElementById('useReload').onclick=load;load();
+})();
 </script>
 </body></html>

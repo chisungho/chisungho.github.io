@@ -194,8 +194,8 @@
 
   function setGames(list){games=(list||[]).filter(function(a){return a&&a.length===6}).map(function(a){return a.slice().sort(function(x,y){return x-y})})}
   window.LottoPrint={
-  print:function(list,o){setGames(list);if(o&&o.form)printForms(games);else printSlips()},
-  blank:function(){printForms([])},
+  print:function(list,o){if(window.csTrack)csTrack('lotto_print');setGames(list);if(o&&o.form)printForms(games);else printSlips()},
+  blank:function(){if(window.csTrack)csTrack('lotto_blank');printForms([])},
   preview:function(el,list){setGames(list);el.innerHTML=games.length?previewHTML(games):''},
   settings:function(){games=[];$('lpSlip').parentNode.hidden=true;$('lpSum').innerHTML='용지 칸 위치 맞추기 · 시험 인쇄';fill();$('lpSet').open=true;prevFocus=document.activeElement;dlg.hidden=false;document.documentElement.style.overflow='hidden';$('lpClose').focus()},
   onchange:null,
