@@ -473,6 +473,12 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
       <p class="note" id="fillNote"></p>
     </div>
     <div class="card">
+      <h2>일주 동물·색 풀이 <span class="sub">日柱 · 천간 색 + 지지 동물</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">태어난 날의 기둥(일주)을 천간의 색과 지지의 동물로 바꿔 부르는 풀이입니다. 흔히 "갑자일주는 푸른 쥐"처럼 말하는 방식으로, 나를 가장 직접 나타내는 기둥이라 많이 찾습니다.</p>
+      <div id="ijBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="ijNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -910,6 +916,28 @@ function render(r){
     $('fillBox').innerHTML=low.map(i=>{const p=PEI[i];
       return `<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="color:var(--${['wood','fire','earth','metal','water'][i]})">${ELH[i]} ${EL[i]}</b> <span class="mini">원국에 ${cnt[i]}개</span><div class="mini" style="margin-top:6px">색 <b>${p.c}</b> · 방향 <b>${p.dir}</b> · 숫자 <b>${p.num}</b> · 계절 <b>${p.sea}</b> · 맛 <b>${p.taste}</b></div><div style="margin-top:6px;font-size:14px;line-height:1.6">${p.tip}</div></div>`;}).join('');
     $('fillNote').innerHTML=(low.length>1?`가장 적은 기운이 ${low.map(i=>EL[i]).join('·')} ${low.length}가지로 같아 모두 보여 드립니다. `:'')+'명리에서 실제로 필요한 기운(용신)은 일간의 강약·계절(조후)까지 함께 따져 정하므로, 가장 적은 오행이 곧 용신은 아닙니다. 색·숫자·방향은 전통 배속을 생활 습관에 빗댄 참고 자료이니 재미·참고용으로 봐 주세요.';}
+   {// 일주 동물·색 풀이
+    const TN=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+    const CL=[['푸른','청색','나무가 자라듯 뻗어 나가려는 마음이 바탕에 있어, 새로 시작하고 키워 가는 일에 힘이 납니다.'],
+      ['붉은','적색','불처럼 밝게 드러내려는 성향이라, 표정과 말에 마음이 잘 묻어나고 분위기를 띄우는 편입니다.'],
+      ['누런(황금)','황색','땅처럼 가운데서 받쳐 주는 성향이라, 사람 사이를 잇고 일을 묵묵히 끝까지 챙기는 편입니다.'],
+      ['흰','백색','쇠처럼 맺고 끊는 성향이라, 옳고 그름을 분명히 하고 정리·마무리에 강한 편입니다.'],
+      ['검은','흑색','물처럼 깊이 생각하고 흐름을 읽는 성향이라, 겉보다 속이 넓고 적응이 빠른 편입니다.']];
+    const AN=['부지런하고 눈치가 빨라 작은 기회도 놓치지 않습니다. 모아 두고 아끼는 살림 감각이 좋다고 봅니다.',
+      '느리지만 한번 정한 일은 끝까지 해내는 끈기가 있습니다. 믿음직해 오래 가는 관계를 만든다고 풀이합니다.',
+      '앞장서는 용기와 자존심이 강합니다. 큰 판에서 힘을 쓰지만 혼자 다 지려는 마음은 덜어 내면 좋습니다.',
+      '부드럽고 섬세해 사람을 편하게 해 줍니다. 감각이 좋아 꾸미고 다듬는 일에 재주가 있다고 봅니다.',
+      '꿈이 크고 변화를 잘 일으킵니다. 이상이 높아 목표를 크게 잡는 만큼 차근차근 나눠 가면 좋습니다.',
+      '생각이 깊고 판단이 빠릅니다. 조용히 지켜보다가 때를 잡는 지혜가 있다고 풀이합니다.',
+      '활달하고 움직임이 많아 한곳에 머물기보다 넓게 다니며 일을 벌입니다. 열정이 큰 만큼 쉬는 때도 챙기세요.',
+      '온순하고 정이 많아 주변을 잘 돌봅니다. 남을 먼저 생각하는 마음이 크니 내 몫도 챙기면 좋습니다.',
+      '재치 있고 손재주가 좋아 무엇이든 빨리 배웁니다. 여러 일을 동시에 하기보다 하나를 깊게 파면 더 빛납니다.',
+      '꼼꼼하고 깔끔해 정해진 시간과 약속을 잘 지킵니다. 기준이 분명해 맡긴 일을 정확하게 해낸다고 봅니다.',
+      '의리가 있고 한번 믿은 사람을 끝까지 지킵니다. 경계심이 있어 처음엔 조심스럽지만 가까워지면 든든합니다.',
+      '마음이 넉넉하고 복을 나누는 성향입니다. 사람을 잘 믿는 만큼 큰 결정은 한 번 더 따져 보면 좋습니다.'];
+    const g=P.d[0], z=P.d[1], c=CL[GEL[g]];
+    $('ijBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="font-size:17px">${c[0]} ${TN[z]}</b> <span class="mini">${GK[g]}${ZK[z]}일주 <span class="hz">${GAN[g]}${ZHI[z]}</span> · ${c[1]}(${EL[GEL[g]]}) + ${TN[z]}(${ZHI[z]})</span><div style="margin-top:6px;font-size:14px;line-height:1.6"><b>색 ${c[0]}</b> — ${c[2]}</div><div style="margin-top:4px;font-size:14px;line-height:1.6"><b>동물 ${TN[z]}</b> — ${AN[z]}</div></div>`;
+    $('ijNote').innerHTML='띠(태어난 해의 동물)와 일주 동물은 다릅니다. 띠는 바깥에서 보이는 나, 일주는 나 자신과 가까운 사람(배우자 자리)을 본다고 풀이합니다. 동물·색 성향은 전통 상징을 쉽게 풀어 쓴 참고 자료이니 재미·참고용으로 봐 주세요.';}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
