@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-03 09:40",
+ "updated": "2026-12-03 11:21",
  "items": [
+  {
+   "id": "261203-s3-naver",
+   "date": "2026-12-03 11:19",
+   "title": "연말정산 일괄제공 동의, 1월 19일까지 하세요",
+   "imgs": [
+    "info/img/261203-s3-naver/card1.webp",
+    "info/img/261203-s3-naver/card2.webp",
+    "info/img/261203-s3-naver/card3.webp",
+    "info/img/261203-s3-naver/card4.webp",
+    "info/img/261203-s3-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261203-s2-naver",
    "date": "2026-12-03 09:23",
@@ -984,40 +1018,6 @@
     {
      "label": "틱톡 채널",
      "url": "https://www.tiktok.com/@hochi285"
-    }
-   ]
-  },
-  {
-   "id": "p_1122_2100-p1",
-   "date": "2026-11-22 21:27",
-   "title": "정기예금 금리, 4%대가 158개다",
-   "imgs": [
-    "info/img/p_1122_2100-p1/card1.webp",
-    "info/img/p_1122_2100-p1/card2.webp",
-    "info/img/p_1122_2100-p1/card3.webp",
-    "info/img/p_1122_2100-p1/card4.webp",
-    "info/img/p_1122_2100-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
     }
    ]
   }
