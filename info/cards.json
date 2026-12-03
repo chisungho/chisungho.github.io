@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-03 07:27",
+ "updated": "2026-12-03 09:40",
  "items": [
+  {
+   "id": "261203-s2-naver",
+   "date": "2026-12-03 09:23",
+   "title": "실업급여 하한액 68,480원, 상한액 넘는 이유",
+   "imgs": [
+    "info/img/261203-s2-naver/card1.webp",
+    "info/img/261203-s2-naver/card2.webp",
+    "info/img/261203-s2-naver/card3.webp",
+    "info/img/261203-s2-naver/card4.webp",
+    "info/img/261203-s2-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261203-s1-naver",
    "date": "2026-12-03 07:22",
@@ -984,40 +1018,6 @@
     {
      "label": "밴드 페이지",
      "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "p_1122_1800-p1",
-   "date": "2026-11-22 18:34",
-   "title": "휘발유가격, 27주 내려도 0.4원이다",
-   "imgs": [
-    "info/img/p_1122_1800-p1/card1.webp",
-    "info/img/p_1122_1800-p1/card2.webp",
-    "info/img/p_1122_1800-p1/card3.webp",
-    "info/img/p_1122_1800-p1/card4.webp",
-    "info/img/p_1122_1800-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528/post/93"
-    },
-    {
-     "label": "유튜브 게시물",
-     "url": "https://www.youtube.com/post/Ugkx4GAypYRZ5Q8bjP5s4kTMeOzEbsAlnXYL"
-    },
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
     }
    ]
   }
