@@ -244,7 +244,7 @@ input[type=number],input[type=time],input[type=date],input[type=text],select{bac
 .fth b{font-weight:800}
 .fn{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#fff;font-size:12.5px;font-weight:800}
 .fhint{margin:0;font-size:12px;color:#64748b}
-.ft .seg{display:flex;width:100%}.ft .seg label{flex:1;text-align:center}.ft .seg span{padding:9px 6px}
+.ft .seg{display:flex;width:auto}.ft .seg label{flex:1;text-align:center}.ft .seg span{padding:9px 6px}
 .fchk{margin-left:auto;min-height:24px;font-size:13px}
 .fdate{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
 .ftime{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.ftime .field{flex:1 1 140px}
@@ -260,6 +260,27 @@ details.ft{border-top:1px solid rgba(15,23,42,.09);padding-top:12px}
 .fsum span{font-size:12.5px;font-weight:700;color:#0e4a5a;background:#fff;border:1px solid rgba(14,116,144,.2);border-radius:99px;padding:3px 10px}
 .fgo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fgo .btn{min-width:150px}
 @media (max-width:620px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-d,.ft-t,.ft-o{grid-column:1/-1;grid-row:auto}.fgo,.fgo .btn{width:100%}}
+
+/* 입력 타일 v2: 항목마다 색 띠·제목 줄·뚜렷한 테두리 (2026-12-04) */
+.fgrid{gap:12px}
+.ft{--c:#0ea5e9;--cb:#f0f9ff;border:1.5px solid #cbd5e1;border-top:4px solid var(--c);border-radius:14px;padding:0 0 14px;gap:10px;overflow:hidden;box-shadow:0 6px 16px -12px rgba(15,23,42,.45)}
+.ft-g{--c:#0ea5e9;--cb:#f0f9ff}.ft-c{--c:#6366f1;--cb:#eef2ff}.ft-d{--c:#16a34a;--cb:#f0fdf4}.ft-t{--c:#f59e0b;--cb:#fffbeb}.ft-o{--c:#64748b;--cb:#f8fafc}
+.ft>.fth{background:var(--cb);border-bottom:1.5px solid #e2e8f0;padding:10px 14px;margin:0}
+.ft>:not(.fth){margin-inline:14px}
+.ft .fn{background:var(--c);border-radius:50%}
+.ft:focus-within{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.ft input[type=number],.ft input[type=time],.ft select{border:1.5px solid #cbd5e1;background:#fff}
+.ft input:focus,.ft select:focus{border-color:var(--c);outline:none}
+.ft .seg{border:1.5px solid #cbd5e1}
+.ft .seg input:checked+span{background:var(--c)}
+.ft .seg label+label span{border-left:1.5px solid #cbd5e1}
+.ft-o summary.fth{border-bottom:0}.ft-o[open] summary.fth{border-bottom:1.5px solid #e2e8f0}
+details.ft{border-top:4px solid var(--c);padding-top:0}
+.ft-o:not([open]){padding-bottom:0}
+.ft-s{--c:#0e7490;border:1.5px solid #67e8f9;border-top:1.5px solid #67e8f9;padding:12px 14px;overflow:visible}
+.ft-s>*{margin-inline:0!important}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px}
+.fhead .mini{margin:0}
 /* ── 명조서: 닥나무 한지(섬유·티·얼룩·찢긴 가장자리) 위 '사주 종합분석표' ── */
 .mz{--hj:#ece2c8;--mk:#1f1812;--mk2:#5a4935;--zhu:#9e2a1c;--zl:rgba(158,42,28,.30);position:relative;color:var(--mk);font-family:var(--f-display);padding:18px 14px;isolation:isolate}
 .mz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;filter:url(#deckle) drop-shadow(0 14px 22px rgba(70,40,10,.28));
