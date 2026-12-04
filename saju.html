@@ -346,7 +346,7 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
   <div hidden><div class="people" id="people"></div><input id="pname" type="text"><button type="button" id="saveBtn">저장</button></div>
 
   <section class="card">
-    <div class="fhead"><h2>사주 정보 입력</h2><p class="mini">①~⑤를 차례로 채우고 <b>사주 보기</b>를 누르세요. 입력한 값은 이 기기에 기억됩니다.</p></div>
+    <div class="fhead"><h2>사주 정보 입력</h2><p class="mini">①~⑤를 차례로 채우고 <b>사주 보기</b>를 누르세요. 사주를 보면 입력칸은 새로 쓸 수 있게 비워집니다.</p></div>
     <form id="f" novalidate>
       <div class="fgrid">
         <div class="ft ft-g"><div class="fth"><span class="fn">1</span><b>성별</b></div>
@@ -365,9 +365,9 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
 
         <div class="ft ft-d"><div class="fth"><span class="fn">3</span><b>생년월일</b><label class="check fchk" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달</label></div>
           <div class="fdate">
-            <div class="field"><label for="y">년</label><input id="y" type="number" inputmode="numeric" min="1900" max="2050" value="1990"></div>
-            <div class="field"><label for="m">월</label><input id="m" type="number" inputmode="numeric" min="1" max="12" value="5"></div>
-            <div class="field"><label for="d">일</label><input id="d" type="number" inputmode="numeric" min="1" max="31" value="15"></div>
+            <div class="field"><label for="y">년</label><input id="y" type="number" inputmode="numeric" min="1900" max="2050" value="1990" placeholder="예: 1990"></div>
+            <div class="field"><label for="m">월</label><input id="m" type="number" inputmode="numeric" min="1" max="12" value="5" placeholder="1~12"></div>
+            <div class="field"><label for="d">일</label><input id="d" type="number" inputmode="numeric" min="1" max="31" value="15" placeholder="1~31"></div>
           </div>
           <p class="fhint">1900~2050년</p></div>
 
@@ -713,8 +713,11 @@ function syncMode(){const lunar=$('cal-l').checked;setTimeout(()=>{try{fsum()}ca
   $('leapWrap').hidden=!lunar;$('lunarTime').hidden=!lunar;$('solarTime').hidden=lunar;$('dstWrap').hidden=lunar;
   $('t').disabled=$('tUnknown').checked;}
 ['cal-s','cal-l','tUnknown'].forEach(id=>$(id).addEventListener('change',syncMode));
-function fsum(){const lunar=$('cal-l').checked,t=lunar?($('sj').value==='unk'?'시간 모름':$('sj').selectedOptions[0].text.split(' (')[0]):($('tUnknown').checked?'시간 모름':($('t').value||'시각 미입력'));
-  $('fsum').innerHTML=[$('g-f').checked?'여자':'남자',(lunar?'음력':'양력')+($('leap').checked&&lunar?' 윤달':''),`${$('y').value||'?'}년 ${$('m').value||'?'}월 ${$('d').value||'?'}일`,t].map(x=>`<span>${esc(x)}</span>`).join('');}
+function clearForm(){$('g-m').checked=true;$('cal-s').checked=true;$('leap').checked=false;$('tUnknown').checked=false;
+  ['y','m','d','t'].forEach(id=>$(id).value='');$('sj').value='6';$('lon').value='126.98';$('sect').value='1';$('dst').checked=true;
+  const o=document.querySelector('.ft-o');if(o)o.open=false;syncMode();fsum();}
+function fsum(){const lunar=$('cal-l').checked,t=lunar?($('sj').value==='unk'?'시간 모름':$('sj').selectedOptions[0].text.split(' (')[0]):($('tUnknown').checked?'시간 모름':($('t').value||'시각 입력 전'));
+  $('fsum').innerHTML=[$('g-f').checked?'여자':'남자',(lunar?'음력':'양력')+($('leap').checked&&lunar?' 윤달':''),($('y').value||$('m').value||$('d').value)?`${$('y').value||'?'}년 ${$('m').value||'?'}월 ${$('d').value||'?'}일`:'생년월일 입력 전',t].map(x=>`<span>${esc(x)}</span>`).join('');}
 $('f').addEventListener('input',()=>fsum());$('f').addEventListener('change',()=>fsum());
 
 function compute(){
@@ -1425,7 +1428,8 @@ if('serviceWorker' in navigator&&document.querySelector('link[rel=manifest]')){n
 function run(isExample,quiet){
   try{$('err').textContent='';const r=compute();state.r=r;render(r);renderFortune(r);if(!isExample)store.set(LAST,readForm());
     if(!isExample&&!quiet)document.querySelector('.tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-    if(isExample)$('meta').firstElementChild.insertAdjacentHTML('beforeend','<span class="tag">예시</span>');}
+    if(isExample)$('meta').firstElementChild.insertAdjacentHTML('beforeend','<span class="tag">예시</span>');
+    clearForm();}
   catch(e){$('err').textContent=typeof e==='string'?e:'계산 중 문제가 생겼습니다. 입력값을 확인해 주세요.';if(typeof e!=='string')console.error(e);}
 }
 $('f').addEventListener('submit',ev=>{ev.preventDefault();current=null;renderPeople();run(false);});
