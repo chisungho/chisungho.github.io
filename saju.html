@@ -233,6 +233,33 @@ input[type=number],input[type=time],input[type=date],input[type=text],select{bac
 .kpi .kb{height:6px;border-radius:99px;background:#e2e8f0;overflow:hidden;margin-top:4px}
 .kpi .kb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#6366f1)}
 
+
+/* 입력 화면: 항목별 타일 대시보드 */
+.fhead h2{margin:0 0 2px}.fhead .mini{margin:0 0 12px}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ft{background:#fff;border:1px solid rgba(15,23,42,.09);border-radius:16px;padding:12px 14px;display:grid;gap:9px;align-content:start;min-width:0;transition:border-color .15s,box-shadow .15s}
+.ft:focus-within{border-color:#67e8f9;box-shadow:0 0 0 3px rgba(103,232,249,.25)}
+.ft-d{grid-column:3/5;grid-row:1}.ft-t{grid-column:1/3}.ft-o{grid-column:3/5}.ft-s{grid-column:1/-1}
+.fth{display:flex;align-items:center;gap:8px;font-size:14.5px;color:#0f172a;min-height:24px}
+.fth b{font-weight:800}
+.fn{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#fff;font-size:12.5px;font-weight:800}
+.fhint{margin:0;font-size:12px;color:#64748b}
+.ft .seg{display:flex;width:100%}.ft .seg label{flex:1;text-align:center}.ft .seg span{padding:9px 6px}
+.fchk{margin-left:auto;min-height:24px;font-size:13px}
+.fdate{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:8px}
+.ftime{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.ftime .field{flex:1 1 140px}
+.ftime .check{min-height:44px}
+.ft-o summary{list-style:none;cursor:pointer;flex-wrap:wrap}.ft-o summary::-webkit-details-marker{display:none}
+.ft-o summary::after{content:"▾";margin-left:auto;color:#64748b;transition:transform .15s}.ft-o[open] summary::after{transform:rotate(180deg)}
+.fopt{font-size:11px;color:#0e7490;font-weight:700;background:#ecfeff;border-radius:99px;padding:1px 8px}
+.fdef{flex-basis:100%;order:5;font-weight:400;line-height:1.5}
+.fopts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:4px}
+details.ft{border-top:1px solid rgba(15,23,42,.09);padding-top:12px}
+.ft-s{background:linear-gradient(135deg,rgba(236,254,255,.9),rgba(238,242,255,.9));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.fsum{display:flex;flex-wrap:wrap;gap:6px}
+.fsum span{font-size:12.5px;font-weight:700;color:#0e4a5a;background:#fff;border:1px solid rgba(14,116,144,.2);border-radius:99px;padding:3px 10px}
+.fgo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fgo .btn{min-width:150px}
+@media (max-width:620px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-d,.ft-t,.ft-o{grid-column:1/-1;grid-row:auto}.fgo,.fgo .btn{width:100%}}
 /* ── 명조서: 닥나무 한지(섬유·티·얼룩·찢긴 가장자리) 위 '사주 종합분석표' ── */
 .mz{--hj:#ece2c8;--mk:#1f1812;--mk2:#5a4935;--zhu:#9e2a1c;--zl:rgba(158,42,28,.30);position:relative;color:var(--mk);font-family:var(--f-display);padding:18px 14px;isolation:isolate}
 .mz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;filter:url(#deckle) drop-shadow(0 14px 22px rgba(70,40,10,.28));
@@ -295,42 +322,41 @@ input[type=number],input[type=time],input[type=date],input[type=text],select{bac
     <div class="install"><p id="installMsg"><b>앱으로 설치</b> · 홈 화면에 아이콘을 추가하면 인터넷 없이도 바로 열 수 있습니다.</p><button class="btn2" type="button" id="installBtn">설치하기</button></div>
   </section>
 
-  <section class="card">
-    <h2 style="margin-bottom:8px">저장된 사주</h2>
-    <div class="people" id="people"></div>
-  </section>
+  <div hidden><div class="people" id="people"></div><input id="pname" type="text"><button type="button" id="saveBtn">저장</button></div>
 
   <section class="card">
+    <div class="fhead"><h2>사주 정보 입력</h2><p class="mini">①~⑤를 차례로 채우고 <b>사주 보기</b>를 누르세요. 입력한 값은 이 기기에 기억됩니다.</p></div>
     <form id="f" novalidate>
-      <div class="row">
-        <div class="field"><span class="lbl">성별</span>
+      <div class="fgrid">
+        <div class="ft ft-g"><div class="fth"><span class="fn">1</span><b>성별</b></div>
           <div class="seg" role="radiogroup" aria-label="성별">
             <label><input type="radio" name="gender" id="g-m" value="1" checked><span>남</span></label>
             <label><input type="radio" name="gender" id="g-f" value="0"><span>여</span></label>
           </div>
-        </div>
-        <div class="field"><span class="lbl">달력</span>
+          <p class="fhint">대운이 도는 방향을 정합니다</p></div>
+
+        <div class="ft ft-c"><div class="fth"><span class="fn">2</span><b>달력</b></div>
           <div class="seg" role="radiogroup" aria-label="달력">
             <label><input type="radio" name="cal" id="cal-s" value="solar" checked><span>양력</span></label>
             <label><input type="radio" name="cal" id="cal-l" value="lunar"><span>음력</span></label>
           </div>
-        </div>
-      </div>
+          <p class="fhint">생일을 적은 달력을 고르세요</p></div>
 
-      <div class="row">
-        <div class="field w-y"><label for="y">년</label><input id="y" type="number" inputmode="numeric" min="1900" max="2050" value="1990"></div>
-        <div class="field w-md"><label for="m">월</label><input id="m" type="number" inputmode="numeric" min="1" max="12" value="5"></div>
-        <div class="field w-md"><label for="d">일</label><input id="d" type="number" inputmode="numeric" min="1" max="31" value="15"></div>
-        <label class="check" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달</label>
-      </div>
+        <div class="ft ft-d"><div class="fth"><span class="fn">3</span><b>생년월일</b><label class="check fchk" id="leapWrap" hidden><input type="checkbox" id="leap"> 윤달</label></div>
+          <div class="fdate">
+            <div class="field"><label for="y">년</label><input id="y" type="number" inputmode="numeric" min="1900" max="2050" value="1990"></div>
+            <div class="field"><label for="m">월</label><input id="m" type="number" inputmode="numeric" min="1" max="12" value="5"></div>
+            <div class="field"><label for="d">일</label><input id="d" type="number" inputmode="numeric" min="1" max="31" value="15"></div>
+          </div>
+          <p class="fhint">1900~2050년</p></div>
 
-      <div class="row" id="solarTime">
-        <div class="field" style="width:150px"><label for="t">태어난 시각</label><input id="t" type="time" value="14:30"></div>
-        <label class="check"><input type="checkbox" id="tUnknown"> 시간 모름</label>
-      </div>
-
-      <div class="row" id="lunarTime" hidden>
-        <div class="field" style="width:100%;max-width:340px"><label for="sj">태어난 시 (음력시)</label>
+        <div class="ft ft-t"><div class="fth"><span class="fn">4</span><b>태어난 시각</b></div>
+          <div class="ftime" id="solarTime">
+            <div class="field"><label for="t" class="vh">태어난 시각</label><input id="t" type="time" value="14:30"></div>
+            <label class="check"><input type="checkbox" id="tUnknown"> 시간 모름</label>
+          </div>
+          <div id="lunarTime" hidden>
+            <div class="field"><label for="sj" class="vh">태어난 시 (음력시)</label>
           <select id="sj">
             <option value="unk">시를 모름</option>
             <option value="yaja">야자시 (夜子時) 23:30 ~ 24:00</option>
@@ -347,13 +373,13 @@ input[type=number],input[type=time],input[type=date],input[type=text],select{bac
             <option value="10">술시 (戌時) 19:30 ~ 21:30</option>
             <option value="11">해시 (亥時) 21:30 ~ 23:30</option>
           </select>
-        </div>
-      </div>
+            </div>
+          </div>
+          <p class="fhint">모르면 ‘시간 모름’ — 시주를 빼고 풀이합니다</p></div>
 
-      <details>
-        <summary>세부 설정 (지역 보정 · 서머타임 · 자시 기준)</summary>
-        <div class="opts">
-          <div class="field" style="max-width:340px"><label for="lon">출생 지역 (진태양시 보정)</label>
+        <details class="ft ft-o"><summary class="fth"><span class="fn">5</span><b>세부 설정</b><span class="fopt">선택</span><span class="fhint fdef">보통은 그대로 두면 됩니다 — 서울 기준 시간 보정, 서머타임 보정, 밤 11시 반 이후는 다음 날로 봅니다. 눌러서 바꿀 수 있습니다.</span></summary>
+          <div class="fopts">
+            <div class="field"><label for="lon">출생 지역 (진태양시 보정)</label>
             <select id="lon">
               <option value="126.98" selected>서울·경기 (약 −32분)</option>
               <option value="126.63">인천 (약 −33분)</option>
@@ -367,22 +393,20 @@ input[type=number],input[type=time],input[type=date],input[type=text],select{bac
               <option value="126.53">제주 (약 −34분)</option>
               <option value="off">보정하지 않음 (입력 시각 그대로)</option>
             </select>
-          </div>
-          <label class="check" id="dstWrap"><input type="checkbox" id="dst" checked> 한국 서머타임 기간이면 1시간 빼기 (1948~60, 1987~88)</label>
-          <div class="field" style="max-width:340px"><label for="sect">밤 11시 반 이후 출생의 일주</label>
+            </div>
+            <div class="field"><label for="sect">밤 11시 반 이후 출생의 일주</label>
             <select id="sect">
               <option value="1" selected>다음 날로 넘김 (정자시설)</option>
               <option value="2">당일로 유지 (야자시설)</option>
             </select>
+            </div>
+            <label class="check" id="dstWrap"><input type="checkbox" id="dst" checked> 한국 서머타임 기간이면 1시간 빼기 (1948~60, 1987~88)</label>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <div class="save-row">
-        <div class="field"><label for="pname">이름 (저장할 때)</label><input id="pname" type="text" maxlength="12" placeholder="예: 나, 아내, 첫째" autocomplete="off"></div>
-        <button class="btn2" type="button" id="saveBtn">저장</button>
+        <div class="ft ft-s"><div class="fsum" id="fsum" aria-live="polite"></div>
+          <div class="fgo"><button class="btn" type="submit">사주 보기</button><span class="err" id="err" role="alert"></span></div></div>
       </div>
-      <div class="row"><button class="btn" type="submit">사주 보기</button><span class="err" id="err" role="alert"></span></div>
     </form>
   </section>
 
@@ -664,10 +688,13 @@ function stdOffset(y,m,d){const k=y*10000+m*100+d;
 function inDst(y,m,d){const s=`${y}-${pad(m)}-${pad(d)}`;return DST.some(([a,b])=>s>=a&&s<=b);}
 function ec(dt,sect){const e=Solar.fromYmdHms(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate(),dt.getUTCHours(),dt.getUTCMinutes(),0).getLunar().getEightChar();e.setSect(sect);return e;}
 
-function syncMode(){const lunar=$('cal-l').checked;
+function syncMode(){const lunar=$('cal-l').checked;setTimeout(()=>{try{fsum()}catch(e){}},0);
   $('leapWrap').hidden=!lunar;$('lunarTime').hidden=!lunar;$('solarTime').hidden=lunar;$('dstWrap').hidden=lunar;
   $('t').disabled=$('tUnknown').checked;}
 ['cal-s','cal-l','tUnknown'].forEach(id=>$(id).addEventListener('change',syncMode));
+function fsum(){const lunar=$('cal-l').checked,t=lunar?($('sj').value==='unk'?'시간 모름':$('sj').selectedOptions[0].text.split(' (')[0]):($('tUnknown').checked?'시간 모름':($('t').value||'시각 미입력'));
+  $('fsum').innerHTML=[$('g-f').checked?'여자':'남자',(lunar?'음력':'양력')+($('leap').checked&&lunar?' 윤달':''),`${$('y').value||'?'}년 ${$('m').value||'?'}월 ${$('d').value||'?'}일`,t].map(x=>`<span>${esc(x)}</span>`).join('');}
+$('f').addEventListener('input',()=>fsum());$('f').addEventListener('change',()=>fsum());
 
 function compute(){
   const lunar=$('cal-l').checked, gender=+document.querySelector('input[name=gender]:checked').value;
