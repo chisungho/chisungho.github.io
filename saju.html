@@ -48,6 +48,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 header h1{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,6vw,36px);margin:0;letter-spacing:-.01em;text-wrap:balance}
 header h1 span{color:var(--accent)}
 header p{margin:4px 0 0;color:var(--muted);font-size:14px}
+header .hjsub{font-family:var(--f-display);color:var(--accent);font-weight:700;letter-spacing:.32em;font-size:13px;margin-top:2px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
 h2{font-family:var(--f-display);font-size:19px;margin:0 0 12px;font-weight:700}
 .sub{font-size:12px;color:var(--muted);letter-spacing:.04em}
@@ -191,12 +192,68 @@ input[type=text]{font:inherit;font-size:16px;color:var(--ink);background:var(--b
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
 footer{font-size:12.5px;color:var(--muted);max-width:68ch}
 @media (prefers-reduced-motion:no-preference){.fill{transition:width .5s ease}}
+/* 명조서: 한지 위 먹글씨와 붉은 괘선(朱絲欄)·사주쌍변(四周雙邊)·낙관 */
+.mz{--hj:#f2e8d2;--mk:#231b14;--mk2:#5b4a3a;--zhu:#a1281d;--zl:rgba(161,40,29,.32);
+  background-color:var(--hj);color:var(--mk);font-family:var(--f-display);border-radius:3px;padding:10px;
+  background-image:radial-gradient(ellipse at 15% 20%,rgba(140,100,40,.10),transparent 45%),radial-gradient(ellipse at 85% 80%,rgba(140,100,40,.12),transparent 50%),radial-gradient(ellipse at 60% 40%,rgba(255,255,255,.35),transparent 55%);
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 18px 36px -22px rgba(60,30,10,.55)}
+.mz-in>*{min-width:0}
+.mz-in{border:3px solid var(--zhu);box-shadow:inset 0 0 0 3px var(--hj),inset 0 0 0 4px var(--zhu);padding:18px 14px 16px;display:grid;gap:18px}
+.mz-title{margin:0;text-align:center;font-weight:900;font-size:clamp(28px,8vw,40px);letter-spacing:.4em;padding-left:.4em;line-height:1.2}
+.mz-birth{margin:-8px 0 0;text-align:center;font-size:15px;letter-spacing:.08em;line-height:1.7;color:var(--mk)}
+.mz-birth span{color:var(--mk2);font-size:13.5px}
+.mz-sec{position:relative;border-top:1px solid var(--zl);padding-top:16px}
+.mz-mark{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--hj);padding:0 10px;color:var(--zhu);font-weight:700;font-size:13px;letter-spacing:.3em}
+.mz-tbl{display:grid;border:1px solid var(--zhu)}
+.mz-tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 28px;border-top:1px solid var(--zl)}
+.mz-tr:first-child{border-top:0}
+.mz-tr>div{text-align:center;padding:5px 2px;font-size:13.5px;border-left:1px solid var(--zl);min-width:0;line-height:1.35}
+.mz-tr>div:first-child{border-left:0}
+.mz-th>div{font-weight:700;color:var(--zhu);font-size:13px;letter-spacing:.1em}
+.mz-lb{writing-mode:vertical-rl;color:var(--zhu);font-size:11.5px!important;font-weight:700;letter-spacing:.15em;display:flex;align-items:center;justify-content:center;background:rgba(161,40,29,.05)}
+.mz-gz>div[role=cell]{padding:6px 2px 4px;display:grid;justify-items:center}
+.mz-big{font-weight:900;font-size:clamp(30px,9vw,46px);line-height:1.1;display:inline-grid;place-items:center;width:1.35em;height:1.35em}
+.mz-me{border:2px solid var(--zhu);border-radius:50%;color:var(--zhu)}
+.mz-gz i{font-style:normal;font-size:11.5px;color:var(--zhu);opacity:.85}
+.mz-red{color:var(--zhu)}
+.mz-na{color:var(--mk2);opacity:.6}
+.mz-v{writing-mode:vertical-rl;height:19.5em;overflow-x:auto;overflow-y:hidden;font-size:17px;line-height:2.2;letter-spacing:.14em;width:100%;
+  background-image:repeating-linear-gradient(to left,transparent 0 calc(2.2em - 1px),var(--zl) calc(2.2em - 1px) 2.2em);background-attachment:local;border-inline:1px solid var(--zl);scrollbar-width:thin}
+.mz-v:focus-visible{outline:2px solid var(--zhu);outline-offset:3px}
+.mz-v p{margin:0}
+.mz-t{color:var(--zhu);font-weight:700;margin-block-end:.6em;display:inline-block}
+.mz-dyrow{display:flex;flex-direction:row-reverse;justify-content:center;flex-wrap:wrap;gap:2px}
+.mz-dy{display:grid;justify-items:center;width:42px;padding:4px 0;border-radius:3px}
+.mz-dy .a{font-size:11px;color:var(--mk2)}
+.mz-dy .c{font-weight:900;font-size:22px;line-height:1.2}
+.mz-dy .s{font-size:10.5px;color:var(--zhu)}
+.mz-dy.now{background:rgba(161,40,29,.08);box-shadow:inset 0 0 0 1px var(--zhu)}
+.mz-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-direction:row-reverse}
+.mz-date{font-size:13.5px;letter-spacing:.12em;color:var(--mk2)}
+.mz-seal{display:grid;grid-template-columns:1fr 1fr;place-items:center;padding:4px;width:62px;height:62px;flex:none;border:2.5px solid var(--zhu);border-radius:5px;color:var(--zhu);font-size:21px;line-height:1;letter-spacing:0;transform:rotate(-3deg);background:rgba(161,40,29,.06);text-align:center}
+.mz-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mz-exp{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mz-exp li{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+.mz-exp li:first-child{border-top:0;padding-top:0}
+.mz-eh{display:flex;align-items:center;gap:8px;font-family:var(--f-display)}
+.mz-no{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;padding:0 4px}
+.mz-ho{margin:0;font-family:var(--f-display);font-size:17px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+.mz-exp p{margin:0;font-size:14.5px;max-width:65ch}
+@media print{
+  body{background:#fff!important;padding:0!important}
+  body>*:not(.wrap),.wrap>*:not(#p-doc),#homeBtn,.mz-actions,ins.adsbygoogle{display:none!important}
+  #p-doc{display:grid!important}
+  .mz{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mz-v{overflow:visible;max-width:none}
+  .card{border:0;padding:0;break-inside:avoid}
+}
 </style>
 
 <div class="wrap">
   <header>
     <h1>사주팔자 <span>만세력</span></h1>
-    <p>생년월일과 태어난 시를 넣으면 년·월·일·시 네 기둥과 대운을 뽑아 드립니다.</p>
+    <p class="hjsub">四柱八字 · 萬歲曆 · 命造書</p>
+    <p>생년월일과 태어난 시를 넣으면 네 기둥과 대운을 뽑아, 옛 명조서처럼 한자로 적고 풀이해 드립니다.</p>
   </header>
 
   <section class="card" id="install" hidden>
@@ -295,7 +352,8 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
   </section>
 
   <nav class="tabs" role="tablist" aria-label="결과 보기">
-    <button role="tab" id="tab-sum" aria-controls="p-sum" aria-selected="true">종합분석표</button>
+    <button role="tab" id="tab-doc" aria-controls="p-doc" aria-selected="true">명조서 <span class="hz">命造書</span></button>
+    <button role="tab" id="tab-sum" aria-controls="p-sum" aria-selected="false">종합분석표</button>
     <button role="tab" id="tab-today" aria-controls="p-today" aria-selected="false">오늘의 운세</button>
     <button role="tab" id="tab-year" aria-controls="p-year" aria-selected="false">1년·월별</button>
     <button role="tab" id="tab-life" aria-controls="p-life" aria-selected="false">평생운</button>
@@ -304,7 +362,17 @@ footer{font-size:12.5px;color:var(--muted);max-width:68ch}
 
   <div class="meta card" id="meta"></div>
 
-  <section id="p-sum" role="tabpanel" aria-labelledby="tab-sum" class="panel">
+  <section id="p-doc" role="tabpanel" aria-labelledby="tab-doc" class="panel">
+    <div id="docBox"></div>
+    <div class="mz-actions"><button class="btn2" type="button" id="docPrint">명조서 인쇄 · PDF 저장</button><span class="mini">원문은 옛 문서처럼 세로로, 오른쪽에서 왼쪽으로 읽습니다.</span></div>
+    <div class="card">
+      <h2>원문 풀이 <span class="sub">解釋</span></h2>
+      <div id="expBox"></div>
+      <p class="mini" style="margin-top:12px">전통 명리 이론(일간·월령·오행·십신·격국·용신·대운)에 따라 자동으로 작성한 풀이입니다. 학파마다 보는 법이 달라 재미·참고용으로 봐 주세요.</p>
+    </div>
+  </section>
+
+  <section id="p-sum" role="tabpanel" aria-labelledby="tab-sum" class="panel" hidden>
     <div class="card">
       <h2>타고난 바탕 <span class="sub">命 · 원국 총평</span></h2>
       <div id="profile"></div>
@@ -1118,6 +1186,7 @@ function renderFortune(r){
   if(!$('fd').value)$('fd').value=`${ty}-${pad(tm)}-${pad(td)}`;
   if(!$('fy').value)$('fy').value=ty;
   $('profile').innerHTML=profileHTML(r,A);
+  renderDoc(r,A);
   const T=todayScore(r,A,ty,tm,td), Y=yearScore(r,A,ty), M=monthScores(r,A,ty)[tm-1], L=lifeScores(r,A);
   const age=ty-r.solar.y-((tm<r.solar.m||(tm===r.solar.m&&td<r.solar.d))?1:0);
   let h=`<thead><tr><th scope="col">구분</th>${CATS.map(([,n])=>`<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>`;
@@ -1151,10 +1220,109 @@ function renderYear(){const r=state.r,A=state.A;const y=+$('fy').value;
   $('monthDetail').innerHTML=M.map(x=>`<details class="mon"><summary>${chip(x.s.total)}<b>${x.m}월</b><span class="mini">${GAN[x.g]}${ZHI[x.z]} ${gzK(x.g,x.z)}월</span></summary>${catsHTML(x.s,A)}</details>`).join('');}
 function renderLife(L,age){const A=state.A,r=state.r;
   $('lifeBox').innerHTML=L.map(x=>`<section class="card stage${age>=x.a0&&age<=x.a1?' now':''}"><header><h3>${x.name}</h3><span class="mini">만 ${x.a0}~${x.a1}세 · ${r.solar.y+x.a0}~${r.solar.y+x.a1}년 · 대운 ${x.dus.join('·')}</span></header>${catsHTML(x.s,A,x.key)}</section>`).join('');}
+// ───────── 명조서(命造書): 고전 문서 형식 — 한자 원문 + 한글 풀이 ─────────
+const HN='〇一二三四五六七八九';
+const hnD=n=>String(n).split('').map(c=>HN[+c]).join('');
+const hnN=n=>{n=Math.round(n);if(n<0)return '';if(n<10)return HN[n];const t=Math.floor(n/10),o=n%10;return (t>1?HN[t]:'')+'十'+(o?HN[o]:'');};
+const UNH=['長生','沐浴','冠帶','建祿','帝旺','衰','病','死','墓','絶','胎','養'];
+const SEA_H=['仲冬','季冬','孟春','仲春','季春','孟夏','仲夏','季夏','孟秋','仲秋','季秋','孟冬'];
+const SEA_K=['한겨울','늦겨울','이른 봄','한봄','늦봄','초여름','한여름','늦여름','초가을','한가을','늦가을','초겨울'];
+const REL_H=['比劫','食傷','財星','官星','印星'];
+const GRADE_H=['','凶','愼','平','吉','大吉'], GRADE_K=['','어려운','조심할','무난한','좋은','크게 좋은'];
+const ssH=k=>SS_INFO[k][0];
+function docHTML(r,A){
+  const P=r.P,dg=A.dg,L=r.lunarInfo;
+  const now=new Date(Date.now()+9*3600e3),ty=now.getUTCFullYear(),tm=now.getUTCMonth()+1,td=now.getUTCDate();
+  const gzH=(g,z)=>GAN[g]+ZHI[z];
+  // ① 명식표: 오른쪽부터 年·月·日·時 (옛 문서처럼 오른쪽에서 왼쪽으로 읽음)
+  const cols=[['時柱','h'],['日柱','d'],['月柱','m'],['年柱','y']];
+  const cell=(k,f)=>P[k]?f(P[k],k):'<span class="mz-na">未詳</span>';
+  const rows=[
+    ['十神',(p,k)=>k==='d'?'<b class="mz-red">日元</b>':ssH(sipsin(dg,p[0]))],
+    ['天干',(p,k)=>`<span class="mz-big${k==='d'?' mz-me':''}">${GAN[p[0]]}</span><i>${ELH[GEL[p[0]]]}</i>`],
+    ['地支',p=>`<span class="mz-big">${ZHI[p[1]]}</span><i>${ELH[ZEL[p[1]]]}</i>`],
+    ['十神',p=>ssH(sipsin(dg,ZMAIN[p[1]]))],
+    ['藏干',p=>HIDE[p[1]].map(g=>GAN[g]).join('')],
+    ['運星',p=>UNH[UNSEONG.indexOf(unseong(dg,p[1]))]],
+    ['納音',p=>NAYINH[Math.floor(gz60(p[0],p[1])/2)]]];
+  const table=`<div class="mz-tbl" role="table" aria-label="사주 명식">`+
+    `<div class="mz-tr mz-th" role="row">${cols.map(([n])=>`<div role="columnheader">${n}</div>`).join('')}<div class="mz-lb" aria-hidden="true"></div></div>`+
+    rows.map(([lb,f],i)=>`<div class="mz-tr${i===1||i===2?' mz-gz':''}" role="row">${cols.map(([,k])=>`<div role="cell">${cell(k,f)}</div>`).join('')}<div class="mz-lb" role="rowheader">${lb}</div></div>`).join('')+`</div>`;
+
+  // ② 판사(判詞): 한자 원문 [원문, 풀이]
+  const mz=P.m[1], relM=A.rel(ZEL[mz]), deuk=relM===0||relM===4;
+  const stH=A.ratio>=0.65?'身强':A.ratio>=0.5?'中和偏强':A.ratio>=0.38?'中和偏弱':'身弱';
+  const stK=A.ratio>=0.65?'기운이 강한 신강(身强)':A.ratio>=0.5?'중화에 가까우나 조금 강한 편':A.ratio>=0.38?'중화에 가까우나 조금 약한 편':'기운이 약한 신약(身弱)';
+  const miss=[0,1,2,3,4].filter(e=>A.cnt[e]===0);
+  const mss=sipsin(dg,ZMAIN[mz]);
+  const gy=mss==='비견'?['建祿','건록']:mss==='겁재'?(dg%2===0?['陽刃','양인']:['月劫','월겁']):[ssH(mss),mss];
+  const top=[0,1,2,3,4].sort((a,b)=>A.relCnt[b]-A.relCnt[a])[0];
+  const GRP=[['自立心强 同氣相求','스스로 서려는 마음이 강하고, 뜻이 같은 사람과 잘 어울립니다.'],
+    ['才華外發 衣食豐足','재주가 밖으로 드러나고, 먹고 입는 복이 넉넉합니다.'],
+    ['財氣流通 善於經營','재물의 기운이 잘 돌고, 살림과 사업을 꾸리는 솜씨가 좋습니다.'],
+    ['守正持重 名聲可期','바른 길을 지키는 무게가 있어 이름을 얻을 수 있습니다.'],
+    ['學問深遠 貴人扶持','배움이 깊고, 윗사람과 귀인의 도움을 받습니다.']];
+  const YH=['得木則興','逢火則明','遇土則安','見金則成','得水則通'];
+  const YK=['목(木) 기운을 얻으면 일어섭니다','화(火) 기운을 만나면 밝게 드러납니다','토(土) 기운을 만나면 자리가 잡힙니다','금(金) 기운을 보면 일을 이룹니다','수(水) 기운을 얻으면 막힌 일이 풀립니다'];
+  const gz=gz60(P.d[0],P.d[1]),xs=gz-gz%10,kz1=(xs%12+10)%12,kz2=(xs%12+11)%12,ny=Math.floor(gz/2);
+  const dys=r.yun.getDaYun(10).slice(1), by=r.solar.y;
+  const firstAge=dys.length?dys[0].getStartYear()-by:0;
+  const du=daeunAt(r,ty), Y=yearScore(r,A,ty);
+  const items=[
+    {t:'日主論',h:`日主${GAN[dg]}${ELH[GEL[dg]]} 生於${ZHI[mz]}月 時當${SEA_H[mz]}`,
+      k:`나를 뜻하는 일간은 <b>${GK[dg]}${EL[GEL[dg]]}(${GAN[dg]}${ELH[GEL[dg]]})</b>이고, ${SEA_K[mz]}인 ${ZK[mz]}월(${ZHI[mz]}月)에 태어났습니다. ${DAYGAN[dg].split(' — ')[1]}`},
+    {t:'强弱論',h:`月令${deuk?'得氣':'失氣'} ${stH}`,
+      k:`태어난 달의 기운이 나를 ${deuk?'<b>돕고 있어(得令)</b>':'<b>돕지 않아(失令)</b>'}, 전체적으로 ${stK}으로 봅니다.`},
+    {t:'五行論',h:`木${(A.cnt[0]?hnN(A.cnt[0]):'無')} 火${(A.cnt[1]?hnN(A.cnt[1]):'無')} 土${(A.cnt[2]?hnN(A.cnt[2]):'無')} 金${(A.cnt[3]?hnN(A.cnt[3]):'無')} 水${(A.cnt[4]?hnN(A.cnt[4]):'無')} ${miss.length?'缺'+miss.map(e=>ELH[e]).join(''):'五行俱全'}`,
+      k:`여덟 글자 가운데 목 ${A.cnt[0]}, 화 ${A.cnt[1]}, 토 ${A.cnt[2]}, 금 ${A.cnt[3]}, 수 ${A.cnt[4]}개입니다. ${miss.length?`<b>${miss.map(e=>EL[e]).join('·')}</b> 기운이 없어(缺) 그 기운을 채우는 것이 평생의 과제입니다.`:'다섯 기운이 모두 갖춰져(五行俱全) 두루 균형을 이룹니다.'}`},
+    {t:'格局論',h:`月支藏${ssH(mss)} 取${gy[0]}格`,
+      k:`태어난 달 지지의 본기가 <b>${mss}(${ssH(mss)})</b>이므로 <b>${gy[1]}격(${gy[0]}格)</b>으로 봅니다. ${SS_INFO[mss][1]}`},
+    {t:'十神論',h:`${REL_H[top]}爲多 ${GRP[top][0]}`,
+      k:`사주에 <b>${REL[top]}(${REL_H[top]})</b> 기운이 가장 많습니다. ${GRP[top][1]}`},
+    {t:'用神論',h:`用神${ELH[A.yong]} 喜神${ELH[A.hee]} 忌神${ELH[A.gi]} ${YH[A.yong]}`,
+      k:`가장 도움이 되는 기운(用神)은 <b>${EL[A.yong]}(${ELH[A.yong]})</b>, 그다음은 ${EL[A.hee]}(${ELH[A.hee]})이며, 피해야 할 기운(忌神)은 ${EL[A.gi]}(${ELH[A.gi]})입니다. ${YK[A.yong]}. 행운의 색은 ${LUCK_COLOR[A.yong]}, 방향은 ${LUCK_DIR[A.yong]}입니다.`},
+    {t:'處世論',h:A.strong?'身旺宜洩 分其有餘':'身弱喜扶 得助則昌',
+      k:A.strong?'기운이 넉넉하니 남는 힘을 나누고 덜어 낼 때 일이 잘 풀립니다. 혼자 다 쥐기보다 맡기고 베푸는 쪽이 이롭습니다.':'기운이 여린 편이니 돕는 힘을 만나면 크게 일어납니다. 혼자 버티기보다 사람과 배움의 도움을 받는 쪽이 이롭습니다.'},
+    {t:'日柱論',h:`日柱${gzH(P.d[0],P.d[1])} 納音${NAYINH[ny]} 空亡${ZHI[kz1]}${ZHI[kz2]}`,
+      k:`태어난 날의 기둥은 <b>${gzK(P.d[0],P.d[1])}(${gzH(P.d[0],P.d[1])})</b>, 납음은 ${NAYIN[ny]}(${NAYINH[ny]})입니다. 공망(비어 있는 자리)은 ${ZK[kz1]}${ZK[kz2]}(${ZHI[kz1]}${ZHI[kz2]})입니다.`},
+    {t:'大運論',h:`大運${r.yun.isForward()?'順行':'逆行'} ${hnN(firstAge)}歲起運`,
+      k:`큰 흐름(大運)은 ${r.yun.isForward()?'앞으로 나아가는 순행':'거슬러 가는 역행'}이며, 약 ${firstAge}세 무렵 첫 대운이 시작되어 10년마다 바뀝니다.`}];
+  if(!du.pre){const s=scoreGZ(du.g,du.z,A).total,g=grade(s);
+    items.push({t:'行運論',h:`今行${gzH(du.g,du.z)}大運 運勢${GRADE_H[g]}`,
+      k:`지금은 <b>${gzK(du.g,du.z)}(${gzH(du.g,du.z)}) 대운</b>(${du.start}~${du.start+9}년) 속에 있으며, ${GRADE_K[g]} 흐름입니다(${s}점).`});}
+  {const g=grade(Y.s.total), C=[['love','愛情','애정'],['money','財物','재물'],['health','健康','건강'],['career','職業','직업']].sort((a,b)=>Y.s[b[0]]-Y.s[a[0]])[0];
+    items.push({t:'歲運論',h:`歲在${gzH(Y.g,Y.z)} 年運${GRADE_H[g]} ${C[1]}最旺`,
+      k:`올해 ${ty}년은 <b>${gzK(Y.g,Y.z)}년(${gzH(Y.g,Y.z)}年)</b>으로 ${GRADE_K[g]} 해입니다(총운 ${Y.s.total}점). 그중 <b>${C[2]}운</b>이 가장 좋습니다.`});}
+  items.push({t:'總評',h:'修身積德 福祿自來',k:'몸가짐을 닦고 덕을 쌓으면 복과 녹(祿)이 저절로 찾아옵니다. 사주는 타고난 바탕일 뿐, 쓰는 사람의 마음가짐이 운을 바꿉니다.'});
+
+  // ③ 대운 줄: 오른쪽에서 왼쪽으로
+  const nowY=ty;
+  const dyRow=dys.map((d,i)=>{const g=GAN.indexOf(d.getGanZhi()[0]),z=ZHI.indexOf(d.getGanZhi()[1]),sy=d.getStartYear(),nx=dys[i+1]?dys[i+1].getStartYear():sy+10;
+    return `<div class="mz-dy${nowY>=sy&&nowY<nx?' now':''}"><span class="a">${hnN(sy-by)}</span><span class="c">${GAN[g]}</span><span class="c">${ZHI[z]}</span><span class="s">${ssH(sipsin(dg,g))}</span></div>`;}).join('');
+
+  const birth=`${r.gender?'乾命':'坤命'} 西紀${hnD(r.solar.y)}年 ${hnN(r.solar.m)}月${hnN(r.solar.d)}日 ${r.known&&P.h?ZHI[P.h[1]]+'時生':'時刻未詳'}`;
+  const lun=`陰曆 ${gzH(P.y[0],P.y[1])}年 ${L.leap?'閏':''}${hnN(L.m)}月${hnN(L.d)}日`;
+  const issued=`歲次${gzH(...yearGZ(ty))} ${hnN(tm)}月${hnN(td)}日 謹書`;
+
+  const doc=`<article class="mz" id="mzDoc" aria-label="사주 명조서">
+   <div class="mz-in">
+    <h3 class="mz-title">四柱命造</h3>
+    <p class="mz-birth">${birth}<br><span>${lun}</span></p>
+    <div class="mz-sec"><span class="mz-mark">命式</span>${table}</div>
+    <div class="mz-sec"><span class="mz-mark">判詞</span>
+      <div class="mz-v" tabindex="0" aria-label="판사 원문(세로쓰기, 오른쪽부터 읽기)">${items.map(x=>`<p><span class="mz-t">${x.t}</span>${x.h}</p>`).join('')}</div></div>
+    <div class="mz-sec"><span class="mz-mark">大運</span><div class="mz-dyrow">${dyRow}</div></div>
+    <div class="mz-foot"><span class="mz-seal" role="img" aria-label="낙관 命理之印"><b>之</b><b>命</b><b>印</b><b>理</b></span><span class="mz-date">${issued}</span></div>
+   </div></article>`;
+  const exp=`<ol class="mz-exp">${items.map((x,i)=>`<li><div class="mz-eh"><span class="mz-no">${hnN(i+1)}</span><b>${x.t}</b></div><p class="mz-ho">${x.h}</p><p>${x.k}</p></li>`).join('')}</ol>`;
+  return {doc,exp};
+}
+function renderDoc(r,A){const {doc,exp}=docHTML(r,A);$('docBox').innerHTML=doc;$('expBox').innerHTML=exp;
+  const v=document.querySelector('.mz-v');if(v)v.scrollLeft=v.scrollWidth;}
 const state={};
 function initTabs(){const tabs=[...document.querySelectorAll('[role=tab]')];
   tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(o=>{const on=o===t;o.setAttribute('aria-selected',on);$(o.getAttribute('aria-controls')).hidden=!on;});}));
-  $('fd').addEventListener('change',()=>state.r&&renderToday());$('fy').addEventListener('input',()=>state.r&&renderYear());}
+  $('docPrint').addEventListener('click',()=>window.print());$('fd').addEventListener('change',()=>state.r&&renderToday());$('fy').addEventListener('input',()=>state.r&&renderYear());}
 
 
 // ───────── 저장된 사람 · 설치 ─────────
