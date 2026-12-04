@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-04 17:48",
+ "updated": "2026-12-04 20:20",
  "items": [
+  {
+   "id": "261204-s6-naver",
+   "date": "2026-12-04 20:18",
+   "title": "농어촌 기본소득 36개 군 확대",
+   "imgs": [
+    "info/img/261204-s6-naver/card1.webp",
+    "info/img/261204-s6-naver/card2.webp",
+    "info/img/261204-s6-naver/card3.webp",
+    "info/img/261204-s6-naver/card4.webp",
+    "info/img/261204-s6-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261204-s5-naver",
    "date": "2026-12-04 17:31",
@@ -984,40 +1018,6 @@
     {
      "label": "틱톡 채널",
      "url": "https://www.tiktok.com/@hochi285"
-    }
-   ]
-  },
-  {
-   "id": "p_1124_0900-p1",
-   "date": "2026-11-24 09:56",
-   "title": "리볼빙 이자, 100만 원이면 1년 17만 원",
-   "imgs": [
-    "info/img/p_1124_0900-p1/card1.webp",
-    "info/img/p_1124_0900-p1/card2.webp",
-    "info/img/p_1124_0900-p1/card3.webp",
-    "info/img/p_1124_0900-p1/card4.webp",
-    "info/img/p_1124_0900-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
     }
    ]
   }
