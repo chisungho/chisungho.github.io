@@ -281,6 +281,7 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
 .ft-s>*{margin-inline:0!important}
 .fhead{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:1.5px solid #e2e8f0;padding-bottom:10px;margin-bottom:14px}
 .fhead .mini{margin:0}
+.freset{order:3;flex-basis:100%;font-size:13px;font-weight:700;color:#166534;background:#dcfce7;border:1.5px solid #86efac;border-radius:10px;padding:6px 10px}
 /* ── 명조서: 닥나무 한지(섬유·티·얼룩·찢긴 가장자리) 위 '사주 종합분석표' ── */
 .mz{--hj:#ece2c8;--mk:#1f1812;--mk2:#5a4935;--zhu:#9e2a1c;--zl:rgba(158,42,28,.30);position:relative;color:var(--mk);font-family:var(--f-display);padding:18px 14px;isolation:isolate}
 .mz::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:2px;filter:url(#deckle) drop-shadow(0 14px 22px rgba(70,40,10,.28));
@@ -346,8 +347,8 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
   <div hidden><div class="people" id="people"></div><input id="pname" type="text"><button type="button" id="saveBtn">저장</button></div>
 
   <section class="card">
-    <div class="fhead"><h2>사주 정보 입력</h2><p class="mini">①~⑤를 차례로 채우고 <b>사주 보기</b>를 누르세요. 사주를 보면 입력칸은 새로 쓸 수 있게 비워집니다.</p></div>
-    <form id="f" novalidate>
+    <div class="fhead"><h2>사주 정보 입력</h2><span class="freset" id="freset" role="status" hidden>✓ 입력칸을 비웠습니다 · 결과는 아래에 있습니다</span><p class="mini">①~⑤를 차례로 채우고 <b>사주 보기</b>를 누르세요. 사주를 보면 입력칸은 새로 쓸 수 있게 비워집니다.</p></div>
+    <form id="f" novalidate autocomplete="off">
       <div class="fgrid">
         <div class="ft ft-g"><div class="fth"><span class="fn">1</span><b>성별</b></div>
           <div class="seg" role="radiogroup" aria-label="성별">
@@ -715,10 +716,11 @@ function syncMode(){const lunar=$('cal-l').checked;setTimeout(()=>{try{fsum()}ca
 ['cal-s','cal-l','tUnknown'].forEach(id=>$(id).addEventListener('change',syncMode));
 function clearForm(){$('g-m').checked=true;$('cal-s').checked=true;$('leap').checked=false;$('tUnknown').checked=false;
   ['y','m','d','t'].forEach(id=>$(id).value='');$('sj').value='6';$('lon').value='126.98';$('sect').value='1';$('dst').checked=true;
-  const o=document.querySelector('.ft-o');if(o)o.open=false;syncMode();fsum();}
+  const o=document.querySelector('.ft-o');if(o)o.open=false;syncMode();fsum();
+  $('freset').hidden=false;}
 function fsum(){const lunar=$('cal-l').checked,t=lunar?($('sj').value==='unk'?'시간 모름':$('sj').selectedOptions[0].text.split(' (')[0]):($('tUnknown').checked?'시간 모름':($('t').value||'시각 입력 전'));
   $('fsum').innerHTML=[$('g-f').checked?'여자':'남자',(lunar?'음력':'양력')+($('leap').checked&&lunar?' 윤달':''),($('y').value||$('m').value||$('d').value)?`${$('y').value||'?'}년 ${$('m').value||'?'}월 ${$('d').value||'?'}일`:'생년월일 입력 전',t].map(x=>`<span>${esc(x)}</span>`).join('');}
-$('f').addEventListener('input',()=>fsum());$('f').addEventListener('change',()=>fsum());
+$('f').addEventListener('input',()=>{fsum();$('freset').hidden=true;});$('f').addEventListener('change',()=>fsum());
 
 function compute(){
   const lunar=$('cal-l').checked, gender=+document.querySelector('input[name=gender]:checked').value;
@@ -1429,13 +1431,14 @@ function run(isExample,quiet){
   try{$('err').textContent='';const r=compute();state.r=r;render(r);renderFortune(r);if(!isExample)store.set(LAST,readForm());
     if(!isExample&&!quiet)document.querySelector('.tabs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     if(isExample)$('meta').firstElementChild.insertAdjacentHTML('beforeend','<span class="tag">예시</span>');
-    clearForm();}
+    clearForm();if(!quiet&&!isExample)toast('사주를 보았습니다. 입력칸은 비웠어요.');}
   catch(e){$('err').textContent=typeof e==='string'?e:'계산 중 문제가 생겼습니다. 입력값을 확인해 주세요.';if(typeof e!=='string')console.error(e);}
 }
 $('f').addEventListener('submit',ev=>{ev.preventDefault();current=null;renderPeople();run(false);});
 // 다른 홈페이지 안에 끼워 넣었을 때 높이 알려주기
 if(window.parent!==window&&'ResizeObserver' in window){let last=0;const send=()=>{const h=document.documentElement.scrollHeight;if(Math.abs(h-last)>2){last=h;try{parent.postMessage({type:'manse-height',h},'*');}catch(e){}}};new ResizeObserver(send).observe(document.body);send();}
 initTabs();renderPeople();
+addEventListener('pageshow',()=>setTimeout(()=>{clearForm();$('freset').hidden=true;},0));
 const last=store.get(LAST,null);if(last){writeForm(last);syncMode();run(false,true);}else{syncMode();run(true);}
 })();
 </script>
