@@ -625,6 +625,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="ijNote"></p>
     </div>
     <div class="card">
+      <h2>2027년 정미년 미리보기 <span class="sub">丁未年 · 다가오는 해와 내 원국</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">2027년은 붉은 양의 해, 정미(丁未)년입니다(입춘 2월 4일 무렵부터). 새해의 두 글자 丁·未가 내 원국과 어떻게 만나는지 미리 살펴봅니다.</p>
+      <div id="nyBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="nyNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1091,6 +1097,21 @@ function render(r){
     const g=P.d[0], z=P.d[1], c=CL[GEL[g]];
     $('ijBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="font-size:17px">${c[0]} ${TN[z]}</b> <span class="mini">${GK[g]}${ZK[z]}일주 <span class="hz">${GAN[g]}${ZHI[z]}</span> · ${c[1]}(${EL[GEL[g]]}) + ${TN[z]}(${ZHI[z]})</span><div style="margin-top:6px;font-size:14px;line-height:1.6"><b>색 ${c[0]}</b> — ${c[2]}</div><div style="margin-top:4px;font-size:14px;line-height:1.6"><b>동물 ${TN[z]}</b> — ${AN[z]}</div></div>`;
     $('ijNote').innerHTML='띠(태어난 해의 동물)와 일주 동물은 다릅니다. 띠는 바깥에서 보이는 나, 일주는 나 자신과 가까운 사람(배우자 자리)을 본다고 풀이합니다. 동물·색 성향은 전통 상징을 쉽게 풀어 쓴 참고 자료이니 재미·참고용으로 봐 주세요.';}
+   {// 2027 정미년 미리보기
+    const yg=3, yz=7, ZN={y:'년지',m:'월지',d:'일지',h:'시지'}, ks=['y','m','d'].concat(r.known&&P.h?['h']:[]);
+    const REL={1:['충(沖)','丑未가 부딪칩니다. 이사·이직·관계처럼 자리가 바뀌는 일이 생기기 쉬워, 큰 결정은 서두르지 않는 편이 좋다고 봅니다.'],
+      6:['육합(六合)','午未가 묶입니다. 도와주는 사람과 손잡을 일이 생기고, 그 자리의 인연이 가까워진다고 봅니다.'],
+      11:['반합(亥未·木局)','亥卯未 목국의 반쪽이 맞춰집니다. 새 일을 키우고 넓히는 힘이 붙는다고 풀이합니다.'],
+      3:['반합(卯未·木局)','亥卯未 목국의 반쪽이 맞춰집니다. 계획한 일이 모양을 갖추기 쉽다고 풀이합니다.'],
+      10:['형(刑)','丑戌未 삼형의 한 짝입니다. 말과 서류에서 다툼이 생기기 쉬우니 약속·계약을 꼼꼼히 확인하라고 봅니다.'],
+      0:['원진·해(怨嗔·害)','子未는 서로 껄끄러운 짝입니다. 가까운 사이에서 오해가 쌓이기 쉬우니 서운한 점은 바로 말로 푸는 편이 좋다고 봅니다.'],
+      7:['같은 글자(未)','새해와 같은 글자가 있어 그 자리의 기운이 한 해 동안 두드러진다고 봅니다.']};
+    const rows=[];ks.forEach(k=>{const z=P[k][1];if(REL[z])rows.push(`<div class="mini" style="margin-top:4px">${ZN[k]} <span class="hz">${ZHI[z]}</span> ↔ <span class="hz">未</span> <b>${REL[z][0]}</b> — ${REL[z][1]}</div>`);});
+    const yb=P.y[1], sam=[11,3,7].includes(yb);
+    const g1=sipsin(P.d[0],yg), g2=sipsin(P.d[0],ZMAIN[yz]);
+    const SS_KEY=n=>({비견:'비겁',겁재:'비겁',식신:'식상',상관:'식상',편재:'재성',정재:'재성',편관:'관성',정관:'관성',편인:'인성',정인:'인성'})[n];
+    $('nyBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="font-size:17px">붉은 양 <span class="hz">丁未</span></b> <span class="mini">${GK[P.d[0]]}일간 기준</span><div style="margin-top:6px;font-size:14px;line-height:1.6">천간 <span class="hz">丁</span>은 내게 <b>${g1}</b>, 지지 <span class="hz">未</span>(본기 己)는 <b>${g2}</b>입니다. ${g1}·${g2}의 기운(${SS_GROUP[SS_KEY(g1)]||''}${SS_KEY(g1)!==SS_KEY(g2)?' · '+(SS_GROUP[SS_KEY(g2)]||''):''})이 한 해의 바탕이 된다고 봅니다.</div>${rows.length?rows.join(''):'<div class="mini" style="margin-top:4px">원국의 지지와 未가 뚜렷한 충·합·형을 이루지 않아, 큰 흔들림 없이 무난한 흐름으로 봅니다.</div>'}${sam?`<div class="mini" style="margin-top:6px;color:#e11d48">띠(${ZHI[yb]})가 亥卯未에 들어 2027년은 <b>날삼재</b>(삼재가 끝나 가는 해)입니다. 마무리를 차분히 하면 된다고 봅니다.</div>`:''}</div>`;
+    $('nyNote').innerHTML='새해 운은 대운과 원국 전체의 강약까지 함께 봐야 하므로, 여기서는 새해 두 글자와 내 지지의 관계만 간단히 보여 드립니다. 위 세운 표에서 2027년을 고르면 점수와 함께 더 자세히 볼 수 있습니다. 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시지는 빼고 보았습니다.');}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
