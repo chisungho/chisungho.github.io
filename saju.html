@@ -627,8 +627,14 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
     <div class="card">
       <h2>2027년 정미년 미리보기 <span class="sub">丁未年 · 다가오는 해와 내 원국</span></h2>
       <p class="mini" style="margin:-4px 0 10px">2027년은 붉은 양의 해, 정미(丁未)년입니다(입춘 2월 4일 무렵부터). 새해의 두 글자 丁·未가 내 원국과 어떻게 만나는지 미리 살펴봅니다.</p>
-      <div id="nyBox" style="display:grid;gap:8px"></div>
-      <p class="note" id="nyNote"></p>
+      <div id="ny27Box" style="display:grid;gap:8px"></div>
+      <p class="note" id="ny27Note"></p>
+    </div>
+    <div class="card">
+      <h2>십신으로 보는 적성 <span class="sub">十神 · 어울리는 일과 일하는 방식</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">일간을 뺀 원국의 천간과 지지 본기를 십신 다섯 갈래(비겁·식상·재성·관성·인성)로 세어, 가장 두드러진 기운으로 어울리는 일과 일하는 방식을 풀어 봅니다.</p>
+      <div id="jobBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="jobNote"></p>
     </div>
     <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
@@ -1110,8 +1116,20 @@ function render(r){
     const yb=P.y[1], sam=[11,3,7].includes(yb);
     const g1=sipsin(P.d[0],yg), g2=sipsin(P.d[0],ZMAIN[yz]);
     const SS_KEY=n=>({비견:'비겁',겁재:'비겁',식신:'식상',상관:'식상',편재:'재성',정재:'재성',편관:'관성',정관:'관성',편인:'인성',정인:'인성'})[n];
-    $('nyBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="font-size:17px">붉은 양 <span class="hz">丁未</span></b> <span class="mini">${GK[P.d[0]]}일간 기준</span><div style="margin-top:6px;font-size:14px;line-height:1.6">천간 <span class="hz">丁</span>은 내게 <b>${g1}</b>, 지지 <span class="hz">未</span>(본기 己)는 <b>${g2}</b>입니다. ${g1}·${g2}의 기운(${SS_GROUP[SS_KEY(g1)]||''}${SS_KEY(g1)!==SS_KEY(g2)?' · '+(SS_GROUP[SS_KEY(g2)]||''):''})이 한 해의 바탕이 된다고 봅니다.</div>${rows.length?rows.join(''):'<div class="mini" style="margin-top:4px">원국의 지지와 未가 뚜렷한 충·합·형을 이루지 않아, 큰 흔들림 없이 무난한 흐름으로 봅니다.</div>'}${sam?`<div class="mini" style="margin-top:6px;color:#e11d48">띠(${ZHI[yb]})가 亥卯未에 들어 2027년은 <b>날삼재</b>(삼재가 끝나 가는 해)입니다. 마무리를 차분히 하면 된다고 봅니다.</div>`:''}</div>`;
-    $('nyNote').innerHTML='새해 운은 대운과 원국 전체의 강약까지 함께 봐야 하므로, 여기서는 새해 두 글자와 내 지지의 관계만 간단히 보여 드립니다. 위 세운 표에서 2027년을 고르면 점수와 함께 더 자세히 볼 수 있습니다. 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시지는 빼고 보았습니다.');}
+    $('ny27Box').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><b style="font-size:17px">붉은 양 <span class="hz">丁未</span></b> <span class="mini">${GK[P.d[0]]}일간 기준</span><div style="margin-top:6px;font-size:14px;line-height:1.6">천간 <span class="hz">丁</span>은 내게 <b>${g1}</b>, 지지 <span class="hz">未</span>(본기 己)는 <b>${g2}</b>입니다. ${g1}·${g2}의 기운(${SS_GROUP[SS_KEY(g1)]||''}${SS_KEY(g1)!==SS_KEY(g2)?' · '+(SS_GROUP[SS_KEY(g2)]||''):''})이 한 해의 바탕이 된다고 봅니다.</div>${rows.length?rows.join(''):'<div class="mini" style="margin-top:4px">원국의 지지와 未가 뚜렷한 충·합·형을 이루지 않아, 큰 흔들림 없이 무난한 흐름으로 봅니다.</div>'}${sam?`<div class="mini" style="margin-top:6px;color:#e11d48">띠(${ZHI[yb]})가 亥卯未에 들어 2027년은 <b>날삼재</b>(삼재가 끝나 가는 해)입니다. 마무리를 차분히 하면 된다고 봅니다.</div>`:''}</div>`;
+    $('ny27Note').innerHTML='새해 운은 대운과 원국 전체의 강약까지 함께 봐야 하므로, 여기서는 새해 두 글자와 내 지지의 관계만 간단히 보여 드립니다. 위 세운 표에서 2027년을 고르면 점수와 함께 더 자세히 볼 수 있습니다. 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시지는 빼고 보았습니다.');}
+   {// 십신 적성 풀이
+    const KEY=n=>({비견:'비겁',겁재:'비겁',식신:'식상',상관:'식상',편재:'재성',정재:'재성',편관:'관성',정관:'관성',편인:'인성',정인:'인성'})[n];
+    const ks=['y','m','d'].concat(r.known&&P.h?['h']:[]), c={비겁:0,식상:0,재성:0,관성:0,인성:0}, dg=P.d[0];
+    ks.forEach(k=>{if(k!=='d')c[KEY(sipsin(dg,P[k][0]))]++; c[KEY(sipsin(dg,ZMAIN[P[k][1]]))]++;});
+    const JOB={비겁:['독립·자영업형','스스로 판을 짜고 책임지는 일에 힘이 납니다. 자영업·프리랜서·운동·영업처럼 내 몫이 분명한 일, 동료와 경쟁하며 크는 자리가 잘 맞는다고 봅니다.','혼자 다 하려다 지치기 쉬우니 맡길 일은 나누는 편이 좋습니다.'],
+      식상:['표현·기술형','생각을 말·글·손재주로 풀어내는 일에 강합니다. 강의·상담·디자인·요리·콘텐츠 제작·연구 개발처럼 결과물을 만들어 보여 주는 일이 잘 맞는다고 봅니다.','틀에 묶인 일은 답답해하기 쉬우니 재량이 있는 자리를 고르면 좋습니다.'],
+      재성:['현실·관리형','돈과 물건, 숫자의 흐름을 읽는 감각이 있습니다. 유통·무역·회계·재무·부동산·사업 관리처럼 성과가 눈에 보이는 일이 잘 맞는다고 봅니다.','눈앞의 이익만 좇다 사람을 놓치지 않도록 균형을 잡으면 좋습니다.'],
+      관성:['조직·책임형','규칙과 질서 안에서 맡은 일을 끝까지 해내는 힘이 있습니다. 공무원·공기업·군경·법무·관리직처럼 체계와 직급이 분명한 자리가 잘 맞는다고 봅니다.','스스로를 너무 몰아세우기 쉬우니 쉬는 시간도 일정에 넣으면 좋습니다.'],
+      인성:['학문·지원형','배우고 정리하고 가르치는 일에 마음이 갑니다. 교육·연구·출판·자격 전문직·복지·상담처럼 지식과 돌봄을 다루는 일이 잘 맞는다고 봅니다.','생각이 길어 실행이 늦어질 수 있으니 작은 일부터 바로 시작하면 좋습니다.']};
+    const ord=Object.keys(c).sort((a,b)=>c[b]-c[a]), top=ord.filter(k=>c[k]===c[ord[0]]).slice(0,2), none=ord.filter(k=>c[k]===0);
+    $('jobBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><div class="mini">${ord.map(k=>`${k} <b>${c[k]}</b>`).join(' · ')}</div>`+top.map(k=>`<div style="margin-top:8px;font-size:14px;line-height:1.6"><b style="font-size:16px">${JOB[k][0]}</b> <span class="mini">${k} · ${SS_GROUP[k]}</span><br>${JOB[k][1]} <span class="mini">${JOB[k][2]}</span></div>`).join('')+`</div>`;
+    $('jobNote').innerHTML=(none.length?`원국에 ${none.join('·')}이(가) 드러나 있지 않습니다. 그 기운이 들어오는 대운·세운에 관련된 일의 기회가 열린다고 봅니다. `:'')+'적성은 십신 개수만이 아니라 신강·신약과 격국까지 함께 봐야 하므로, 여기서는 가장 두드러진 기운으로 큰 방향만 보여 드립니다. 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
