@@ -637,6 +637,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="jobNote"></p>
     </div>
     <div class="card">
+      <h2>육친 풀이 <span class="sub">六親 · 십신으로 보는 가족과 인연</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">명리에서는 십신을 가족과 주변 사람에 짝지어 봅니다(육친). 원국에 그 십신이 몇 개, 어느 자리에 있는지로 그 인연의 무게를 가볍게 살펴봅니다.</p>
+      <div id="ycBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="ycNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1130,6 +1136,18 @@ function render(r){
     const ord=Object.keys(c).sort((a,b)=>c[b]-c[a]), top=ord.filter(k=>c[k]===c[ord[0]]).slice(0,2), none=ord.filter(k=>c[k]===0);
     $('jobBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><div class="mini">${ord.map(k=>`${k} <b>${c[k]}</b>`).join(' · ')}</div>`+top.map(k=>`<div style="margin-top:8px;font-size:14px;line-height:1.6"><b style="font-size:16px">${JOB[k][0]}</b> <span class="mini">${k} · ${SS_GROUP[k]}</span><br>${JOB[k][1]} <span class="mini">${JOB[k][2]}</span></div>`).join('')+`</div>`;
     $('jobNote').innerHTML=(none.length?`원국에 ${none.join('·')}이(가) 드러나 있지 않습니다. 그 기운이 들어오는 대운·세운에 관련된 일의 기회가 열린다고 봅니다. `:'')+'적성은 십신 개수만이 아니라 신강·신약과 격국까지 함께 봐야 하므로, 여기서는 가장 두드러진 기운으로 큰 방향만 보여 드립니다. 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
+   {// 육친 풀이 (십신 → 가족·인연)
+    const KEY=n=>({비견:'비겁',겁재:'비겁',식신:'식상',상관:'식상',편재:'재성',정재:'재성',편관:'관성',정관:'관성',편인:'인성',정인:'인성'})[n];
+    const ks=['y','m','d'].concat(r.known&&P.h?['h']:[]), dg=P.d[0], c={비겁:[],식상:[],재성:[],관성:[],인성:[]};
+    const PN={y:'년',m:'월',d:'일',h:'시'};
+    ks.forEach(k=>{if(k!=='d')c[KEY(sipsin(dg,P[k][0]))].push(PN[k]+'간'); c[KEY(sipsin(dg,ZMAIN[P[k][1]]))].push(PN[k]+'지');});
+    const M=!!r.gender;
+    const WHO=M?{비겁:'형제·친구·동료',식상:'후배·아랫사람(장모)',재성:'아버지·아내',관성:'자녀·직장 상사',인성:'어머니·스승'}
+             :{비겁:'형제·친구·동료',식상:'자녀·후배',재성:'아버지·시어머니',관성:'남편·직장 상사',인성:'어머니·스승'};
+    const lv=n=>n===0?'드러나지 않음':n===1?'적당함':n===2?'뚜렷함':'많음';
+    $('ycBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px">`+Object.keys(c).map(k=>`<div style="margin-top:4px;font-size:14px;line-height:1.6"><b>${k}</b> <span class="mini">${WHO[k]}</span> — ${c[k].length}개 · ${lv(c[k].length)}${c[k].length?` <span class="mini">(${c[k].join('·')})</span>`:''}</div>`).join('')+`</div>`;
+    const top=Object.keys(c).sort((a,b)=>c[b].length-c[a].length)[0], none=Object.keys(c).filter(k=>!c[k].length);
+    $('ycNote').innerHTML=`${top}(${WHO[top]})이 ${c[top].length}개로 가장 많아 이 인연과 주고받는 일이 삶에서 큰 몫을 한다고 봅니다. `+(none.length?`${none.join('·')}은(는) 원국에 드러나지 않았는데, 인연이 없다는 뜻이 아니라 서로 거리를 두고 지내거나 대운·세운에서 그 기운이 올 때 관계가 가까워진다고 풀이합니다. `:'')+`일지(배우자 자리)는 ${KEY(sipsin(dg,ZMAIN[P.d[1]]))}입니다. 육친은 전통 명리의 상징적 짝짓기라 실제 가족 관계를 단정하지 않으니 재미·참고용으로 봐 주세요.`+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
