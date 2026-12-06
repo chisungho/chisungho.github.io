@@ -1,6 +1,41 @@
 {
- "updated": "2026-12-07 00:09",
+ "updated": "2026-12-07 07:30",
  "items": [
+  {
+   "id": "261207-s1-naver",
+   "date": "2026-12-07 07:29",
+   "title": "양자내성암호, 내 은행앱은 괜찮을까",
+   "imgs": [
+    "info/img/261207-s1-naver/card1.webp",
+    "info/img/261207-s1-naver/card2.webp",
+    "info/img/261207-s1-naver/card3.webp",
+    "info/img/261207-s1-naver/card4.webp",
+    "info/img/261207-s1-naver/card5.webp",
+    "info/img/261207-s1-naver/card6.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261206-s6-naver",
    "date": "2026-12-06 20:24",
@@ -963,40 +998,6 @@
     "info/img/p_1130_0706-p1/card3.webp",
     "info/img/p_1130_0706-p1/card4.webp",
     "info/img/p_1130_0706-p1/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "p_1129_1740-p1",
-   "date": "2026-11-29 18:26",
-   "title": "증안펀드, 시총의 0.25%뿐이다",
-   "imgs": [
-    "info/img/p_1129_1740-p1/card1.webp",
-    "info/img/p_1129_1740-p1/card2.webp",
-    "info/img/p_1129_1740-p1/card3.webp",
-    "info/img/p_1129_1740-p1/card4.webp",
-    "info/img/p_1129_1740-p1/card5.webp"
    ],
    "links": [
     {
