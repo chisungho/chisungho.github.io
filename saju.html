@@ -643,6 +643,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="ycNote"></p>
     </div>
     <div class="card">
+      <h2>왕상휴수사 풀이 <span class="sub">旺相休囚死 · 태어난 달로 보는 오행의 힘</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">같은 오행이라도 태어난 계절(월지)에 따라 힘이 다릅니다. 제철인 기운은 왕(旺), 계절이 도와주는 기운은 상(相), 계절을 낳느라 쉬는 기운은 휴(休), 계절에 갇힌 기운은 수(囚), 계절에 눌린 기운은 사(死)로 봅니다.</p>
+      <div id="wsBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="wsNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1149,6 +1155,16 @@ function render(r){
     const top=Object.keys(c).sort((a,b)=>c[b].length-c[a].length)[0], none=Object.keys(c).filter(k=>!c[k].length);
     $('ycNote').innerHTML=`${top}(${WHO[top]})이 ${c[top].length}개로 가장 많아 이 인연과 주고받는 일이 삶에서 큰 몫을 한다고 봅니다. `+(none.length?`${none.join('·')}은(는) 원국에 드러나지 않았는데, 인연이 없다는 뜻이 아니라 서로 거리를 두고 지내거나 대운·세운에서 그 기운이 올 때 관계가 가까워진다고 풀이합니다. `:'')+`일지(배우자 자리)는 ${KEY(sipsin(dg,ZMAIN[P.d[1]]))}입니다. 육친은 전통 명리의 상징적 짝짓기라 실제 가족 관계를 단정하지 않으니 재미·참고용으로 봐 주세요.`+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
    $('yyNote').innerHTML='지지의 음양은 子·午·巳·亥를 쓰임(用)으로 바꿔 보는 견해도 있어, 여기서는 순서대로 나누는 기본 기준(子寅辰午申戌 양)을 따랐습니다. 음양 비율은 성향을 가볍게 보는 참고 자료이며 좋고 나쁨이 아니니 재미·참고용으로 봐 주세요.'+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
+
+  {// 왕상휴수사 (월지 계절 기준)
+   const P2=r.P, se=ZEL[P2.m[1]], dEl=GEL[P2.d[0]];
+   const SEA=['봄(목)','여름(화)','환절기(토)','가을(금)','겨울(수)'];
+   const ST=[['旺','왕','제철이라 가장 힘이 셉니다'],['相','상','계절의 도움을 받아 힘이 붙습니다'],['死','사','계절에 눌려 힘이 가장 약합니다'],['囚','수','계절에 갇혀 힘을 쓰기 어렵습니다'],['休','휴','계절을 낳고 쉬는 중이라 힘이 줄었습니다']];
+   const st=e=>ST[(e-se+5)%5];
+   const c5=[0,0,0,0,0];Object.values(P2).forEach(p=>{if(p){c5[GEL[p[0]]]++;c5[ZEL[p[1]]]++;}});
+   $('wsBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><div class="mini">태어난 달 ${ZHI[P2.m[1]]}(${ZK[P2.m[1]]})월 · ${SEA[se]}</div>`+[0,1,2,3,4].map(e=>{const t=st(e);return `<div style="margin-top:6px;font-size:14px;line-height:1.6"><b style="color:var(--${['wood','fire','earth','metal','water'][e]})">${ELH[e]} ${EL[e]}</b> — <b>${t[0]}(${t[1]})</b> <span class="mini">${t[2]} · 원국 ${c5[e]}개${e===dEl?' · 일간':''}</span></div>`;}).join('')+`</div>`;
+   const me=st(dEl);
+   $('wsNote').innerHTML=`일간 ${GK[P2.d[0]]}${EL[dEl]}은(는) 태어난 달에서 <b>${me[0]}(${me[1]})</b>입니다. `+(me[1]==='왕'||me[1]==='상'?'제때를 만나 스스로 힘을 쓰기 좋은 바탕으로 봅니다. ':'계절의 힘을 덜 받은 만큼 원국의 다른 글자(같은 오행·나를 낳는 오행)나 대운의 도움이 중요하다고 봅니다. ')+'왕상휴수사는 월지 한 글자만 보는 기초 기준이라, 실제 강약은 위 신강·신약 풀이처럼 여덟 글자 전체로 함께 판단합니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
