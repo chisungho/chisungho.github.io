@@ -649,6 +649,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="wsNote"></p>
     </div>
     <div class="card">
+      <h2>오행 유통 풀이 <span class="sub">五行流通 · 원국에서 기운이 흐르는 길</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">오행은 목→화→토→금→수→목 순서로 서로를 낳습니다(상생). 원국에 이 고리가 끊기지 않고 이어질수록 기운이 막힘없이 흐른다(유통)고 보고, 빠진 오행이 있으면 그 자리에서 흐름이 멈춘다고 봅니다.</p>
+      <div id="flBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="flNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1165,6 +1171,17 @@ function render(r){
    $('wsBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px"><div class="mini">태어난 달 ${ZHI[P2.m[1]]}(${ZK[P2.m[1]]})월 · ${SEA[se]}</div>`+[0,1,2,3,4].map(e=>{const t=st(e);return `<div style="margin-top:6px;font-size:14px;line-height:1.6"><b style="color:var(--${['wood','fire','earth','metal','water'][e]})">${ELH[e]} ${EL[e]}</b> — <b>${t[0]}(${t[1]})</b> <span class="mini">${t[2]} · 원국 ${c5[e]}개${e===dEl?' · 일간':''}</span></div>`;}).join('')+`</div>`;
    const me=st(dEl);
    $('wsNote').innerHTML=`일간 ${GK[P2.d[0]]}${EL[dEl]}은(는) 태어난 달에서 <b>${me[0]}(${me[1]})</b>입니다. `+(me[1]==='왕'||me[1]==='상'?'제때를 만나 스스로 힘을 쓰기 좋은 바탕으로 봅니다. ':'계절의 힘을 덜 받은 만큼 원국의 다른 글자(같은 오행·나를 낳는 오행)나 대운의 도움이 중요하다고 봅니다. ')+'왕상휴수사는 월지 한 글자만 보는 기초 기준이라, 실제 강약은 위 신강·신약 풀이처럼 여덟 글자 전체로 함께 판단합니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 오행 유통 (상생 고리)
+   const P3=r.P, c5=[0,0,0,0,0];Object.values(P3).forEach(p=>{if(p){c5[GEL[p[0]]]++;c5[ZEL[p[1]]]++;}});
+   const col=['wood','fire','earth','metal','water'];
+   const chain=[0,1,2,3,4,0].map((e,k)=>`<b style="color:var(--${col[e]});${c5[e]?'':'opacity:.35;text-decoration:line-through'}">${ELH[e]}${EL[e]} ${k<5?c5[e]:''}</b>`).join(' <span class="mini">→</span> ');
+   const miss=[0,1,2,3,4].filter(e=>!c5[e]);
+   let best=0,bs=0;for(let st=0;st<5;st++){let L=0;while(L<5&&c5[(st+L)%5])L++;if(L>best){best=L;bs=st;}}
+   const run=best===5?'다섯 오행이 모두 있어 고리가 한 바퀴 이어집니다':Array.from({length:best},(_,k)=>EL[(bs+k)%5]).join('→');
+   const dEl=GEL[P3.d[0]];
+   $('flBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.9">${chain}<div class="mini" style="margin-top:4px">가장 길게 이어진 흐름: ${run}${best<5&&best>0?` (${best}단계)`:''}</div></div>`;
+   $('flNote').innerHTML=(miss.length===0?'원국에 다섯 오행이 다 있어 기운이 한 바퀴 돌아 흐르는 사주로 봅니다. 한쪽으로 치우쳐도 막힌 곳을 다른 오행이 이어 주어 회복이 빠른 편이라고 풉니다. ':`원국에 ${miss.map(e=>EL[e]).join('·')}이(가) 없어 그 자리에서 상생 흐름이 끊깁니다. 끊긴 다음 오행은 앞에서 기운을 받지 못하니, 빠진 오행의 색·방향·계절을 가까이하거나 그 기운이 오는 대운·세운에 흐름이 이어진다고 봅니다. `)+`일간 ${EL[dEl]}은(는) ${EL[(dEl+4)%5]}에게서 기운을 받고(${c5[(dEl+4)%5]}개) ${EL[(dEl+1)%5]}(으)로 기운을 내보냅니다(${c5[(dEl+1)%5]}개). 유통은 오행 개수만 보는 기초 기준이라 실제 흐름은 합·충과 계절까지 함께 봅니다. 재미·참고용으로 봐 주세요.`+(r.known?'':' 시간을 몰라 시주는 빼고 보았습니다.');}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
