@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-09 15:43",
+ "updated": "2026-12-09 15:51",
  "items": [
   {
-   "id": "261208-s5-naver",
-   "date": "2026-12-09 15:39",
-   "title": "피클 AI 로그인 막힘, 뭘 확인할까",
+   "id": "261209-s2-naver",
+   "date": "2026-12-09 15:47",
+   "title": "AI 에이전트 바꿔도 자료는 따라올까",
    "imgs": [
-    "info/img/261208-s5-naver/card1.webp",
-    "info/img/261208-s5-naver/card2.webp",
-    "info/img/261208-s5-naver/card3.webp",
-    "info/img/261208-s5-naver/card4.webp",
-    "info/img/261208-s5-naver/card5.webp",
-    "info/img/261208-s5-naver/card6.webp"
+    "info/img/261209-s2-naver/card1.webp",
+    "info/img/261209-s2-naver/card2.webp",
+    "info/img/261209-s2-naver/card3.webp",
+    "info/img/261209-s2-naver/card4.webp",
+    "info/img/261209-s2-naver/card5.webp",
+    "info/img/261209-s2-naver/card6.webp"
    ],
    "links": [
     {
@@ -37,16 +37,16 @@
    ]
   },
   {
-   "id": "261209-s2-naver",
-   "date": "2026-12-09 11:13",
-   "title": "AI 에이전트 바꿔도 자료는 따라올까",
+   "id": "261208-s5-naver",
+   "date": "2026-12-09 15:39",
+   "title": "피클 AI 로그인 막힘, 뭘 확인할까",
    "imgs": [
-    "info/img/261209-s2-naver/card1.webp",
-    "info/img/261209-s2-naver/card2.webp",
-    "info/img/261209-s2-naver/card3.webp",
-    "info/img/261209-s2-naver/card4.webp",
-    "info/img/261209-s2-naver/card5.webp",
-    "info/img/261209-s2-naver/card6.webp"
+    "info/img/261208-s5-naver/card1.webp",
+    "info/img/261208-s5-naver/card2.webp",
+    "info/img/261208-s5-naver/card3.webp",
+    "info/img/261208-s5-naver/card4.webp",
+    "info/img/261208-s5-naver/card5.webp",
+    "info/img/261208-s5-naver/card6.webp"
    ],
    "links": [
     {
