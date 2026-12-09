@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 22:43",
+ "updated": "2026-12-09 12:43",
  "source": "https://link.inpock.co.kr/hgy671001",
  "items": [
   {
@@ -53661,17 +53661,6 @@
    "group": "numbered"
   },
   {
-   "id": 8318140,
-   "no": 68,
-   "name": "[베스트 오브 베스트] 스페인+포르투갈 9일 1급 호텔 2박 up, 론다 티",
-   "url": "https://naver.me/G8fRlPRC",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/11/2026-11-11-1794381219618.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8318132,
    "no": 65,
    "name": "헬로우슬립 [내일도착] 부드러운 카스테라 워싱 사계절용 항균 옥수수솜 차렵이",
@@ -54109,6 +54098,17 @@
    "src": "coupang",
    "srcName": "쿠팡",
    "note": "쿠팡 파트너스 활동으로 일정액의 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8282842,
+   "no": 19,
+   "name": "스페인 포르투갈, 9일이면",
+   "url": "https://naver.me/G8fRlPRC",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/9/2026-11-9-1794189331969.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
    "group": "numbered"
   },
   {
@@ -54607,6 +54607,226 @@
    "group": "numbered"
   },
   {
+   "id": 8736756,
+   "no": null,
+   "name": "T303 [광고] [출발확정] 하와이 7일 와이키키리조트 파샬오션뷰 2일관광 쿠알로아랜치무비사",
+   "url": "https://naver.me/x4lgUAVR",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786833418.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736755,
+   "no": null,
+   "name": "T302 [광고] [골든가이드 / 남자 룸조인 가능] 미서부 9일 베스트셀러 4대캐년 자이언캐",
+   "url": "https://naver.me/5l2mWrZJ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786830111.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736741,
+   "no": null,
+   "name": "T301 [광고] [출발확정] [여행핫딜] [HIT상품] [노팁/노옵션] [공항라운지] [품격",
+   "url": "https://naver.me/xk9YpHub",
+   "img": "",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736737,
+   "no": null,
+   "name": "T271 [광고] 출발확정/조인행사[스테디셀러] 홍콩+마카오 핵심 5일 (간식증정/1일자유)",
+   "url": "https://naver.me/Fx2prBwZ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786766690.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736736,
+   "no": null,
+   "name": "T300 [광고] [홈쇼따라잡기] 프리미엄 연태 3일 오전출발 노옵션+노쇼핑 힐튼호텔 오션뷰업",
+   "url": "https://naver.me/xYN8Z3Ki",
+   "img": "",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736723,
+   "no": null,
+   "name": "T299 [광고] [꽤 괜찮은 여행] 발칸 동유럽 6개국 11일 크슬체오헝폴 / 2대궁전, 야",
+   "url": "https://naver.me/GzdoMOlk",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786754983.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736720,
+   "no": null,
+   "name": "T298 [광고] [완벽한 밀도] 동유럽 3개국 7일 헝오체 / 대도시 자유시간 / 2대 야경",
+   "url": "https://naver.me/FmG7Ccnl",
+   "img": "",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736706,
+   "no": null,
+   "name": "T297 [광고] 잔여 1석 [마음산책, 함께보다] 스페인+포르투갈 9일 바르셀로나/리스본 자",
+   "url": "https://naver.me/5HybwPLq",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786691896.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736705,
+   "no": null,
+   "name": "T296 [광고] 대만4일 홈쇼핑방영 101빌딩 특식4회 진에어항공",
+   "url": "https://naver.me/51utAnIW",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786685503.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736698,
+   "no": null,
+   "name": "T295 [광고] [출발확정] 규슈 3일 벳푸천연노천온천 월드체인특급 힐튼숙박 호텔뷔페즐기기",
+   "url": "https://naver.me/xfbdVEBL",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786677036.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736696,
+   "no": null,
+   "name": "T294 [광고] [온천 2박+ 시내스파 1박] 북해도/비에이/오비히로 4일 [모르온천/팁포함",
+   "url": "https://naver.me/xM53XI7p",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786673727.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736675,
+   "no": null,
+   "name": "T292 [광고] [출발확정/설연휴][온세일, 사가] 일본 3대 미인온천/사가/유후인 3일 (",
+   "url": "https://naver.me/G5kMNeoR",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786597016.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736674,
+   "no": null,
+   "name": "T291 [광고] 부산출발 삿포로 4일 한번에 다보는 꽉찬일정 온천호텔 2박 특식3회+스노우래",
+   "url": "https://naver.me/FyArhPzQ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786593477.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736672,
+   "no": null,
+   "name": "T290 [광고] [출발확정]<전일관광/노쇼핑>[월드체인호텔] 싱가포르 3박5일",
+   "url": "https://naver.me/FgEQkF5Z",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786590142.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736666,
+   "no": null,
+   "name": "T289 [광고] 설 연휴 특가 [노옵션하노이/하롱베이] 5성 월드체인 38만원 상당 혜택 비",
+   "url": "https://naver.me/xtNsfCnW",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786581488.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736655,
+   "no": null,
+   "name": "T288 [광고] 설연휴 선착순 특가[김포출발/간사이파인빌라]교토/고베/나라/오사카 4일 [팁",
+   "url": "https://naver.me/GKI0RiId",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786519433.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736653,
+   "no": null,
+   "name": "T287 [광고] [슈퍼위크]<1일자유/노쇼핑>[월드체인호텔] 싱가포르 3박5일",
+   "url": "https://naver.me/FXnBd4Uj",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786516163.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736651,
+   "no": null,
+   "name": "T286 [광고] 출발확정[선착순특가][이즈하라 시내 중심 호텔+티아라몰 쇼핑+라벤더비누 특전",
+   "url": "https://naver.me/xjYQs2l1",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786512826.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736649,
+   "no": null,
+   "name": "T285 [광고] 골든가이드/출발확정후쿠오카3일특급힐튼1박고급히젠야료칸1박료칸온천유후인,벳부,",
+   "url": "https://naver.me/50BUG31T",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/9/2026-12-9-1796786502715.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8736645,
+   "no": null,
+   "name": "T283 [광고] [여행핫딜][출발확정][4성->5성호텔 무료UP] 다낭/바나힐/호이안 3박5",
+   "url": "https://naver.me/5nhKuQ5G",
+   "img": "",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
    "id": 8673533,
    "no": null,
    "name": "T272 [광고] 호주/뉴질랜드 남북섬 12일 골드코스트 왕복직항",
@@ -54662,17 +54882,6 @@
    "group": "numbered"
   },
   {
-   "id": 8673527,
-   "no": null,
-   "name": "T279 [광고] [출발확정]대만4일 홈쇼핑방영 101빌딩 특식4회 진에어항공",
-   "url": "https://naver.me/51utAnIW",
-   "img": "",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8673517,
    "no": null,
    "name": "T278 [광고] 부산출발 삿포로 4일 특전포함 온천호텔2박 6명출확 소운쿄 후라노 비에이 오",
@@ -54711,17 +54920,6 @@
    "name": "T275 [광고] 삿포로 일루미네이션[조금 비쌉니다] 프리미엄 북해도 4일[대한항공/모르온천/",
    "url": "https://naver.me/54KFNXrW",
    "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/5/2026-12-5-1796442319641.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
-   "id": 8673503,
-   "no": null,
-   "name": "T274 [광고] [출발확정][성탄절특가] [이즈하라 시내 호텔+티아라몰 쇼핑+라벤더비누 특전",
-   "url": "https://naver.me/xjYQs2l1",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/5/2026-12-5-1796442319362.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
@@ -54838,17 +55036,6 @@
    "group": "numbered"
   },
   {
-   "id": 8641779,
-   "no": null,
-   "name": "T265 [광고] 10석특가/출발확정 후쿠오카3일특급힐튼1박고급료칸온천유후인,벳부,다자이후",
-   "url": "https://naver.me/50BUG31T",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/3/2026-12-3-1796267549075.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8551796,
    "no": null,
    "name": "T211 [광고] [출발확정] [저녁출발] 괌 5일 힐튼 메인타워 오션뷰룸 공항왕복셔틀 자유여",
@@ -54959,17 +55146,6 @@
    "group": "numbered"
   },
   {
-   "id": 8499817,
-   "no": null,
-   "name": "T202 [광고] [출발확정] 하와이 6일 하얏트리젠시 시티뷰 공항호텔 셔틀포함 에어텔",
-   "url": "https://naver.me/FgE5lQvP",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/23/2026-11-23-1795465302623.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8499812,
    "no": null,
    "name": "T196 [광고] 북해도4일/출발확정/ [일루미네이션 축제][도야썬팔레스/호수뷰]대게뷔페2회+",
@@ -55014,17 +55190,6 @@
    "group": "numbered"
   },
   {
-   "id": 8458520,
-   "no": null,
-   "name": "T188 [광고] [슈퍼위크][출발확정][4성->5성호텔 무료UP] 다낭/바나힐/호이안 3박5",
-   "url": "https://naver.me/5nhKuQ5G",
-   "img": "",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8444791,
    "no": null,
    "name": "T184 [광고] [느리게, 천천히] 스페인+포르투갈 11일 전 일정 1급 포르티망 포르투",
@@ -55058,17 +55223,6 @@
    "group": "numbered"
   },
   {
-   "id": 8429588,
-   "no": null,
-   "name": "T172 [광고] 삿포로 일루미네이션[온천 2박+ 시내스파 1박] 북해도/비에이/오비히로 4일",
-   "url": "https://naver.me/xM53XI7p",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/18/2026-11-18-1795033536269.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8412865,
    "no": null,
    "name": "T168 [광고] [여행핫딜] [출발확정] [유류세고정] [게릴라특가] 시드니 일주 6일 (전",
@@ -55085,6 +55239,28 @@
    "name": "T167 [광고] [여행핫딜] [출발확정] [유류세고정] [베스트셀러] 시드니 일주 6일 (전",
    "url": "https://naver.me/x6JSxFOv",
    "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/17/2026-11-17-1794947052888.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8412856,
+   "no": null,
+   "name": "T162 [광고] [출발확정] 싱가포르 5일 완전특가 1일자유 오셔너리움 슈퍼트리쇼 4성호텔",
+   "url": "https://naver.me/IID3VJKY",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/17/2026-11-17-1794947001582.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8412855,
+   "no": null,
+   "name": "T161 [광고] 출발확정/조인행사[홍콩디즈니랜드] 디즈니랜드 + 시티투어 3박 5일",
+   "url": "https://naver.me/Ix0MZpgD",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/17/2026-11-17-1794946997719.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
@@ -55267,6 +55443,17 @@
    "group": "numbered"
   },
   {
+   "id": 8368287,
+   "no": null,
+   "name": "T118 [광고] [좌석확보 출발확정][오키픽] 오키나와 로와지르본관2박+더비치타워 4일 (츄",
+   "url": "https://naver.me/xB70Eytc",
+   "img": "",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
    "id": 8355323,
    "no": null,
    "name": "T115 [광고] [출발확정] [스마트초이스] 칭다오(청도) 3일 NO쇼핑 월드체인호텔 양꼬치",
@@ -55344,11 +55531,11 @@
    "group": "numbered"
   },
   {
-   "id": 8341100,
+   "id": 8341102,
    "no": null,
-   "name": "T092 [광고] 미서부 9일 베스트셀러 4대캐년 자이언캐년 온천욕",
-   "url": "https://naver.me/5l2mWrZJ",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504521114.webp?w=400",
+   "name": "T094 [광고] [UP][풀커버 자유여행] 초특급 하얏트 리젠시 와이키키 <오션뷰->오션프론",
+   "url": "https://naver.me/xD84faKP",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504527904.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
@@ -55371,6 +55558,17 @@
    "name": "T090 [광고] [출발확정] [NO선택관광] [스마트초이스] 시드니 업그레이드 올인원 6일",
    "url": "https://naver.me/F3E7yqbG",
    "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504436197.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 8341089,
+   "no": null,
+   "name": "T089 [광고] [부산 출발] 괌 두짓타니 / 레이트체크아웃 5일 / 디럭스오션프론트 / 조",
+   "url": "https://naver.me/F05eNaRA",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504432091.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
@@ -55509,17 +55707,6 @@
    "group": "numbered"
   },
   {
-   "id": 8341046,
-   "no": null,
-   "name": "T066 [광고] [출발확정] 홍콩 핵심투어 2박4일 (저녁출발/반일자유)",
-   "url": "https://naver.me/5o0NesMw",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504266520.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8341043,
    "no": null,
    "name": "T063 [광고] 홍콩/마카오 4일 노옵션 핵심관광 꽉찬일정 KE",
@@ -55635,17 +55822,6 @@
    "name": "T049 [광고] [서유럽 베스트셀러] 서유럽 3국 10일 스트라스부르 루체른융프라우프스이",
    "url": "https://naver.me/G8foD8Vz",
    "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504166317.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
-   "id": 8341020,
-   "no": null,
-   "name": "T048 [광고] [마음산책, 함께보다] 스페인+포르투갈 9일 바르셀로나/리스본 자유시간",
-   "url": "https://naver.me/5HybwPLq",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504163150.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
@@ -55773,17 +55949,6 @@
    "group": "numbered"
   },
   {
-   "id": 8340995,
-   "no": null,
-   "name": "T031 [광고] [노옵션하노이/하롱베이] 5성 월드체인 38만원 상당 혜택 비경투어 미슐랭",
-   "url": "https://naver.me/xtNsfCnW",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504047374.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
    "id": 8340994,
    "no": null,
    "name": "T030 [광고] 청수사 교토,단풍시즌[히노데 시내 온천 호텔] 오사카 3일[팁포함/야식라멘+",
@@ -55822,17 +55987,6 @@
    "name": "T025 [광고] 대마도2일/부산출발/노바호/[소아루리조트]/가볍게 떠나는 힐링의섬 대마도 1",
    "url": "https://naver.me/Grgr9Kgn",
    "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504024476.webp?w=400",
-   "src": "travel",
-   "srcName": "여행",
-   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
-   "group": "numbered"
-  },
-  {
-   "id": 8340988,
-   "no": null,
-   "name": "T024 [광고] 김포출발[고즈넉한 중정,간사이 파인빌라] 교토/고베/나라/오사카 4일 [팁+",
-   "url": "https://naver.me/GKI0RiId",
-   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/11/12/2026-11-12-1794504021395.webp?w=400",
    "src": "travel",
    "srcName": "여행",
    "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
