@@ -661,6 +661,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="mxNote"></p>
     </div>
     <div class="card">
+      <h2>월령 사령 풀이 <span class="sub">月令司令 · 절입 후 며칠째 태어났나</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">한 달의 기운은 절기가 바뀐 날(절입)부터 처음·가운데·끝으로 나뉘어, 월지 속 지장간이 차례로 그 달을 맡는다(사령)고 봅니다. 같은 달에 태어나도 절입 뒤 며칠째냐에 따라 그 달을 맡은 천간이 달라집니다.</p>
+      <div id="slBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="slNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -799,7 +805,8 @@ function compute(){
     d:[GAN.indexOf(eDH.getDayGan()),ZHI.indexOf(eDH.getDayZhi())],
     h:known?[GAN.indexOf(eDH.getTimeGan()),ZHI.indexOf(eDH.getTimeZhi())]:null};
   const yun=eYM.getYun(gender);
-  return {P,gender,lunar,solar:{y:solarY,m:solarM,d:solarD},lunarInfo,hour,min,known,hourNote,dstApplied,corrMin,local,yun,std,sect};
+  let jie=null;try{const jq=eYM.getLunar().getPrevJie(false),js=jq.getSolar();jie={name:jq.getName(),utc:Date.UTC(js.getYear(),js.getMonth()-1,js.getDay(),js.getHour(),js.getMinute())-8*3600e3,birth:utc};}catch(e){}
+  return {P,gender,lunar,solar:{y:solarY,m:solarM,d:solarD},lunarInfo,hour,min,known,hourNote,dstApplied,corrMin,local,yun,std,sect,jie};
 }
 
 function glyph(idx,isGan,me){const el=isGan?GEL[idx]:ZEL[idx];
@@ -1211,6 +1218,19 @@ function render(r){
    const m=MX[dg], dE=GEL[dg];
    $('mxBox').innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7"><b style="color:var(--${['wood','fire','earth','metal','water'][dE]})">${GAN[dg]}${ELH[dE]} ${GK[dg]}${EL[dE]} = ${m[0]}</b><div style="margin-top:4px">${m[1]}</div><div class="mini" style="margin-top:6px">${SEA}에 태어난 ${m[0]}: ${NEED[dE][k]}로 봅니다.</div></div>`;
    $('mxNote').innerHTML='물상은 일간 한 글자를 자연에 빗댄 쉬운 비유일 뿐이라, 실제 성향은 원국 여덟 글자와 위의 조후·신강신약 풀이를 함께 봐야 합니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 월령 사령 (月律分野, 절입 후 일수 기준)
+   const SL={2:[[4,7],[2,7],[0,16]],3:[[0,10],[1,20]],4:[[1,9],[9,3],[4,18]],5:[[4,7],[6,7],[2,16]],6:[[2,10],[5,9],[3,11]],7:[[3,9],[1,3],[5,18]],
+    8:[[4,7],[8,7],[6,16]],9:[[6,10],[7,20]],10:[[7,9],[3,3],[4,18]],11:[[4,7],[0,7],[8,16]],0:[[8,10],[9,20]],1:[[9,9],[7,3],[5,18]]};
+   const mz=P.m[1], dg=P.d[0], row=SL[mz], J=r.jie;
+   let day=null;if(J&&J.birth>=J.utc)day=Math.floor((J.birth-J.utc)/864e5)+1;
+   let acc=0,cur=-1;row.forEach(([g,n],i)=>{if(day!==null&&cur<0&&day<=acc+n)cur=i;acc+=n;});if(day!==null&&cur<0)cur=row.length-1;
+   const LB=row.length===2?['여기','정기']:['여기','중기','정기'];
+   let a2=0;const cells=row.map(([g,n],i)=>{const s=a2+1;a2+=n;const on=i===cur;
+     return `<div style="flex:${n};min-width:64px;border:${on?'2px solid var(--'+['wood','fire','earth','metal','water'][GEL[g]]+')':'1px solid var(--line)'};border-radius:8px;padding:6px 8px;text-align:center;${on?'font-weight:700':''}"><div class="mini">${LB[i]} · ${s}~${i===row.length-1?'30':a2}일</div><div><span class="hz">${GAN[g]}</span> ${GK[g]}${EL[GEL[g]]}</div><div class="mini">${sipsin(dg,g)}</div></div>`;}).join('');
+   const g0=cur>=0?row[cur][0]:null;
+   $('slBox').innerHTML=`<div style="display:flex;gap:6px;flex-wrap:wrap">${cells}</div>`+(day!==null?`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${J.name} 절입 뒤 <b>${day}일째</b>에 태어나, 월지 ${ZHI[mz]} 속 <b>${GAN[g0]}(${GK[g0]}${EL[GEL[g0]]}, 일간 기준 ${sipsin(dg,g0)})</b>이(가) 그 달을 맡을 때입니다.</div>`:'');
+   $('slNote').innerHTML=(day!==null?(cur===row.length-1?'정기가 사령할 때 태어나 월지 본래의 기운이 가장 뚜렷한 편으로 봅니다. ':'여기·중기가 사령할 때 태어나 지난 달의 여운이나 다음 기운이 함께 섞인 달로 봅니다. 격국을 볼 때 이 천간이 천간에 드러나 있는지도 함께 살핍니다. '):'절입 시각을 계산하지 못해 일수는 빼고 표만 보였습니다. ')+'사령 일수는 책(연해자평·삼명통회 등)마다 하루 이틀씩 다르며, 여기서는 널리 쓰는 표를 따랐습니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
