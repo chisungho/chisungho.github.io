@@ -1418,21 +1418,47 @@ document.getElementById('detailModal').classList.add('hidden');
 <a id="homeBtn" href="https://csh2020.com/" target="_top" style="position:fixed;left:16px;bottom:16px;z-index:60;background:#16a34a;color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:12px;box-shadow:0 8px 20px -8px #0008;text-decoration:none">&larr; 홈으로</a>
 <script>if(window.self!==window.top){document.getElementById('homeBtn').style.display='none';}</script>
 <script src="/track.js" data-k="fin" defer></script>
-<!-- 금융감독원 금융상품통합비교공시 오픈API 연동 -->
+<!-- 금융감독원 금융상품통합비교공시 오픈API 연동 (앱스 스크립트 중계) -->
 <script>
 (function () {
-  var FSS_API_KEY = 'b5ec878a3bae1d8231b2f5372612d01d';
+  var FSS_PROXY = 'https://script.google.com/macros/s/AKfycbx9Jf-wKeOwKCc7jlYqv27MAZrY_vBFdHXj-dIHYZJFzIGr4rzWRcH45ZbXDEAbWKbq/exec?a=fss';
   var INTERNET_BANKS = ['카카오뱅크', '토스뱅크', '케이뱅크'];
-  function fetchGroup(kind, topFinGrpNo, pageNo, acc) {
-    var url = 'https://finlife.fss.or.kr/finlifeapi/' + kind + 'ProductsSearch.json'
-      + '?auth=' + encodeURIComponent(FSS_API_KEY)
-      + '&topFinGrpNo=' + topFinGrpNo + '&pageNo=' + pageNo;
+  window.setProductType = function (type) {
+    state.productType = type;
+    ['deposit', 'saving'].forEach(function (t) {
+      var btn = document.getElementById('btnType-' + t);
+      if (!btn) return;
+      btn.className = 'flex-1 py-1.5 text-xs rounded-md transition-all ' + (t === type
+        ? 'font-bold bg-white shadow-sm text-blue-600'
+        : 'font-medium text-slate-600');
+    });
+    renderRateTable();
+  };
+  window.filterRates = function () {
+    state.sectorFilter = document.getElementById('sectorFilter').value;
+    state.periodFilter = document.getElementById('periodFilter').value;
+    state.searchKeyword = document.getElementById('searchKeyword').value.trim().toLowerCase();
+    renderRateTable();
+  };
+  window.setSortMode = function (mode) {
+    state.sortMode = mode;
+    ['max', 'base'].forEach(function (m) {
+      var btn = document.getElementById('sortBtn-' + m);
+      if (!btn) return;
+      btn.className = 'px-2.5 py-1 rounded ' + (m === mode
+        ? 'bg-blue-50 text-blue-700 font-semibold border border-blue-200'
+        : 'bg-slate-100 text-slate-600 hover:bg-slate-200');
+    });
+    renderRateTable();
+  };
+  function fetchGroup(kind, grp, pageNo, acc) {
+    var url = FSS_PROXY + '&kind=' + kind + '&grp=' + grp + '&page=' + pageNo;
     return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       var res = d && d.result;
       if (!res || res.err_cd !== '000') return acc;
       acc.base = acc.base.concat(res.baseList || []);
       acc.option = acc.option.concat(res.optionList || []);
-      if (pageNo < (res.max_page_no || 1)) return fetchGroup(kind, topFinGrpNo, pageNo + 1, acc);
+      if (pageNo < (res.max_page_no || 1)) return fetchGroup(kind, grp, pageNo + 1, acc);
       return acc;
     });
   }
@@ -1485,7 +1511,6 @@ document.getElementById('detailModal').classList.add('hidden');
     });
   }
   function applyFssRates() {
-    if (!FSS_API_KEY || FSS_API_KEY === '__FSS_API_KEY__') return;
     Promise.all([loadKind('deposit', 'deposit'), loadKind('saving', 'saving')])
       .then(function (all) {
         var products = all[0].concat(all[1]);
