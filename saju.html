@@ -673,6 +673,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="tmNote"></p>
     </div>
     <div class="card">
+      <h2>고신·과숙 풀이 <span class="sub">孤辰 · 寡宿 · 혼자 서는 힘과 조용한 시간</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">고신과 과숙은 태어난 해의 띠(년지)가 속한 계절 묶음으로 정하는 신살입니다. 예부터 '홀로 지내는 기운'이라 하여 꺼렸지만, 요즘은 혼자서도 일을 해내는 독립심, 스스로 돌아보는 시간을 아끼는 성향으로 함께 읽습니다.</p>
+      <div id="gsBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="gsNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1265,6 +1271,19 @@ function render(r){
      `<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">태원 <b>${GK[tg]}${ZK[tz]}</b>은 일간 기준 <b>${sipsin(dg,tg)}</b>의 기운이 처음 깃든 자리라, 어릴 때 바탕이나 집안에서 받은 기질을 비춰 보는 데 씁니다.`+
      (mz!==null?`<br>명궁은 <b>${GK[mg]}${ZK[mz]}</b>(${ZK[mz]}${EL[ZEL[mz]]})으로, ${ZT[mz]}으로 풉니다.`:'')+`</div>`;
    $('tmNote').innerHTML=(mz===null?'태어난 시간을 모르면 명궁은 구할 수 없어 태원만 보였습니다. ':'명궁은 원래 중기(中氣) 기준 달로 세는 책도 있어, 절기 경계 무렵에 태어났다면 한 칸 다를 수 있습니다. ')+'태원·명궁은 원국 여덟 글자를 돕는 보조 자료라 이것만으로 판단하지 않습니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 고신·과숙 (년지 기준: 亥子丑→寅·戌, 寅卯辰→巳·丑, 巳午未→申·辰, 申酉戌→亥·未)
+   const yz=P.y[1], s=Math.floor(((yz+1)%12)/3), GS=[2,5,8,11][s], GW=[10,1,4,7][s];
+   const SEA=['겨울(해·자·축)','봄(인·묘·진)','여름(사·오·미)','가을(신·유·술)'][s];
+   const PN2=[['m','월지','사회에 나서는 무렵과 형제·동료 사이'],['d','일지','배우자 자리와 나 자신'],['h','시지','자녀 자리와 늦은 나이']];
+   const hits=[];
+   PN2.forEach(([k,lb,w])=>{const p=P[k]; if(!p||(k==='h'&&!r.known))return;
+     if(p[1]===GS)hits.push(`<b>${lb} ${ZK[p[1]]}(${ZHI[p[1]]})</b> = 고신 孤辰 — ${w}에서 남에게 기대기보다 스스로 길을 내는 힘으로 드러나기 쉽습니다.`);
+     if(p[1]===GW)hits.push(`<b>${lb} ${ZK[p[1]]}(${ZHI[p[1]]})</b> = 과숙 寡宿 — ${w}에서 혼자 정리하고 돌아보는 조용한 시간이 필요한 편으로 봅니다.`);});
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   $('gsBox').innerHTML=box(`년지 <b>${ZK[yz]}(${ZHI[yz]})</b>는 ${SEA} 묶음이라, 고신은 <b>${ZK[GS]}(${ZHI[GS]})</b>, 과숙은 <b>${ZK[GW]}(${ZHI[GW]})</b>입니다.`)+
+     (hits.length?hits.map(box).join(''):box('월지·일지·시지에 고신·과숙 글자가 없습니다. 이 신살로 보는 외로움의 기운은 두드러지지 않는 원국입니다.'));
+   $('gsNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'고신은 남자, 과숙은 여자에게 더 무겁게 본다는 옛 해석도 있지만 여기서는 함께 보였습니다. 일지에 있으면 결혼 뒤에도 각자의 시간을 존중하는 관계가 잘 맞는다고 풉니다. 신살 하나로 판단하지 말고 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
