@@ -10082,5 +10082,28 @@ input::placeholder, textarea::placeholder { color:#64748b !important; opacity:1 
   wrap.parentElement.insertBefore(label, wrap);
 })();
 </script>
+<!-- 한지 인쇄 (2026-12-13) -->
+<style>
+@media print {
+  body { background:#f7f0dc !important; }
+  body * { visibility:hidden !important; }
+  #resultCard, #resultCard * { visibility:visible !important; }
+  #resultCard { position:absolute !important; left:0; top:0; width:100%; background:#f7f0dc !important; background-image:repeating-linear-gradient(0deg, rgba(180,150,90,.05) 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, rgba(180,150,90,.04) 0 2px, transparent 2px 6px) !important; color:#2b2118 !important; border:3px double #8a6d3b !important; border-radius:0 !important; box-shadow:none !important; font-family:'Noto Serif KR', serif !important; padding:36px !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  #resultCard * { color:#2b2118 !important; background:transparent !important; border-color:#c9b083 !important; }
+  #resultCard button { display:none !important; }
+}
+</style>
+<script>
+(function () {
+  var shareBtn = document.querySelector('button[onclick="shareResultCard()"]');
+  if (!shareBtn) return;
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = '한지 인쇄';
+  btn.className = shareBtn.className;
+  btn.onclick = function () { window.print(); };
+  shareBtn.parentElement.insertBefore(btn, shareBtn.nextSibling);
+})();
+</script>
 </body>
 </html>
