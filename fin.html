@@ -74,9 +74,9 @@ font-weight: 700;
 </div>
 <div>
 <h1 class="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
-은행금리·환율 비교 <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">실시간 비교</span>
+은행금리·환율 비교 <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-semibold">금융감독원 공시</span>
 </h1>
-<p class="text-xs text-slate-500">은행별 예·적금 금리 및 실시간 환율 모니터링</p>
+<p class="text-xs text-slate-500">은행·저축은행 예·적금 금리 비교와 환율 계산기</p>
 </div>
 </div>
 <div class="flex items-center space-x-3">
@@ -1418,5 +1418,100 @@ document.getElementById('detailModal').classList.add('hidden');
 <a id="homeBtn" href="https://csh2020.com/" target="_top" style="position:fixed;left:16px;bottom:16px;z-index:60;background:#16a34a;color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:12px;box-shadow:0 8px 20px -8px #0008;text-decoration:none">&larr; 홈으로</a>
 <script>if(window.self!==window.top){document.getElementById('homeBtn').style.display='none';}</script>
 <script src="/track.js" data-k="fin" defer></script>
+<!-- 금융감독원 금융상품통합비교공시 오픈API 연동 -->
+<script>
+(function () {
+  var FSS_API_KEY = 'b5ec878a3bae1d8231b2f5372612d01d';
+  var INTERNET_BANKS = ['카카오뱅크', '토스뱅크', '케이뱅크'];
+  function fetchGroup(kind, topFinGrpNo, pageNo, acc) {
+    var url = 'https://finlife.fss.or.kr/finlifeapi/' + kind + 'ProductsSearch.json'
+      + '?auth=' + encodeURIComponent(FSS_API_KEY)
+      + '&topFinGrpNo=' + topFinGrpNo + '&pageNo=' + pageNo;
+    return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var res = d && d.result;
+      if (!res || res.err_cd !== '000') return acc;
+      acc.base = acc.base.concat(res.baseList || []);
+      acc.option = acc.option.concat(res.optionList || []);
+      if (pageNo < (res.max_page_no || 1)) return fetchGroup(kind, topFinGrpNo, pageNo + 1, acc);
+      return acc;
+    });
+  }
+  function loadKind(kind, type) {
+    return Promise.all([
+      fetchGroup(kind, '020000', 1, { base: [], option: [] }),
+      fetchGroup(kind, '030300', 1, { base: [], option: [] })
+    ]).then(function (groups) {
+      var products = [];
+      groups.forEach(function (g, gi) {
+        var byCode = {};
+        g.base.forEach(function (b) { byCode[b.fin_prdt_cd] = b; });
+        var byProduct = {};
+        g.option.forEach(function (o) {
+          if (o.intr_rate == null && o.intr_rate2 == null) return;
+          var base = byCode[o.fin_prdt_cd];
+          if (!base) return;
+          var key = o.fin_prdt_cd;
+          if (!byProduct[key]) {
+            var bank = base.kor_co_nm || '';
+            var sector = gi === 1 ? 'savings_bank'
+              : (INTERNET_BANKS.indexOf(bank) >= 0 ? 'internet' : 'commercial');
+            byProduct[key] = {
+              id: type + '-' + o.fin_prdt_cd,
+              type: type,
+              sector: sector,
+              bank: bank,
+              productName: base.fin_prdt_nm || '',
+              maxLimit: base.max_limit ? Number(base.max_limit).toLocaleString('ko-KR') + '원' : '제한 없음',
+              preferentialCond: (base.spcl_cnd || '').replace(/\s+/g, ' ').slice(0, 120),
+              periodMonths: [],
+              rates: {},
+              rateBase: 0,
+              rateMax: 0
+            };
+          }
+          var months = parseInt(o.save_trm, 10);
+          if (!months) return;
+          var baseRate = o.intr_rate != null ? Number(o.intr_rate) : Number(o.intr_rate2);
+          var maxRate = o.intr_rate2 != null ? Number(o.intr_rate2) : baseRate;
+          var cur = byProduct[key].rates[months];
+          if (!cur || maxRate > cur[1]) byProduct[key].rates[months] = [baseRate, maxRate];
+          if (byProduct[key].periodMonths.indexOf(months) < 0) byProduct[key].periodMonths.push(months);
+        });
+        Object.keys(byProduct).forEach(function (k) {
+          if (byProduct[k].periodMonths.length) products.push(byProduct[k]);
+        });
+      });
+      return products;
+    });
+  }
+  function applyFssRates() {
+    if (!FSS_API_KEY || FSS_API_KEY === '__FSS_API_KEY__') return;
+    Promise.all([loadKind('deposit', 'deposit'), loadKind('saving', 'saving')])
+      .then(function (all) {
+        var products = all[0].concat(all[1]);
+        if (!products.length || typeof BANK_RATES_DATA === 'undefined') return;
+        BANK_RATES_DATA.length = 0;
+        products.forEach(function (p) { BANK_RATES_DATA.push(p); });
+        if (typeof renderRateTable === 'function') renderRateTable();
+        var section = document.getElementById('section-rates');
+        if (section && !document.getElementById('fssSourceNote')) {
+          var note = document.createElement('p');
+          note.id = 'fssSourceNote';
+          note.className = 'text-xs text-slate-500';
+          note.textContent = '이 금리 정보는 금융상품통합비교공시시스템(금융감독원) 금융회사 상품정보를 사용한 결과입니다. 실제 가입 금리와 우대조건은 각 금융회사에서 확인하세요.';
+          section.appendChild(note);
+        }
+        var el = document.getElementById('lastUpdated');
+        if (el) el.textContent = '금융감독원 공시 기준';
+      })
+      .catch(function () { /* 실패 시 기본 데이터 유지 */ });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(applyFssRates, 300); });
+  } else {
+    setTimeout(applyFssRates, 300);
+  }
+})();
+</script>
 </body>
 </html>
