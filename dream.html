@@ -10065,5 +10065,22 @@ input::placeholder, textarea::placeholder { color:#94a3b8 !important; }
 .text-amber-400 { color:#b45309 !important; }
 input::placeholder, textarea::placeholder { color:#64748b !important; opacity:1 !important; }
 </style>
+<!-- 꿈 입력창 강조 (2026-12-13) -->
+<style>
+#searchInput { background:#ffffff !important; color:#1e293b !important; border:2px solid #6366f1 !important; border-radius:16px !important; box-shadow:0 8px 24px -12px rgba(99,102,241,.45) !important; }
+#searchInput:focus { border-color:#4338ca !important; box-shadow:0 0 0 4px rgba(99,102,241,.18) !important; outline:none !important; }
+#searchInput::placeholder { color:#64748b !important; opacity:1 !important; }
+</style>
+<script>
+(function () {
+  var input = document.getElementById('searchInput');
+  if (!input) return;
+  var wrap = input.closest('.relative') || input.parentElement;
+  var label = document.createElement('div');
+  label.textContent = '꿈 내용 입력';
+  label.style.cssText = 'text-align:left;font-weight:700;font-size:14px;color:#312e81;margin:0 0 8px 4px';
+  wrap.parentElement.insertBefore(label, wrap);
+})();
+</script>
 </body>
 </html>
