@@ -10117,5 +10117,14 @@ h1, h2, h3, .serif-title { font-family:'Nanum Brush Script', cursive !important;
 h2 { font-size:3rem !important; line-height:1.15 !important; }
 #resultTitle { font-size:2.4rem !important; line-height:1.2 !important; }
 </style>
+<!-- 한지 인쇄 개정: 내용만, 변색 한지, 붓글씨 (2026-12-13) -->
+<style>
+@media print {
+  #resultTitle, #resultBadgeBox { display:none !important; }
+  #resultCard { background:#e9dcbc !important; background-image:radial-gradient(ellipse at 18% 22%, rgba(160,110,50,.28), transparent 55%), radial-gradient(ellipse at 82% 78%, rgba(140,95,40,.24), transparent 50%), radial-gradient(ellipse at 65% 12%, rgba(120,85,35,.16), transparent 45%), repeating-linear-gradient(0deg, rgba(150,115,60,.07) 0 2px, transparent 2px 5px), repeating-linear-gradient(90deg, rgba(150,115,60,.05) 0 2px, transparent 2px 6px) !important; border:3px double #7a5a2e !important; font-family:'Nanum Brush Script', cursive !important; }
+  #resultCard, #resultCard * { font-family:'Nanum Brush Script', cursive !important; color:#33241a !important; }
+  #resultCard p, #resultCard span, #resultCard div { font-size:1.35rem !important; line-height:1.65 !important; }
+}
+</style>
 </body>
 </html>
