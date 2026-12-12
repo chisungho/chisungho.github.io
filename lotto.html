@@ -745,5 +745,78 @@ $("openFolder").onclick=()=>api("api/open",{}).catch(()=>toast("폴더를 열지
 })();
 </script>
 <script src="/track.js" data-k="lotto" defer></script>
+<!-- 생성 번호 영구 보관 + 삭제 (2026-12-13) -->
+<script>
+(function () {
+  var SAVE_KEY = 'lotto_saved_numbers_v1';
+  function read(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }
+  function write(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  function keyOf(r){ return (r.date||'')+'|'+(r.time||'')+'|'+(r.nums||[]).join(','); }
+  function collect(){
+    var saved = read(SAVE_KEY) || [];
+    var seen = {}; saved.forEach(function(r){ seen[keyOf(r)] = 1; });
+    for (var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if (!k || k.indexOf('lotto')!==0 || k===SAVE_KEY) continue;
+      if (k.slice(-8)!=='_records' && k!=='lotto_records') continue;
+      var recs = read(k) || [];
+      recs.forEach(function(r){ if (r && r.nums && !seen[keyOf(r)]){ saved.push(r); seen[keyOf(r)]=1; } });
+    }
+    saved.sort(function(a,b){ return ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')); });
+    write(SAVE_KEY, saved);
+    return saved;
+  }
+  function removeEverywhere(target){
+    var tk = keyOf(target);
+    write(SAVE_KEY, (read(SAVE_KEY)||[]).filter(function(r){ return keyOf(r)!==tk; }));
+    for (var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if (!k || k.indexOf('lotto')!==0) continue;
+      if (k.slice(-8)==='_records'){
+        write(k, (read(k)||[]).filter(function(r){ return keyOf(r)!==tk; }));
+      }
+      if (k.slice(-8)==='_history'){
+        var nums = (target.nums||[]).join(',');
+        write(k, (read(k)||[]).filter(function(s){ return s!==nums; }));
+      }
+    }
+  }
+  function render(){
+    var saved = collect();
+    var box = document.getElementById('savedNumbersBox');
+    if (!box) return;
+    var html = '<h2 style="margin:0 0 8px">보관된 생성 번호 ('+saved.length+'게임)</h2>';
+    html += '<p style="margin:0 0 10px;font-size:13px;opacity:.75">프로그램이 업그레이드되어도 이 번호들은 계속 보관됩니다. 필요 없는 번호는 직접 삭제할 수 있습니다.</p>';
+    if (!saved.length) html += '<p style="font-size:14px">아직 보관된 번호가 없습니다.</p>';
+    saved.slice().reverse().forEach(function(r){
+      html += '<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(128,128,128,.25)">';
+      html += '<span style="font-size:12px;opacity:.7;min-width:118px">'+(r.date||'')+' '+(r.time||'')+'</span>';
+      html += '<b style="letter-spacing:.06em">'+(r.nums||[]).join(' · ')+'</b>';
+      html += '<button data-del="'+keyOf(r)+'" style="margin-left:auto;padding:5px 12px;border-radius:8px;border:1px solid #dc2626;background:transparent;color:#dc2626;font-weight:700;cursor:pointer">삭제</button></div>';
+    });
+    if (saved.length) html += '<button id="savedDeleteAll" style="margin-top:12px;padding:8px 16px;border-radius:10px;border:0;background:#dc2626;color:#fff;font-weight:800;cursor:pointer">보관 번호 전체 삭제</button>';
+    box.innerHTML = html;
+    box.querySelectorAll('[data-del]').forEach(function(btn){
+      btn.onclick = function(){
+        var target = collect().filter(function(r){ return keyOf(r)===btn.getAttribute('data-del'); })[0];
+        if (target && confirm('이 번호를 삭제할까요?')){ removeEverywhere(target); render(); }
+      };
+    });
+    var all = document.getElementById('savedDeleteAll');
+    if (all) all.onclick = function(){
+      if (!confirm('보관된 번호를 전부 삭제할까요? 되돌릴 수 없습니다.')) return;
+      collect().slice().forEach(removeEverywhere); render();
+    };
+  }
+  var anchor = document.getElementById('logCard') || document.querySelector('main') || document.body;
+  var box = document.createElement('section');
+  box.id = 'savedNumbersBox';
+  box.className = 'card';
+  box.style.cssText = 'margin-top:16px;padding:18px';
+  anchor.parentElement.insertBefore(box, anchor.nextSibling);
+  render();
+  setInterval(render, 15000);
+})();
+</script>
 </body>
 </html>
