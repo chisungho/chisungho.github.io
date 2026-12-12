@@ -10105,5 +10105,10 @@ input::placeholder, textarea::placeholder { color:#64748b !important; opacity:1 
   shareBtn.parentElement.insertBefore(btn, shareBtn.nextSibling);
 })();
 </script>
+<!-- 보라색 글자 대비 보정 (2026-12-13) -->
+<style>
+[class*="text-purple"], [class*="text-violet"], [class*="text-fuchsia"], [class*="text-indigo"] { color:#3730a3 !important; }
+[class*="bg-purple"], [class*="bg-violet"], [class*="bg-indigo"] { background-color:#e0e7ff !important; }
+</style>
 </body>
 </html>
