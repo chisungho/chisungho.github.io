@@ -155,5 +155,6 @@ footer a{color:#0e7490}
 fetch('/bg/wall.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v)document.documentElement.style.setProperty('--wall','url(/bg/wall.webp?v='+j.v+')')}).catch(function(){});
 </script>
 <script src="/track.js" data-k="info" defer></script>
+<section style="max-width:860px;margin:24px auto;padding:20px;line-height:1.75;font-size:15px"><h2>좋은 정보 안내</h2><p>이 페이지는 생활에 도움이 되는 정보를 모아 소개합니다. 정부 지원금과 복지 제도, 금융·세금 상식, 건강과 생활 안전, 계절별 생활 팁 같은 주제를 다룹니다.</p><p>각 글은 핵심 내용과 신청·확인 방법을 정리해, 필요한 정보를 빠르게 찾을 수 있도록 구성합니다. 제도와 금액은 시기에 따라 바뀌므로, 신청 전에는 반드시 해당 기관의 최신 공지를 확인하시기 바랍니다.</p></section>
 </body>
 </html>
