@@ -679,6 +679,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="gsNote"></p>
     </div>
     <div class="card">
+      <h2>천덕·월덕귀인 풀이 <span class="sub">天德 · 月德 · 하늘과 달이 내린 덕</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">천덕귀인과 월덕귀인은 태어난 달(월지)을 기준으로 정하는 길신입니다. 예부터 원국에 이 글자가 있으면 어려운 일을 만나도 뜻밖의 도움으로 풀리고, 남에게 베푼 덕이 돌아오는 기운으로 봤습니다.</p>
+      <div id="tdBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="tdNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1284,6 +1290,22 @@ function render(r){
    $('gsBox').innerHTML=box(`년지 <b>${ZK[yz]}(${ZHI[yz]})</b>는 ${SEA} 묶음이라, 고신은 <b>${ZK[GS]}(${ZHI[GS]})</b>, 과숙은 <b>${ZK[GW]}(${ZHI[GW]})</b>입니다.`)+
      (hits.length?hits.map(box).join(''):box('월지·일지·시지에 고신·과숙 글자가 없습니다. 이 신살로 보는 외로움의 기운은 두드러지지 않는 원국입니다.'));
    $('gsNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'고신은 남자, 과숙은 여자에게 더 무겁게 본다는 옛 해석도 있지만 여기서는 함께 보였습니다. 일지에 있으면 결혼 뒤에도 각자의 시간을 존중하는 관계가 잘 맞는다고 풉니다. 신살 하나로 판단하지 말고 재미·참고용으로 봐 주세요.';}
+
+  {// 천덕·월덕귀인 (월지 기준)
+   const mz=P.m[1];
+   const TD=[['z',5],['g',6],['g',3],['z',8],['g',8],['g',7],['z',11],['g',0],['g',9],['z',2],['g',2],['g',1]][mz];
+   const WD=[8,6,2,0][mz%4];
+   const tdTxt=TD[0]==='g'?`${GK[TD[1]]}(${GAN[TD[1]]})`:`${ZK[TD[1]]}(${ZHI[TD[1]]})`;
+   const PN3=[['y','연주','어린 시절과 집안'],['m','월주','부모·사회생활'],['d','일주','나 자신과 배우자'],['h','시주','자녀와 노년']];
+   const hits=[];
+   PN3.forEach(([k,lb,w])=>{const p=P[k]; if(!p||(k==='h'&&!r.known))return;
+     const tdHit=TD[0]==='g'?p[0]===TD[1]:p[1]===TD[1];
+     if(tdHit)hits.push(`<b>${lb}에 천덕귀인 ${tdTxt}</b> — ${w} 쪽에서 위기 때 손을 내미는 사람이 나타나기 쉽다고 봅니다.`);
+     if(p[0]===WD)hits.push(`<b>${lb}에 월덕귀인 ${GK[WD]}(${GAN[WD]})</b> — ${w} 쪽에서 성품이 너그럽고 베푼 만큼 돌아오는 복으로 풉니다.`);});
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   $('tdBox').innerHTML=box(`월지 <b>${ZK[mz]}(${ZHI[mz]})</b> 달에 태어나 천덕귀인은 <b>${tdTxt}</b>, 월덕귀인은 <b>${GK[WD]}(${GAN[WD]})</b>입니다.`)+
+     (hits.length?hits.map(box).join('')+(hits.length>=2?box('두 귀인이 함께 보이는 원국은 예부터 \'이덕(二德)\'이라 하여 흉한 기운을 누그러뜨리는 힘이 크다고 봤습니다.'):''):box('원국에 천덕·월덕귀인 글자가 없습니다. 대운이나 그해 세운에서 이 글자가 들어오는 시기에 도움을 받기 쉽다고 봅니다.'));
+   $('tdNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'천덕은 달에 따라 천간 또는 지지로, 월덕은 천간으로만 봅니다. 귀인이 있다고 노력 없이 복이 오는 것은 아니니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
