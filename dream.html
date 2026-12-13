@@ -10132,5 +10132,27 @@ h2 { font-size:3rem !important; line-height:1.15 !important; }
   #resultCard { border:4px double #6b4a24 !important; outline:1.5px solid #6b4a24 !important; outline-offset:-14px !important; box-shadow:inset 0 0 0 1px #a37f45, inset 0 0 60px rgba(120,85,35,.25) !important; }
 }
 </style>
+<!-- 10초 대기 제거 (2026-12-13) -->
+<script>
+(function () {
+  if (typeof start10SecondDivination === 'function') {
+    start10SecondDivination = function () {
+      var box = document.getElementById('countdownContainer');
+      if (box) box.classList.add('hidden');
+      if (typeof isCountingDown !== 'undefined') isCountingDown = false;
+      displayDirectResult(currentActiveDream);
+      var inp = document.getElementById('searchInput');
+      if (inp) { inp.value = ''; inp.style.height = 'auto'; }
+      var c = document.getElementById('dreamResultContainer');
+      if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+  document.querySelectorAll('p').forEach(function (p) {
+    if (p.textContent.indexOf('10초 후에') !== -1) {
+      p.innerHTML = p.innerHTML.replace('천기 음양과 주역 64괘를 정밀 감명하여 10초 후에 꿈에 일치하는 맞춤 풀이가 공개됩니다.', '전통 해몽과 주역 64괘, 심리학적 해석으로 꿈에 맞는 풀이를 바로 보여드립니다.');
+    }
+  });
+})();
+</script>
 </body>
 </html>
