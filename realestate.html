@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>부동산 취득세·중개보수 계산기 - 2026년 세율로 취득세·복비 상한 계산 | 새로운 도전을 위하여</title>
+<meta name="description" content="매매가·주택 수·조정대상지역·전용면적으로 주택 취득세와 지방교육세·농어촌특별세를 계산하고, 매매·전세·월세·오피스텔·상가 중개보수(복비) 상한과 부가세까지 한 번에 확인합니다. 2026년 현행 세율 적용.">
+<meta name="keywords" content="취득세 계산기, 부동산 중개보수 계산기, 복비 계산기, 2026 취득세율, 다주택 중과, 생애최초 취득세 감면, 중개수수료 상한요율, 월세 복비">
+<link rel="canonical" href="https://csh2020.com/realestate">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새로운 도전을 위하여">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부동산 취득세·중개보수 계산기 - 2026년 세율·복비 상한">
+<meta property="og:description" content="집을 사고팔 때 실제로 드는 취득세와 중개보수를 미리 계산해 보세요. 주택 수·조정대상지역·면적별 세율과 매매·전세·월세 상한요율을 반영합니다.">
+<meta property="og:url" content="https://csh2020.com/realestate">
+<meta property="og:image" content="https://csh2020.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부동산 취득세·중개보수 계산기","url":"https://csh2020.com/realestate","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ko","isAccessibleForFree":true,"description":"주택 매매 취득세(취득세·지방교육세·농어촌특별세)와 부동산 중개보수 상한을 2026년 현행 세율로 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap');*{font-family:'Pretendard',-apple-system,sans-serif}</style>
+<meta name="google-adsense-account" content="ca-pub-2790239178229519">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2790239178229519" crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+<header class="bg-white border-b border-slate-200">
+<div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+<a href="/" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-house"></i></a>
+<div><h1 class="text-lg font-bold text-slate-900">부동산 세금·중개보수 계산기</h1>
+<p class="text-xs text-slate-500">주택 취득세와 복비(중개보수) 상한을 한 번에</p></div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold">1</span>
+<h2 class="text-base font-bold text-slate-900">주택 취득세 계산기</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="block"><span class="text-xs font-semibold text-slate-500">매매가 (취득가액, 원)</span>
+<input id="acPrice" type="number" value="700000000" step="1000000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
+<label class="block"><span class="text-xs font-semibold text-slate-500">이 집을 사면 몇 주택인가요</span>
+<select id="acHouse" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="1" selected>1주택 (무주택자가 첫 집 / 세대 1주택)</option>
+<option value="2">2주택</option>
+<option value="3">3주택 이상</option>
+</select></label>
+<label class="block"><span class="text-xs font-semibold text-slate-500">조정대상지역 여부</span>
+<select id="acAdj" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="n" selected>조정대상지역 아님</option>
+<option value="y">조정대상지역 (서울 25개구·경기 15곳 등)</option>
+</select></label>
+<label class="block"><span class="text-xs font-semibold text-slate-500">전용면적 (국민주택규모 기준)</span>
+<select id="acArea" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="under" selected>전용 85㎡ 이하</option>
+<option value="over">전용 85㎡ 초과</option>
+</select></label>
+<label class="block sm:col-span-2"><span class="text-xs font-semibold text-slate-500">감면 적용 (해당될 때만)</span>
+<select id="acRelief" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="none" selected>적용 안 함</option>
+<option value="first200">생애최초 주택 구입 감면 - 그 밖의 주택 (한도 200만원)</option>
+<option value="first300">생애최초 주택 구입 감면 - 소형주택·인구감소지역 (한도 300만원)</option>
+<option value="birth500">출산·양육 가구 감면 (한도 500만원)</option>
+</select></label>
+</div>
+<div id="acResult" class="mt-5 overflow-x-auto"></div>
+<p class="mt-3 text-xs text-slate-500 leading-5">취득세는 잔금일(유상거래는 취득일)부터 60일 안에 신고·납부하며, 그 전에 소유권 이전 등기를 신청하면 등기 접수일까지 내야 합니다. 아래 결과는 2026년 현행 지방세법·지방세특례제한법을 기준(기준일 2026-12-15)으로 한 참고용 금액이며, 실제 고지액은 위택스(wetax.go.kr)나 관할 시·군·구 세무과에서 확인하세요.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">2</span>
+<h2 class="text-base font-bold text-slate-900">부동산 중개보수(복비) 계산기</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="block"><span class="text-xs font-semibold text-slate-500">거래 유형</span>
+<select id="brType" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="sale" selected>매매·교환</option>
+<option value="rent">전세·월세 (임대차)</option>
+</select></label>
+<label class="block"><span class="text-xs font-semibold text-slate-500">중개대상물 종류</span>
+<select id="brKind" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="house" selected>주택 (아파트·빌라·단독 등)</option>
+<option value="offi">주거용 오피스텔 (전용 85㎡ 이하·부엌·화장실·목욕시설)</option>
+<option value="other">그 밖의 오피스텔·상가·사무실·토지</option>
+</select></label>
+<label class="block"><span class="text-xs font-semibold text-slate-500" id="brPriceLabel">매매가 (원)</span>
+<input id="brPrice" type="number" value="700000000" step="1000000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
+<label class="block" id="brMonthlyWrap" hidden><span class="text-xs font-semibold text-slate-500">월 차임 (원, 관리비 제외)</span>
+<input id="brMonthly" type="number" value="0" step="10000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
+<label class="block sm:col-span-2"><span class="text-xs font-semibold text-slate-500">중개사무소 부가가치세 과세 유형</span>
+<select id="brVat" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
+<option value="0.1" selected>일반과세자 (부가세 10% 별도)</option>
+<option value="0.04">간이과세자 (실효 4% - 부동산 관련 서비스업 부가가치율 40%)</option>
+<option value="0">부가세 없음·모름 (상한만 확인)</option>
+</select></label>
+</div>
+<div id="brResult" class="mt-5 overflow-x-auto"></div>
+<p class="mt-3 text-xs text-slate-500 leading-5">중개보수는 법이 정한 상한(한도) 안에서 의뢰인과 개업공인중개사가 협의해 정하는 금액입니다. 매도인·매수인, 임대인·임차인이 각각 부담하므로 위 금액은 한쪽이 낼 수 있는 최대치입니다. 상한요율은 시·도 조례로 정해지며(서울은 시행규칙 별표와 같음), 중개사무소 소재지 조례가 기준입니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">2026년 주택 취득세율, 이렇게 정해집니다</h2>
+<p>주택을 유상거래(매매)로 취득할 때 내는 세금은 취득세 하나가 아닙니다. <strong>취득세</strong>에 <strong>지방교육세</strong>가 따라붙고, 전용면적이 85㎡를 넘으면 <strong>농어촌특별세</strong>가 더해집니다. 세 개를 합친 금액이 등기할 때 실제로 준비해야 하는 돈입니다.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">취득가액 (1주택)</th><th class="py-2 px-3">취득세율</th><th class="py-2 px-3">지방교육세</th><th class="py-2 px-3">농특세(85㎡ 초과)</th><th class="py-2 px-3">합계(85㎡ 이하 / 초과)</th></tr></thead>
+<tbody>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">6억원 이하</td><td class="py-2 px-3">1%</td><td class="py-2 px-3">0.1%</td><td class="py-2 px-3">0.2%</td><td class="py-2 px-3">1.1% / 1.3%</td></tr>
+<tr class="border-t border-slate-100 bg-blue-50"><td class="py-2 px-3 font-semibold">6억 초과~9억 이하</td><td class="py-2 px-3">1~3% (계산식)</td><td class="py-2 px-3">취득세율의 10%</td><td class="py-2 px-3">0.2%</td><td class="py-2 px-3">세율에 따라 다름</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">9억원 초과</td><td class="py-2 px-3">3%</td><td class="py-2 px-3">0.3%</td><td class="py-2 px-3">0.2%</td><td class="py-2 px-3">3.3% / 3.5%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">중과 8% (조정지역 2주택·비조정 3주택)</td><td class="py-2 px-3">8%</td><td class="py-2 px-3">0.4%</td><td class="py-2 px-3">0.6%</td><td class="py-2 px-3">8.4% / 9.0%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">중과 12% (조정지역 3주택·비조정 4주택·법인)</td><td class="py-2 px-3">12%</td><td class="py-2 px-3">0.4%</td><td class="py-2 px-3">1.0%</td><td class="py-2 px-3">12.4% / 13.4%</td></tr>
+</tbody></table>
+</div>
+<p><strong>6억원 초과~9억원 이하</strong> 구간은 2%로 고정되지 않고 법정 계산식을 씁니다. 세율 = (취득가액 × 3억원분의 2 − 3억원) ÷ 1억원 × 100분의 1이며, 6억 5천만원 1.33%, 7억원 1.67%, 7억 5천만원 2.00%, 8억원 2.33%, 8억 5천만원 2.67%가 됩니다. 7억원 1주택이면 취득세 1,169만원에 지방교육세 116만 9천원을 더해 1,285만 9천원입니다. 세율을 소수점 넷째자리에서 반올림하는지에 따라 지자체 안내문과 2만원 안팎 차이가 날 수 있으니, 고지서와 다르면 위택스 모의계산으로 대조하세요.</p>
+<p><strong>지방교육세</strong>는 일반세율 구간에서 취득세율의 10%입니다(1%면 0.1%, 3%면 0.3%). 다주택 중과가 적용되면 세율과 무관하게 <strong>0.4%로 고정</strong>됩니다. <strong>농어촌특별세</strong>는 전용면적 85㎡(수도권 밖 도시지역이 아닌 읍·면은 100㎡)를 넘는 주택에만 붙고, 일반세율 0.2%, 8% 중과 0.6%, 12% 중과 1.0%입니다. 85㎡ 이하 국민주택규모는 농특세가 비과세이므로, 같은 값이라도 전용면적에 따라 0.2%p(6억원이면 120만원)가 달라집니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">다주택 중과는 지금도 살아 있습니다 - 2026년 조정대상지역</h2>
+<p>2026년 12월 현재 지방세법 제13조의2의 다주택 중과세율이 그대로 시행 중입니다. 이번에 사는 집을 포함해 <strong>조정대상지역 2주택이면 8%, 조정대상지역 3주택 이상 또는 조정대상지역 밖 3주택이면 8%, 조정대상지역 밖 4주택 이상과 법인은 12%</strong>입니다. 중과는 '이 집을 사면 몇 주택이 되는지'로 판정하므로, 1주택자가 조정대상지역에서 한 채를 더 사면 바로 8%가 됩니다.</p>
+<p>조정대상지역은 2025년 10월 16일 서울 25개 구 전역과 경기 12곳이 다시 지정됐고, 2026년 7월 1일 화성 동탄구·용인 기흥구·구리시가 추가됐습니다. 현재 범위는 <strong>서울 전역(25개 구)</strong>과 <strong>경기 15곳</strong> - 수원 장안·팔달·영통, 성남 수정·중원·분당, 안양 동안, 과천, 용인 수지·기흥, 광명, 하남, 의왕, 화성 동탄구, 구리입니다. 여기 없는 지역은 지금 조정대상지역이 아니지만, 지정·해제는 공고로 수시로 바뀌므로 계약 전에 국토교통부 공고로 그날의 지정 여부를 확인해야 합니다.</p>
+<p>중과에서 빠지는 경우도 있습니다. <strong>일시적 2주택</strong>(이사·학업·취업 등으로 새 집을 산 뒤 기한 안에 종전 집을 파는 경우), <strong>시가표준액 1억원 이하 주택</strong>(수도권 밖은 2억원 이하, 정비구역 등 제외), 농어촌주택·노인복지주택·문화재주택 등은 중과 대신 일반세율(1~3%)로 과세됩니다. 일시적 2주택의 처분 기한은 3년(종전 집과 새 집이 모두 조정대상지역이면 2년)이고, 기한을 넘기면 8%로 다시 계산해 차액을 추징합니다.</p>
+<p>가장 크게 차이 나는 지점은 2주택의 경계입니다. 6억원짜리 집을 살 때 1주택이면 취득세·지방교육세 합계 660만원이지만, 조정대상지역 2주택이 되면 5,040만원으로 7.6배가 됩니다. 3주택(조정지역)이면 85㎡ 이하 7,440만원, 85㎡ 초과 8,040만원입니다. 집을 더 살 계획이라면 세율보다 '주택 수 판정'을 먼저 확인하는 이유입니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">생애최초·출산양육 감면, 신혼부부 감면은 끝났습니다</h2>
+<p><strong>생애최초 주택 구입 감면</strong>(지방세특례제한법 제36조의3)은 취득일 현재 본인과 배우자가 모두 주택을 소유한 적이 없고, 본인이 거주할 목적으로 취득당시가액 12억원 이하 주택을 유상거래로 살 때 적용됩니다. 소득 요건은 폐지됐고, 산출 취득세에서 <strong>200만원</strong>(전용 60㎡ 이하이면서 3억원, 수도권 6억원 이하인 공동주택·도시형 생활주택·다가구주택, 인구감소지역 주택은 <strong>300만원</strong>)을 공제합니다. 산출세액이 한도보다 적으면 전액 면제됩니다. 6억원 아파트를 처음 산다면 취득세 600만원에서 200만원을 빼고 지방교육세 60만원을 더해 460만원입니다. 2028년 12월 31일 취득분까지 적용됩니다.</p>
+<p>주의할 점은 <strong>3년 보유 요건</strong>입니다. 2026년 1월 1일 이후 취득분부터는 '3개월 안에 전입해 3년 거주' 의무가 사라진 대신, 취득일부터 3년 안에 그 집을 매각·증여(배우자 지분 제외)하거나 임대 등 다른 용도로 쓰면 감면받은 세액을 추징합니다. 감면은 신고할 때 감면신청서와 가족관계증명서·주민등록등본을 함께 내야 받을 수 있습니다.</p>
+<p><strong>출산·양육 가구 감면</strong>(같은 법 제36조의5)은 자녀를 출산한 부모가 그 자녀와 살 목적으로 출산일부터 5년 이내(출산일 전 1년 이내 취득 포함)에 취득당시가액 12억원 이하 1주택을 취득하면 산출 취득세에서 <strong>500만원</strong>까지 공제합니다. 미혼모·미혼부도 대상이고, 무주택일 필요는 없으며 '1가구 1주택'이면 됩니다. 생애최초 감면과 별개 조항이므로 요건을 모두 갖췄다면 유리한 쪽을 고르고, 이미 생애최초로 받았다면 출산 후 경정청구로 차액을 돌려받는 방법이 실무에서 쓰입니다.</p>
+<p><strong>신혼부부 취득세 감면</strong>은 2020년 12월 31일 취득분까지만 적용됐습니다. 조문은 지방세특례제한법 제36조의2에 남아 있지만 적용 기한이 끝나 지금 취득분에는 쓸 수 없습니다. 신혼부부라면 혼인 여부가 아니라 위의 생애최초 감면 요건(부부 모두 무주택·12억원 이하·거주 목적)을 확인해야 합니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">주택 중개보수 상한요율 표 (2026년 현행)</h2>
+<p>중개보수는 공인중개사법 시행규칙 별표 1이 정한 상한요율과 한도액을 넘을 수 없고, 그 안에서 의뢰인과 개업공인중개사가 협의해 정합니다. 요율표의 숫자는 '정가'가 아니라 '최대치'입니다.</p>
+<div class="overflow-x-auto">
+<table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">거래금액</th><th class="py-2 px-3">매매·교환</th><th class="py-2 px-3">임대차 등</th></tr></thead>
+<tbody>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">5천만원 미만</td><td class="py-2 px-3">0.6% (한도 25만원)</td><td class="py-2 px-3">0.5% (한도 20만원)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">5천만원~2억원 미만</td><td class="py-2 px-3">0.5% (한도 80만원)</td><td class="py-2 px-3">-</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">5천만원~1억원 미만</td><td class="py-2 px-3">-</td><td class="py-2 px-3">0.4% (한도 30만원)</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">1억원~2억원 미만</td><td class="py-2 px-3">0.5% (한도 80만원)</td><td class="py-2 px-3">0.3%</td></tr>
+<tr class="border-t border-slate-100 bg-blue-50"><td class="py-2 px-3 font-semibold">2억원~6억원 미만</td><td class="py-2 px-3">0.4%</td><td class="py-2 px-3">0.3%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">6억원~9억원 미만</td><td class="py-2 px-3">0.4%</td><td class="py-2 px-3">0.4%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">9억원~12억원 미만</td><td class="py-2 px-3">0.5%</td><td class="py-2 px-3">0.4%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">12억원~15억원 미만</td><td class="py-2 px-3">0.6%</td><td class="py-2 px-3">0.5%</td></tr>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">15억원 이상</td><td class="py-2 px-3">0.7%</td><td class="py-2 px-3">0.6%</td></tr>
+</tbody></table>
+</div>
+<p>한도액은 낮은 구간에서만 작동합니다. 매매 1억 9천만원이면 0.5%를 곱한 95만원이 아니라 한도 80만원이 상한이고, 2억원이 되면 0.4%가 적용돼 80만원으로 같아집니다. 9억원을 넘으면 요율이 0.4%에서 0.5%로 올라 상한이 360만원에서 450만원으로 90만원 뛰고, 6억원 전세도 0.3%에서 0.4%로 바뀌어 상한이 150만원에서 240만원이 됩니다. 금액이 경계를 넘는 순간 상한이 계단처럼 오르므로, 계약금액을 조정할 수 있다면 경계 바로 위아래를 확인해 볼 만합니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">월세 계약은 '환산보증금'으로 구간을 정합니다</h2>
+<p>전세는 보증금이 곧 거래금액이지만, 월세는 <strong>보증금 + (월 차임 × 100)</strong>을 거래금액으로 봅니다. 이렇게 계산한 금액이 5천만원 미만이면 <strong>보증금 + (월 차임 × 70)</strong>으로 다시 계산합니다. 관리비는 차임에 넣지 않습니다.</p>
+<p>예를 들어 보증금 2,000만원에 월세 60만원이면 환산보증금은 2,000만원 + 6,000만원 = 8,000만원입니다. 임대차 5천만원~1억원 구간이므로 상한요율 0.4%, 한도 30만원이 적용돼 0.4%를 곱한 32만원이 아니라 <strong>30만원</strong>이 상한입니다. 보증금 300만원에 월세 30만원이면 100배로는 3,300만원이라 5천만원 미만이므로 70배로 다시 계산해 2,400만원이 되고, 0.5%를 곱한 <strong>12만원</strong>이 상한입니다. 같은 월세라도 보증금에 따라 구간이 달라지니, 반전세·단기임대도 이 방식으로 계산하면 됩니다.</p>
+<p>전월세전환율은 여기에 쓰지 않습니다. 전월세전환율은 전세를 월세로 바꿀 때 월세를 정하는 기준이고, 중개보수의 거래금액은 어디까지나 위의 환산보증금입니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">오피스텔·상가, 부가세까지 따져야 실제 금액이 나옵니다</h2>
+<p><strong>주거용 오피스텔</strong>은 요건을 갖추면 주택과 다른 별표가 적용됩니다. 전용면적 85㎡ 이하이면서 상·하수도가 갖춰진 전용입식 부엌, 전용수세식 화장실, 목욕시설을 모두 갖춘 오피스텔은 매매·교환 0.5%, 임대차 0.4%가 상한입니다. 이 요건을 하나라도 못 갖추면 '그 밖의 중개대상물'로 보아 <strong>거래금액의 0.9% 이내에서 협의</strong>하는 요율이 적용됩니다. 상가·사무실·토지도 0.9%가 상한입니다.</p>
+<p>건축물 중 주택 면적이 2분의 1 이상이면 주택 요율을, 2분의 1 미만이면 주택 외 요율을 적용합니다. 1층은 상가, 2층은 주거로 쓰는 상가주택이 대표적인 예입니다.</p>
+<p>중개보수에는 <strong>부가가치세</strong>가 따로 붙습니다. 일반과세자 중개사무소는 보수의 10%를 부가세로 청구하고 세금계산서를 발급합니다. 간이과세자는 업종별 부가가치율로 계산하는데, 부동산 관련 서비스업의 부가가치율이 40%여서 <strong>실효 세율이 4%</strong>입니다. 2026년 국토교통부 유권해석은 간이과세 중개사가 일반과세율인 10%를 받으면 초과보수 금지 위반이라고 봤고, 실제로 업무정지 처분 사례도 있습니다. 연 매출 4,800만원 미만 간이과세자는 부가세 납부 의무 자체가 없어 10%를 요구할 근거가 없습니다. 어느 유형인지는 국세청 홈택스 '사업자등록상태 조회'에서 사업자등록번호로 로그인 없이 확인할 수 있습니다.</p>
+<p>중개보수는 매매의 경우 매도인과 매수인이, 임대차의 경우 임대인과 임차인이 각각 부담합니다. 위 계산기의 금액은 한쪽이 낼 수 있는 상한이므로, 계약 양쪽을 합치면 두 배가 됩니다. 지급 시기는 거래대금 지급이 완료되는 때가 원칙이고, 금액과 요율은 계약 전에 확인·설명서에 적어 서명받아야 합니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">계산 예시로 확인하기</h2>
+<p><strong>① 7억원 아파트(전용 84㎡)를 처음 사는 무주택자.</strong> 6억 초과~9억 이하 구간이라 세율이 1.67%입니다. 취득세 1,169만원 + 지방교육세 116만 9천원 = <strong>1,285만 9천원</strong>. 85㎡ 이하라 농특세는 없습니다. 생애최초 감면을 받으면 취득세에서 200만원이 빠져 <strong>1,085만 9천원</strong>이 됩니다(지방교육세는 감면 전 세액 기준).</p>
+<p><strong>② 같은 7억원 아파트인데 조정대상지역에서 두 번째 집이 되는 경우.</strong> 중과 8%가 적용돼 취득세 5,600만원, 지방교육세 0.4% 280만원, 합계 <strong>5,880만원</strong>입니다. 1주택일 때(1,285만 9천원)보다 4,594만 1천원 많습니다. 여기에 전용 85㎡를 넘으면 농특세 0.6%(420만원)가 더해져 6,300만원이 됩니다.</p>
+<p><strong>③ 9억원 아파트(전용 101㎡) 1주택.</strong> 세율 3%로 취득세 2,700만원 + 지방교육세 270만원 + 농특세 0.2% 180만원 = <strong>3,150만원</strong>. 같은 값이라도 전용 85㎡ 이하면 농특세 180만원이 빠져 2,970만원입니다.</p>
+<p><strong>④ 5억원 아파트 매매의 복비.</strong> 2억~9억 구간 0.4%로 상한 200만원, 일반과세 사무소면 부가세 20만원을 더해 <strong>220만원</strong>(매수인·매도인 각각). 간이과세 사무소면 부가세가 8만원이라 208만원입니다.</p>
+<p><strong>⑤ 전세 3억원.</strong> 임대차 1억~6억 구간 0.3%로 상한 <strong>90만원</strong>. 부가세 10%를 더하면 99만원입니다. 같은 집을 6억원 전세로 계약하면 요율이 0.4%로 올라 상한이 240만원(부가세 포함 264만원)이 됩니다.</p>
+<p><strong>⑥ 상가 5억원 매매.</strong> 주택 외 중개대상물이라 0.9% 이내 협의로 상한 <strong>450만원</strong>. 부가세 10%를 더하면 495만원입니다. 오피스텔을 주거용으로 쓰는 요건(전용 85㎡ 이하·부엌·화장실·목욕시설)을 갖춘 3억원 오피스텔이면 0.5%로 상한이 150만원으로 줄어듭니다.</p>
+</section>
+
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">계약 전 확인 체크리스트</h2>
+<p><strong>1) 조정대상지역 여부를 계약일 기준으로 확인하세요.</strong> 지정·해제는 국토교통부 공고로 수시로 바뀝니다. 지정 고시 전에 계약하고 계약금을 낸 사실이 확인되면 지정 전에 취득한 것으로 보는 규정이 있으니, 계약일과 계약금 영수증을 남겨 두면 도움이 됩니다.</p>
+<p><strong>2) 주택 수는 세대 기준으로 셉니다.</strong> 배우자, 만 30세 미만 미혼 자녀는 주소가 달라도 같은 세대로 봅니다. 분양권·입주권, 2020년 8월 12일 이후 취득한 주거용 오피스텔도 주택 수에 들어갑니다.</p>
+<p><strong>3) 취득세 신고 기한은 60일입니다.</strong> 잔금일부터 60일 안에 신고·납부하고, 그 전에 등기를 신청하면 등기 접수일까지 내야 합니다. 기한을 넘기면 20% 가산세가 붙을 수 있습니다.</p>
+<p><strong>4) 복비는 계약 전에 금액을 정하세요.</strong> 상한 안에서 협의해 정하는 구조이므로, 계약 후에 금액을 다투면 조정이 어렵습니다. 중개보수 확인·설명서의 보수란을 계약 전에 서명받아야 합니다.</p>
+<p><strong>5) 부가세 과세 유형을 확인하세요.</strong> 간이과세 사무소에 10%를 더 주면 초과보수에 해당할 수 있습니다. 홈택스 사업자등록상태 조회로 미리 확인하면 분쟁을 줄일 수 있습니다.</p>
+<p><strong>6) 계산서와 다른 부분이 있으면 위택스로 대조하세요.</strong> 취득세는 감면 요건, 주택 수 판정, 지자체 조례에 따라 달라집니다. 이 계산기는 계약 전 자금 계획을 위한 참고용이고, 최종 금액은 관할 시·군·구 세무과의 고지가 기준입니다.</p>
+<h2 class="font-bold text-slate-900 pt-2">자주 묻는 질문</h2>
+<p><strong>Q. 1주택인데 조정대상지역이면 세금이 더 나오나요?</strong> 아닙니다. 1주택은 지역과 관계없이 1~3% 일반세율입니다. 조정대상지역 여부는 2주택 이상의 중과 판정과 6억~9억 구간, 취득세 감면 요건에서 의미가 있습니다.</p>
+<p><strong>Q. 6억원과 6억원 1원의 세금이 크게 차이 나나요?</strong> 아닙니다. 6억원 이하는 1%, 6억원을 넘으면 계산식으로 1%대 초반에서 시작하므로 연속적으로 올라갑니다. 세금이 계단처럼 뛰는 지점은 9억원(2%대에서 3%로)과 중과 전환 지점입니다.</p>
+<p><strong>Q. 아파트를 부모에게 증여받으면 이 계산기와 같은가요?</strong> 아닙니다. 증여는 3.5%(조정대상지역 3억원 이상은 12% 중과)가 적용되고 지방교육세 0.3%, 농특세 0.2%가 붙습니다. 상속은 2.8%입니다. 이 계산기는 매매(유상거래) 전용입니다.</p>
+<p><strong>Q. 복비를 요율표보다 적게 내도 되나요?</strong> 됩니다. 요율표는 상한이므로 그보다 낮게 협의할 수 있습니다. 다만 상한을 넘겨 받으면 초과보수에 해당해 업무정지 등 제재를 받을 수 있습니다.</p>
+<p><strong>Q. 중개보수는 누가 내나요?</strong> 매도인과 매수인, 임대인과 임차인이 각각 냅니다. 계산 결과는 한쪽 몫의 상한이므로 계약 전체로는 두 배가 됩니다.</p>
+<p><strong>Q. 2026년 세법 개정으로 달라진 것이 있나요?</strong> 생애최초 감면은 2028년 12월 31일까지 연장되고 '3개월 전입·3년 거주' 의무가 '3년 보유'로 바뀌었으며, 인구감소지역 주택(300만원 한도)이 추가됐습니다. 2027년 시행을 목표로 40세 미만 300만원 한도, 오피스텔 포함 등의 개정안이 추진 중이니, 취득 시점의 법령을 다시 확인하세요.</p>
+<p class="pt-2 text-xs text-slate-500">관련 도구: <a class="text-blue-600" href="/loan">대출이자 계산기</a> · <a class="text-blue-600" href="/salary">연봉 실수령액 계산기</a> · <a class="text-blue-600" href="/fin">예·적금 금리 비교</a> · <a class="text-blue-600" href="/">생활도구 홈</a></p>
+</section>
+</main>
+<script>
+function won(n){return Math.floor(n).toLocaleString('ko-KR')+'원';}
+function pctTxt(r){var v=r*100;return (Math.round(v*10000)/10000).toString()+'%';}
+
+/* ---------- 1) 주택 취득세 ---------- */
+function baseRate(p){
+  if(p<=600000000) return 0.01;
+  if(p<=900000000){
+    var pct=(p/100000000)*2/3-3;          // 세율(%)
+    return Math.round(pct*100)/10000;     // 세율을 소수 넷째자리까지 반올림
+  }
+  return 0.03;
+}
+function calcAcq(){
+  var p=+document.getElementById('acPrice').value||0;
+  var h=document.getElementById('acHouse').value;
+  var adj=document.getElementById('acAdj').value==='y';
+  var big=document.getElementById('acArea').value==='over';
+  var relief=document.getElementById('acRelief').value;
+  var box=document.getElementById('acResult');
+  if(!(p>0)){box.innerHTML='<p class="text-sm text-slate-500">매매가를 입력하면 세금이 계산됩니다.</p>';return;}
+
+  var rate,heavy=false,label;
+  if(h==='1'){rate=baseRate(p);label='1주택 일반세율';}
+  else if(h==='2'){
+    if(adj){rate=0.08;heavy=true;label='조정대상지역 2주택 중과 8%';}
+    else{rate=baseRate(p);label='조정대상지역 밖 2주택 일반세율';}
+  }else{
+    if(adj){rate=0.12;heavy=true;label='조정대상지역 3주택 이상 중과 12%';}
+    else{rate=0.08;heavy=true;label='조정대상지역 밖 3주택 중과 8%';}
+  }
+
+  var tax=Math.floor(p*rate);
+  var edu=Math.floor(heavy?p*0.004:tax*0.1);
+  var farm=0;
+  if(big) farm=Math.floor(p*(heavy?(rate>=0.12?0.01:0.006):0.002));
+
+  var cut=0,limitTxt='',reliefNote='';
+  if(relief!=='none'){
+    if(h==='1'&&p<=1200000000){
+      var limit=(relief==='first200')?2000000:(relief==='first300')?3000000:5000000;
+      cut=Math.min(limit,tax);
+      tax-=cut;
+      if(big) farm+=Math.floor(cut*0.2);
+      limitTxt=won(limit);
+      reliefNote='<p class="mt-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">감면 한도 '+limitTxt+' 중 '+won(cut)+'을 공제했습니다. 지방교육세는 감면 전 취득세 기준으로 계산하고, 85㎡ 초과 주택은 감면세액의 20%가 농어촌특별세로 더해집니다.</p>';
+    }else{
+      reliefNote='<p class="mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">감면은 1주택이면서 취득가액 12억원 이하일 때만 적용됩니다. 입력한 조건에서는 감면을 적용하지 않았습니다.</p>';
+    }
+  }
+
+  var total=tax+edu+farm;
+  var rows=[
+    ['취득세',pctTxt(rate),won(tax)],
+    ['지방교육세',heavy?'0.4% (중과 고정)':pctTxt(rate*0.1),won(edu)],
+    ['농어촌특별세',big?(heavy?(rate>=0.12?'1.0%':'0.6%'):'0.2%'):'비과세(85㎡ 이하)',won(farm)]
+  ];
+  box.innerHTML='<div class="rounded-xl bg-slate-50 border border-slate-200 p-4">'
+    +'<p class="text-xs font-semibold text-slate-500">적용 세율 · '+label+' · '+pctTxt(rate)+'</p>'
+    +'<p class="text-2xl font-extrabold text-slate-900 mt-1">합계 '+won(total)+'</p>'
+    +'<p class="text-xs text-slate-500 mt-1">취득가액의 '+(total/p*100).toFixed(2)+'% · 매매가 '+won(p)+' 기준</p></div>'
+    +'<table class="w-full text-sm mt-3"><thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">항목</th><th class="py-2 px-3">세율</th><th class="py-2 px-3 text-right">금액</th></tr></thead><tbody>'
+    +rows.map(function(x){return '<tr class="border-b border-slate-100"><td class="py-2 px-3 font-semibold">'+x[0]+'</td><td class="py-2 px-3 text-slate-600">'+x[1]+'</td><td class="py-2 px-3 text-right">'+x[2]+'</td></tr>';}).join('')
+    +'<tr class="bg-blue-50"><td class="py-2 px-3 font-bold">합계</td><td class="py-2 px-3"></td><td class="py-2 px-3 text-right font-bold">'+won(total)+'</td></tr>'
+    +'</tbody></table>'+reliefNote;
+}
+
+/* ---------- 2) 부동산 중개보수 ---------- */
+var SALE_HOUSE=[[50000000,0.006,250000],[200000000,0.005,800000],[900000000,0.004,0],[1200000000,0.005,0],[1500000000,0.006,0],[Infinity,0.007,0]];
+var RENT_HOUSE=[[50000000,0.005,200000],[100000000,0.004,300000],[600000000,0.003,0],[1200000000,0.004,0],[1500000000,0.005,0],[Infinity,0.006,0]];
+function pick(table,amt){
+  for(var i=0;i<table.length;i++){ if(amt<table[i][0]) return table[i]; }
+  return table[table.length-1];
+}
+function calcBr(){
+  var type=document.getElementById('brType').value;
+  var kind=document.getElementById('brKind').value;
+  var price=+document.getElementById('brPrice').value||0;
+  var monthly=+document.getElementById('brMonthly').value||0;
+  var vat=+document.getElementById('brVat').value;
+  var box=document.getElementById('brResult');
+  var amt,amtNote='';
+
+  if(type==='rent'){
+    var by100=price+monthly*100;
+    if(by100<50000000){ amt=price+monthly*70; amtNote='보증금 + 월세×100 = '+won(by100)+'으로 5천만원 미만이라 보증금 + 월세×70으로 다시 계산했습니다.'; }
+    else{ amt=by100; amtNote='보증금 + 월세×100(환산보증금)으로 계산했습니다.'; }
+  }else{ amt=price; amtNote='매매가를 거래금액으로 계산했습니다.'; }
+
+  if(!(amt>0)){box.innerHTML='<p class="text-sm text-slate-500">매매가 또는 보증금을 입력하면 중개보수가 계산됩니다.</p>';return;}
+
+  var rate,cap=0,rateNote;
+  if(kind==='house'){
+    var row=pick(type==='rent'?RENT_HOUSE:SALE_HOUSE,amt);
+    rate=row[1];cap=row[2];
+    rateNote=(type==='rent'?'주택 임대차 ':'주택 매매 ') + pctTxt(rate) + (cap?', 한도 '+won(cap):', 한도 없음');
+  }else if(kind==='offi'){
+    rate=(type==='rent')?0.004:0.005;
+    rateNote='주거용 오피스텔(전용 85㎡ 이하) '+(type==='rent'?'임대차 0.4%':'매매 0.5%')+', 한도 없음(별표 2 상한요율)';
+  }else{
+    rate=0.009;
+    rateNote='주택 외 중개대상물 0.9% 이내 협의(법정 상한)';
+  }
+
+  var fee=amt*rate;
+  var capped=(cap>0&&fee>cap);
+  if(capped) fee=cap;
+  var vatAmt=Math.floor(fee*vat);
+  var total=fee+vatAmt;
+
+  var vatLabel=(vat===0.1)?'부가세 10% (일반과세자)':(vat===0.04)?'부가세 4% (간이과세자)':'부가세 없음';
+  var rows=[
+    ['거래금액'+(type==='rent'?' (환산보증금)':''),won(amt)],
+    ['적용 상한요율',rateNote],
+    ['중개보수 상한 (한쪽 부담)',won(fee)+(capped?' (한도 적용)':'')],
+    [vatLabel,vatAmt?won(vatAmt):'-'],
+    ['부가세 포함 합계',won(total)]
+  ];
+  box.innerHTML='<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">'
+    +'<p class="text-xs font-semibold text-emerald-700">'+ (kind==='other'?'협의 상한 금액':'법정 상한 금액') +' · 한쪽(매도인 또는 매수인·임대인 또는 임차인) 부담</p>'
+    +'<p class="text-2xl font-extrabold text-slate-900 mt-1">'+won(total)+'</p>'
+    +'<p class="text-xs text-slate-600 mt-1">중개보수 '+won(fee)+(vatAmt?(' + 부가세 '+won(vatAmt)):'')+' · 계약 양쪽을 합치면 '+won(total*2)+'</p></div>'
+    +'<table class="w-full text-sm mt-3"><tbody>'
+    +rows.map(function(x){return '<tr class="border-b border-slate-100"><td class="py-2 px-3 font-semibold text-slate-700 w-1/2">'+x[0]+'</td><td class="py-2 px-3 text-right">'+x[1]+'</td></tr>';}).join('')
+    +'</tbody></table>'
+    +'<p class="mt-2 text-xs text-slate-500">'+amtNote+'</p>';
+}
+
+/* ---------- 입력 연결 ---------- */
+['acPrice','acHouse','acAdj','acArea','acRelief'].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener('input',calcAcq);el.addEventListener('change',calcAcq);
+});
+['brType','brKind','brPrice','brMonthly','brVat'].forEach(function(id){
+  var el=document.getElementById(id);
+  el.addEventListener('input',calcBr);el.addEventListener('change',calcBr);
+});
+function syncBrForm(){
+  var rent=document.getElementById('brType').value==='rent';
+  document.getElementById('brMonthlyWrap').hidden=!rent;
+  document.getElementById('brPriceLabel').textContent=rent?'보증금 (원)':'매매가 (원)';
+  calcBr();
+}
+document.getElementById('brType').addEventListener('change',syncBrForm);
+syncBrForm();
+calcAcq();
+</script>
+<div style="text-align:center;padding:16px 12px 28px;font-size:13px"><a href="/privacy" style="color:#8aa0b8;text-decoration:none">개인정보처리방침</a> · <a href="/terms" style="color:#8aa0b8;text-decoration:none">이용약관</a></div>
+<script src="/track.js" data-k="realestate" defer></script>
+</body>
+</html>
