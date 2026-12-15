@@ -182,7 +182,7 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
       <div><h1>로또 번호 생성기 <small style="font-size:.6em;font-weight:700;color:var(--accent)">(인쇄가능)</small></h1><p>로또 6/45 통계 조합</p></div>
     </div>
     <button class="qbtn" id="wqOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>당첨 번호 조회</span></button>
-    <span class="tag" id="verBadge">테스트 버전</span>
+    <span class="tag" id="verBadge">v3.0</span>
   </div>
 
   <div class="wq" id="wq" hidden role="dialog" aria-modal="true" aria-labelledby="wqTitle">
@@ -196,7 +196,7 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
 
   <div id="printNotice" role="note" style="margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff4ef;border:1px solid #ffc9b8;color:#141a26;font-size:14px;line-height:1.55">
     <b style="color:#e5462a">🖨 로또 번호 자동 생성 후 [용지 인쇄] 버튼을 누르면 자동 인쇄됩니다.</b>
-    <span id="apState" style="display:block;font-size:12.5px;color:#55607a;margin-top:4px">PC: <a href="/lotto-autoprint-setup.bat" download style="color:#2f6bff;font-weight:700">자동 인쇄 설치 프로그램</a>을 한 번 실행하면 프린터를 찾아 연결·기본 프린터로 정하고, 바탕화면 아이콘으로 열면 인쇄 창 없이 바로 인쇄됩니다. · 휴대폰: 프린터와 같은 와이파이에 연결하면 인쇄할 때 프린터가 자동으로 나타납니다.</span>
+    <span id="apState" style="display:block;font-size:12.5px;color:#55607a;margin-top:4px">PC: [용지 인쇄]를 누르면 인쇄 미리보기 창이 열립니다. 프린터를 고르고 배율 100%·여백 없음으로 인쇄하세요. 창이 뜨지 않고 바로 인쇄되게 하려면 브라우저 인쇄 설정에서 ‘인쇄 대화상자 없이 인쇄’(Chrome) 또는 ‘미리 보기 없이 인쇄’(Edge)를 켜 두면 됩니다. · 휴대폰: 프린터와 같은 와이파이에 연결하면 인쇄할 때 프린터가 자동으로 나타납니다.</span>
   </div>
 
   <section class="news" id="news" aria-label="로또 최신 소식"><h2>로또 최신 소식 <span id="newsUpd"></span></h2><ul id="newsList"></ul></section>
@@ -220,7 +220,7 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
       <div class="count" id="histNote">지금까지 생성한 조합 0개는 다시 나오지 않습니다.</div>
       <div class="winsum" id="winNote" hidden></div>
       <div class="count folder" id="folderRow" hidden>기록 폴더 <span id="folderPath"></span> <button class="ghost" id="openFolder">폴더 열기</button></div>
-      <div class="count" id="testNote">테스트 버전이라 20게임 제한이 적용되지 않습니다.</div>
+      <div class="count" id="testNote" hidden>1일 20게임 제한이 적용됩니다.</div>
     </div>
     <div class="blocked" id="blocked" hidden>오늘 생성 한도(20게임)를 모두 사용했습니다. 내일 다시 이용해 주세요.</div>
   </section>
@@ -278,7 +278,7 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
 <script src="/lotto-print.js"></script>
 <script>
 /* ===== 설정 ===== */
-const TEST_MODE = false;   // true = 테스트 버전(1일 20게임 제한 미적용), false = 배포 버전
+const TEST_MODE = false;   // true = 시험용(1일 20게임 제한 미적용), false = 배포용
 const GAMES_PER_RUN = 5, MAX_RUNS = 4, MAX_GAMES = 20;
 const MIRRORS = ["https://raw.githubusercontent.com/smok95/lotto/main/results/","https://cdn.jsdelivr.net/gh/smok95/lotto@main/results/"];
 const KEY = "lotto_v3_";   // 저장 키 (바꾸면 생성 기록·하루 사용량이 초기화됩니다)
@@ -554,7 +554,7 @@ $("copy").onclick=()=>{
   const txt=usage().last.map((g,i)=>`${String.fromCharCode(65+i)}: ${g.nums.join(" ")}`).join("\n");
   (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("번호를 복사했습니다")).catch(()=>{const r=document.createRange();r.selectNodeContents($("games"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("선택된 번호를 Ctrl+C로 복사하세요")});
 };
-if(/[?&]ap=1/.test(location.search)){$("apState").innerHTML='<b style="color:#16a34a">● 자동 인쇄 모드</b> — 설치 때 정한 기본 프린터로 인쇄 창 없이 바로 인쇄됩니다. 프린터 전원과 연결을 확인해 주세요.'}
+if(/[?&]ap=1/.test(location.search)){$("apState").innerHTML='<b style="color:#16a34a">● 자동 인쇄 모드</b> — 브라우저에 설정된 기본 프린터로 인쇄 창 없이 바로 인쇄됩니다. 프린터 전원과 연결을 확인해 주세요.'}
 else if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){$("apState").textContent='휴대폰: 프린터와 같은 와이파이에 연결해 두면 [용지 인쇄]를 눌렀을 때 인쇄 창에 프린터가 자동으로 나타납니다(안드로이드 기본 인쇄 서비스·아이폰 AirPrint). 프린터를 고르고 배율 100%로 인쇄하세요.'}
 if(!TEST_MODE){$("verBadge").textContent="v3.0";$("testNote").hidden=true}
 /* ===== 심층 분석 표시 (5초) ===== */
