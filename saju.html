@@ -691,6 +691,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="rnNote"></p>
     </div>
     <div class="card">
+      <h2>천의성·급각살 풀이 <span class="sub">天醫星 · 急脚殺 · 돌보는 손과 쉬어 가라는 신호</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">천의성은 태어난 달(월지) 바로 앞 지지로, 남을 낫게 하고 돌보는 기운으로 봅니다. 급각살은 태어난 계절에 따라 정해지는 글자로, 서두르다 발을 헛딛기 쉬우니 몸과 걸음을 아끼라는 뜻으로 풀어 왔습니다.</p>
+      <div id="cuBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="cuNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1329,6 +1335,25 @@ function render(r){
    out.push(box(hn.length?`<b>현침살 ${hn.length}자</b> — ${hn.join(', ')}. `+(hn.length>=3?'바늘 글자가 많아 손끝이 섬세하고 말이 날카로워지기 쉽다고 봅니다. 정밀한 손기술·의료·디자인·글쓰기처럼 날카로움을 쓰는 일에서 빛나고, 말은 한 번 더 부드럽게 다듬으면 좋습니다.':'섬세하고 꼼꼼한 손재주로 드러나기 쉽다고 봅니다. 날카로움이 말보다 솜씨로 나오면 장점이 됩니다.'):'원국에 현침살 글자가 없습니다. 날카로운 기운보다 둥글게 맞춰 가는 쪽이라고 봅니다.'));
    $('rnBox').innerHTML=out.join('');
    $('rnNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'천라지망은 남녀에 따라 천라·지망 중 하나를 더 무겁게 본다는 해석도 있고, 현침살에 미(未)를 넣는 책도 있습니다. 신살 하나로 판단하지 말고 재미·참고용으로 봐 주세요.';}
+
+  {// 천의성·급각살
+   const mz=P.m[1];
+   const PN5=[['y','연지'],['d','일지'],['h','시지']].filter(([k])=>P[k]&&(k!=='h'||r.known));
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const zn=z=>`${ZK[z]}(${ZHI[z]})`;
+   const TY=(mz+11)%12;
+   const ty=PN5.filter(([k])=>P[k][1]===TY).map(([,lb])=>lb);
+   const SEA=[[11,0,1],[2,3,4],[5,6,7],[8,9,10]];
+   const GJ=[[1,4],[11,0],[3,7],[2,10]];
+   const si=SEA.findIndex(a=>a.includes(mz));
+   const gj=GJ[si];
+   const gh=PN5.filter(([k])=>gj.includes(P[k][1])).map(([k,lb])=>`${lb} ${zn(P[k][1])}`);
+   const out=[];
+   out.push(box(`월지 <b>${zn(mz)}</b> 기준으로 천의성은 <b>${zn(TY)}</b>, 급각살은 <b>${zn(gj[0])}·${zn(gj[1])}</b>입니다.`));
+   out.push(box(ty.length?`<b>천의성</b>이 ${ty.join('·')}에 있습니다. 아픈 사람을 살피고 마음을 다독이는 손길이 있다고 봐서, 예부터 의료·간호·약·상담·돌봄 일과 잘 맞는다고 풀었습니다. 가까운 사람이 힘들 때 먼저 찾게 되는 사람이기 쉽습니다.`:'원국의 연지·일지·시지에 천의성 글자가 없습니다. 돌봄의 기운이 없다는 뜻이 아니라 두드러지게 드러나지 않는다는 정도로 보면 됩니다.'));
+   out.push(box(gh.length?`<b>급각살</b> — ${gh.join(', ')}. 마음이 앞서 몸이 따라가지 못하기 쉽다는 신호로 봅니다. 계단·빙판·운동할 때 무리하지 않고, 무릎·허리·발목을 아끼는 습관이 도움이 된다고 풀었습니다.`:'원국에 급각살 글자가 없습니다. 이 신살로 보는 넘어짐·다리 조심의 기운은 두드러지지 않습니다.'));
+   $('cuBox').innerHTML=out.join('');
+   $('cuNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'급각살은 책마다 정하는 글자가 조금씩 다르고, 요즘은 건강을 챙기라는 조언 정도로 읽습니다. 건강 문제는 반드시 전문가와 상의하시고, 이 풀이는 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
