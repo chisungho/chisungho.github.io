@@ -697,6 +697,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="cuNote"></p>
     </div>
     <div class="card">
+      <h2>삼기귀인·간여지동 풀이 <span class="sub">三奇貴人 · 干與支同 · 천간의 짝과 위아래가 같은 기둥</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">삼기귀인은 천간에 갑·무·경, 을·병·정, 신·임·계 세 글자가 모두 모인 것을 말하며, 남다른 재주와 도움의 기운으로 봅니다. 간여지동은 한 기둥의 천간과 지지가 같은 오행인 것으로, 그 자리의 기운이 한쪽으로 또렷하다는 뜻입니다.</p>
+      <div id="samgiBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="samgiNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1354,6 +1360,30 @@ function render(r){
    out.push(box(gh.length?`<b>급각살</b> — ${gh.join(', ')}. 마음이 앞서 몸이 따라가지 못하기 쉽다는 신호로 봅니다. 계단·빙판·운동할 때 무리하지 않고, 무릎·허리·발목을 아끼는 습관이 도움이 된다고 풀었습니다.`:'원국에 급각살 글자가 없습니다. 이 신살로 보는 넘어짐·다리 조심의 기운은 두드러지지 않습니다.'));
    $('cuBox').innerHTML=out.join('');
    $('cuNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'급각살은 책마다 정하는 글자가 조금씩 다르고, 요즘은 건강을 챙기라는 조언 정도로 읽습니다. 건강 문제는 반드시 전문가와 상의하시고, 이 풀이는 재미·참고용으로 봐 주세요.';}
+
+  {// 삼기귀인(천간 세 글자) · 간여지동(간지 같은 오행)
+   const ALL=[['y','연주'],['m','월주'],['d','일주'],['h','시주']].filter(([k])=>P[k]&&(k!=='h'||r.known));
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const gz=p=>`${GK[p[0]]}${ZK[p[1]]}(${GAN[p[0]]}${ZHI[p[1]]})`;
+   const SG=[[[0,4,6],'천상삼기 天上三奇','갑·무·경','뜻이 크고 시야가 넓어, 여러 사람을 이끄는 자리에서 빛나기 쉽다고 풀었습니다.'],
+    [[1,2,3],'지하삼기 地下三奇','을·병·정','밝고 다정한 기운이 이어져, 글·말·예술처럼 표현하는 일에 재주가 있다고 풀었습니다.'],
+    [[7,8,9],'인중삼기 人中三奇','신·임·계','생각이 맑고 깊어, 배우고 연구하고 꾀를 내는 일에 강하다고 풀었습니다.']];
+   const st=ALL.map(([k])=>P[k][0]), out=[];
+   const hit=SG.filter(([g])=>g.every(x=>st.includes(x)));
+   if(hit.length)hit.forEach(([g,n,k,d])=>{
+     const inRow=[0,1].some(i=>[g,[...g].reverse()].some(a=>a.every((x,j)=>st[i+j]===x)));
+     out.push(box(`<b>${n}</b> — 천간에 ${k}이 모두 있습니다. ${d} ${inRow?'세 글자가 나란히 이어져 있어 뚜렷한 편으로 봅니다.':'다만 세 글자가 차례대로 이어지지는 않아, 순서를 따지는 책에서는 약하게 보거나 인정하지 않습니다.'}`));});
+   else{
+     const near=SG.filter(([g])=>g.filter(x=>st.includes(x)).length===2).map(([g,n,k])=>`${n.split(' ')[0]}(${k})에서 ${g.filter(x=>!st.includes(x)).map(x=>GK[x]).join('')}`);
+     out.push(box('천간에 삼기귀인이 없습니다. 드물게 나타나는 짝이라 없는 사람이 훨씬 많습니다.'+(near.length?` 한 글자가 모자란 짝은 ${near.join(', ')}입니다. 운에서 그 글자가 올 때 짝이 채워진다고 보기도 합니다.`:'')));}
+   const SEAT={y:'집안과 어린 시절',m:'사회생활과 부모·형제',d:'나 자신과 배우자 자리',h:'자녀와 늦은 나이'};
+   const NAT=['곧게 뻗는 나무처럼 주관이 뚜렷하고 밀고 나가는 힘','불처럼 솔직하고 열정이 빠르게 타오르는 힘','땅처럼 묵직하게 버티고 지켜 내는 힘','쇠처럼 맺고 끊음이 분명하고 결단하는 힘','물처럼 속이 깊고 거침없이 흘러가는 힘'];
+   const gy=ALL.filter(([k])=>GEL[P[k][0]]===ZEL[P[k][1]]);
+   if(gy.length)gy.forEach(([k,lb])=>{const p=P[k];
+     out.push(box(`<b>${lb} ${gz(p)}</b>${[1,2,4,8,10].includes(p[1])?'은':'는'} 위아래가 모두 ${EL[GEL[p[0]]]}인 간여지동입니다. ${SEAT[k]}에서 ${NAT[GEL[p[0]]]}이 강하게 드러난다고 봅니다.${k==='d'?' 일주가 간여지동이면 자기 뜻이 분명한 만큼, 가까운 사람과는 한 걸음 양보할 때 관계가 편해진다고 풀었습니다.':''}`));});
+   else out.push(box('위아래 오행이 같은 간여지동 기둥이 없습니다. 기둥마다 다른 기운이 섞여 있어, 상황에 맞춰 움직이는 유연함으로 봅니다.'));
+   $('samgiBox').innerHTML=out.join('');
+   $('samgiNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'삼기귀인은 순서와 자리를 따지는 기준이 책마다 다릅니다. 하나의 이름으로 좋고 나쁨을 정하지 말고 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
