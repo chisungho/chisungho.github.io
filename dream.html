@@ -10937,5 +10937,121 @@ h2 { font-size:3rem !important; line-height:1.15 !important; }
 })();
 </script>
 <div style="text-align:center;padding:16px 12px 28px;font-size:13px"><a href="/privacy" style="color:#8aa0b8;text-decoration:none">개인정보처리방침</a> · <a href="/terms" style="color:#8aa0b8;text-decoration:none">이용약관</a></div>
+<!-- 상징별 공유 링크: 해시로 결과 바로 열기 + 링크 복사 (2026-12-16) -->
+<script>
+(function () {
+  if (typeof DREAM_DATABASE === 'undefined' || typeof displayDirectResult !== 'function') return;
+  var originalTitle = document.title;
+
+  function findDreamById(id) {
+    for (var i = 0; i < DREAM_DATABASE.length; i++) {
+      if (String(DREAM_DATABASE[i].id) === String(id)) return DREAM_DATABASE[i];
+    }
+    return null;
+  }
+  function findDreamByKeyword(keyword) {
+    for (var i = 0; i < DREAM_DATABASE.length; i++) {
+      var keywords = DREAM_DATABASE[i].keywords || [];
+      if (keywords.indexOf(keyword) !== -1) return DREAM_DATABASE[i];
+    }
+    return null;
+  }
+  function shareHash(dream) {
+    var keyword = (dream.keywords && dream.keywords[0]) ? String(dream.keywords[0]).replace(/[^0-9A-Za-z가-힣_-]/g, '') : '';
+    return '#dream-' + dream.id + (keyword ? '-' + keyword : '');
+  }
+  function shareUrl(dream) {
+    return window.location.href.split('#')[0] + shareHash(dream);
+  }
+  function syncHash(dream) {
+    if (!dream || !findDreamById(dream.id)) return;
+    try { history.replaceState(null, '', shareHash(dream)); } catch (e) {}
+    if (dream.title) document.title = dream.title + ' | 꿈해몽 대백과';
+  }
+
+  var originalDisplay = displayDirectResult;
+  displayDirectResult = function (dream) {
+    originalDisplay(dream);
+    syncHash(dream);
+  };
+
+  if (typeof resetToHome === 'function') {
+    var originalReset = resetToHome;
+    resetToHome = function () {
+      originalReset();
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      document.title = originalTitle;
+    };
+  }
+
+  function openDreamFromHash() {
+    var raw = window.location.hash || '';
+    try { raw = decodeURIComponent(raw); } catch (e) {}
+    if (!raw || raw === '#') return false;
+    var dream = null;
+    var matched = raw.match(/^#dream-(\d+)(?:-.*)?$/);
+    if (matched) {
+      dream = findDreamById(matched[1]);
+    } else {
+      var keyword = raw.replace(/^#(?:dream-)?/, '').trim();
+      if (keyword) dream = findDreamByKeyword(keyword);
+    }
+    if (!dream) {
+      if (/^#dream-/.test(raw) && typeof showToast === 'function') showToast('해당 상징의 풀이를 찾을 수 없습니다.');
+      return false;
+    }
+    try { currentActiveDream = dream; } catch (e) {}
+    var inp = document.getElementById('searchInput');
+    if (inp && dream.keywords && dream.keywords[0]) inp.value = dream.keywords[0];
+    displayDirectResult(dream);
+    var container = document.getElementById('dreamResultContainer');
+    if (container) setTimeout(function () { container.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+    return true;
+  }
+
+  function copyShareLink() {
+    var dream = (typeof currentActiveDream !== 'undefined' && currentActiveDream) ? findDreamById(currentActiveDream.id) : null;
+    if (!dream) {
+      if (typeof showToast === 'function') showToast('먼저 꿈 상징을 검색해 주세요.');
+      return;
+    }
+    var url = shareUrl(dream);
+    syncHash(dream);
+    function done() {
+      if (typeof showToast === 'function') showToast('🔗 ' + ((dream.keywords && dream.keywords[0]) || '꿈') + ' 상징 공유 링크가 복사되었습니다!');
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { window.prompt('아래 링크를 복사하세요', url); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+  window.copyDreamShareLink = copyShareLink;
+
+  var shareBtn = document.querySelector('button[onclick="shareResultCard()"]');
+  if (shareBtn && shareBtn.parentElement && !document.getElementById('copyDreamLinkBtn')) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'copyDreamLinkBtn';
+    btn.textContent = '🔗 링크 복사';
+    btn.className = shareBtn.className;
+    btn.onclick = copyShareLink;
+    shareBtn.parentElement.insertBefore(btn, shareBtn.nextSibling);
+  }
+
+  window.addEventListener('hashchange', openDreamFromHash);
+  openDreamFromHash();
+})();
+</script>
 </body>
 </html>
