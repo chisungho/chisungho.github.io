@@ -703,6 +703,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="samgiNote"></p>
     </div>
     <div class="card">
+      <h2>복음·반음 풀이 <span class="sub">伏吟 · 反吟 · 같은 기둥이 겹치거나 정면으로 부딪칠 때</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">복음은 똑같은 간지가 다시 나타나 같은 일이 되풀이되는 모습, 반음은 천간은 극하고 지지는 충해서 위아래가 함께 흔들리는 모습(천극지충)입니다. 원국 안에서 먼저 보고, 올해와 내년의 간지도 내 기둥과 견주어 봅니다.</p>
+      <div id="bokeumBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="bokeumNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1384,6 +1390,29 @@ function render(r){
    else out.push(box('위아래 오행이 같은 간여지동 기둥이 없습니다. 기둥마다 다른 기운이 섞여 있어, 상황에 맞춰 움직이는 유연함으로 봅니다.'));
    $('samgiBox').innerHTML=out.join('');
    $('samgiNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'삼기귀인은 순서와 자리를 따지는 기준이 책마다 다릅니다. 하나의 이름으로 좋고 나쁨을 정하지 말고 재미·참고용으로 봐 주세요.';}
+
+  {// 복음(같은 간지) · 반음(천극지충)
+   const ALL=[['y','연주','집안·윗사람'],['m','월주','직장·부모·형제'],['d','일주','나 자신·배우자'],['h','시주','자녀·앞으로의 계획']].filter(([k])=>P[k]&&(k!=='h'||r.known));
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const gz=p=>`${GK[p[0]]}${ZK[p[1]]}(${GAN[p[0]]}${ZHI[p[1]]})`;
+   const bok=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+   const ban=(a,b)=>[4,6].includes((a[0]-b[0]+10)%10)&&(a[1]-b[1]+12)%12===6;
+   const yp=yr=>{const i=((yr-4)%60+60)%60;return [i%10,i%12];};
+   const out=[];
+   for(let i=0;i<ALL.length;i++)for(let j=i+1;j<ALL.length;j++){const [k1,l1]=ALL[i],[k2,l2]=ALL[j],a=P[k1],b=P[k2];
+     if(bok(a,b))out.push(box(`<b>원국 복음</b> — ${l1}·${l2}가 모두 ${gz(a)}입니다. 같은 기운이 겹쳐 한 가지를 오래 파고드는 힘이 되지만, 같은 고민을 되풀이하기도 쉽다고 봅니다.`));
+     else if(ban(a,b))out.push(box(`<b>원국 반음</b> — ${l1} ${gz(a)}, ${l2} ${gz(b)}가 위아래로 부딪칩니다. 변화와 이동이 잦은 모습으로 보고, 한곳에 묶이기보다 움직이며 풀어 가는 일이 잘 맞는다고 풀었습니다.`));}
+   if(!out.length)out.push(box('원국 안에는 복음이나 반음이 없습니다. 네 기둥이 똑같이 겹치거나 위아래로 함께 부딪치지 않는 모습입니다.'));
+   const ny=new Date().getFullYear();
+   [ny,ny+1].forEach((yr,n)=>{const q=yp(yr);
+     const b1=ALL.filter(([k])=>bok(P[k],q)), b2=ALL.filter(([k])=>ban(P[k],q));
+     const t=[...b1.map(([,l,m])=>`${l}와 복음이라 ${m} 쪽에서 예전 일이 다시 떠오르기 쉽다고 봅니다. 새로 벌이기보다 하던 일을 매듭짓기 좋습니다.`),
+              ...b2.map(([,l,m])=>`${l}와 반음이라 ${m} 쪽에서 자리 이동이나 바뀌는 일이 생기기 쉽다고 봅니다. 큰 결정은 한 번 더 확인하고 움직이면 좋습니다.`)];
+     out.push(box(`<b>${n?'내년':'올해'} ${yr}년 ${gz(q)}</b> — ${t.length?t.join(' '):'내 기둥과 복음·반음을 이루지 않습니다. 이 기준으로는 크게 겹치거나 부딪치는 자리가 없습니다.'}`));});
+   const nx=f=>{for(let yr=ny;yr<ny+60;yr++)if(f(yp(yr)))return yr;};
+   out.push(box(`<b>일주 ${gz(P.d)} 기준 다음 해</b> — 복음은 <b>${nx(q=>bok(P.d,q))}년</b>, 반음은 <b>${nx(q=>ban(P.d,q))}년</b>에 옵니다(올해 포함).`));
+   $('bokeumBox').innerHTML=out.join('');
+   $('bokeumNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'사주에서 한 해는 1월 1일이 아니라 입춘(2월 4일 무렵)에 바뀝니다. 태어난 해와 같은 간지가 돌아오는 해가 환갑이니 복음은 나쁜 이름만은 아니며, 천간의 극을 넓게 또는 좁게 보는 책도 있습니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
