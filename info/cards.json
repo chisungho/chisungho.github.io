@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-19 11:11",
+ "updated": "2026-12-19 17:19",
  "items": [
+  {
+   "id": "261219-s5-naver",
+   "date": "2026-12-19 17:17",
+   "title": "단리 복리 계산기, 3년 뒤 차이는",
+   "imgs": [
+    "info/img/261219-s5-naver/card1.webp",
+    "info/img/261219-s5-naver/card2.webp",
+    "info/img/261219-s5-naver/card3.webp",
+    "info/img/261219-s5-naver/card4.webp",
+    "info/img/261219-s5-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261219-s3-naver",
    "date": "2026-12-19 11:11",
@@ -967,41 +1001,6 @@
     "info/img/261213-s1-naver/card3.webp",
     "info/img/261213-s1-naver/card4.webp",
     "info/img/261213-s1-naver/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "261212-s6-naver",
-   "date": "2026-12-12 20:11",
-   "title": "야간수당 기준, 밤 10시면 1.5배",
-   "imgs": [
-    "info/img/261212-s6-naver/card1.webp",
-    "info/img/261212-s6-naver/card2.webp",
-    "info/img/261212-s6-naver/card3.webp",
-    "info/img/261212-s6-naver/card4.webp",
-    "info/img/261212-s6-naver/card5.webp",
-    "info/img/261212-s6-naver/card6.webp"
    ],
    "links": [
     {
