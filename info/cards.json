@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-19 09:17",
+ "updated": "2026-12-19 11:11",
  "items": [
+  {
+   "id": "261219-s3-naver",
+   "date": "2026-12-19 11:11",
+   "title": "자동차세 납부기간, 31일까지예요",
+   "imgs": [
+    "info/img/261219-s3-naver/card1.webp",
+    "info/img/261219-s3-naver/card2.webp",
+    "info/img/261219-s3-naver/card3.webp",
+    "info/img/261219-s3-naver/card4.webp",
+    "info/img/261219-s3-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261219-s2-naver",
    "date": "2026-12-19 09:15",
@@ -968,40 +1002,6 @@
     "info/img/261212-s6-naver/card4.webp",
     "info/img/261212-s6-naver/card5.webp",
     "info/img/261212-s6-naver/card6.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "261212-s3-naver",
-   "date": "2026-12-12 17:37",
-   "title": "제미나이 에이전트, 일반 회사도 쓴다",
-   "imgs": [
-    "info/img/261212-s3-naver/card1.webp",
-    "info/img/261212-s3-naver/card2.webp",
-    "info/img/261212-s3-naver/card3.webp",
-    "info/img/261212-s3-naver/card4.webp",
-    "info/img/261212-s3-naver/card5.webp"
    ],
    "links": [
     {
