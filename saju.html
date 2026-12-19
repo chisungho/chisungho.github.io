@@ -715,6 +715,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="sibiNote"></p>
     </div>
     <div class="card">
+      <h2>음양차착살·고란살 풀이 <span class="sub">陰陽差錯殺 · 孤鸞殺 · 일주로 보는 인연 자리</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">음양차착살은 음과 양이 어긋난다는 뜻으로 예순 간지 가운데 열두 일주에 붙는 이름이고, 고란살은 짝 잃은 난새라는 뜻으로 다섯 일주에 붙는 이름입니다. 둘 다 태어난 날의 간지(일주)로 보며, 다른 기둥에 같은 간지가 있는지도 함께 적었습니다.</p>
+      <div id="chachakBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="chachakNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1448,6 +1454,26 @@ function render(r){
    out.push(box(`<b>해마다 드는 자리</b> — 올해 ${ny}년 ${ZK[yz(ny)]}(${ZHI[yz(ny)]})해는 내 띠 기준 <b>${SS[idx(yb,yz(ny))][0]}</b>, 내년 ${ny+1}년 ${ZK[yz(ny+1)]}(${ZHI[yz(ny+1)]})해는 <b>${SS[idx(yb,yz(ny+1))][0]}</b>의 해입니다.`));
    $('sibiBox').innerHTML=out.join('');
    $('sibiNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'십이신살은 연지를 기준으로 보는 방법과 일지를 기준으로 보는 방법이 함께 쓰입니다. 이름이 사납게 들려도 열두 자리는 누구에게나 돌아가며 오는 것이고, 살(殺)이라는 글자만으로 좋고 나쁨을 정하지 않습니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀝니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 음양차착살(열두 일주) · 고란살(다섯 일주)
+   const ALL=[['y','연주','집안·윗대'],['m','월주','부모·형제·사회생활'],['d','일주','나와 배우자'],['h','시주','자녀·늦은 나이']].filter(([k])=>P[k]&&(k!=='h'||r.known));
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const gz=p=>`${GK[p[0]]}${ZK[p[1]]}(${GAN[p[0]]}${ZHI[p[1]]})`;
+   const CC=[[2,0],[3,1],[4,2],[7,3],[8,4],[9,5],[2,6],[3,7],[4,8],[7,9],[8,10],[9,11]];
+   const GR=[[0,2],[1,5],[3,5],[4,8],[7,11]];
+   const has=(L,p)=>L.some(q=>q[0]===p[0]&&q[1]===p[1]);
+   const names=L=>L.map(q=>GK[q[0]]+ZK[q[1]]).join('·');
+   const out=[];
+   const dC=has(CC,P.d), dG=has(GR,P.d);
+   out.push(box(dC?`<b>일주 ${gz(P.d)} · 음양차착살</b> — 열두 일주에 듭니다. 예전 책은 외가나 처가·시가와 사이가 서먹해지기 쉽고 혼사가 한 번에 매끄럽지 않다고 적었습니다. 요즘은 집안 어른들의 뜻보다 두 사람의 뜻을 앞세우는 독립적인 결혼으로 풀고, 양가 사이에서 말을 전할 때 한 번 더 다듬으면 좋다고 봅니다.`
+     :`<b>일주 ${gz(P.d)}</b> — 음양차착살의 열두 일주(${names(CC)})에 들지 않습니다.`));
+   out.push(box(dG?`<b>일주 ${gz(P.d)} · 고란살</b> — 다섯 일주에 듭니다. 예전에는 배우자와 떨어져 지내는 시간이 길다고 보았습니다. 요즘은 제 일과 벌이가 뚜렷하고 혼자서도 살림을 꾸리는 힘이 큰 사람으로 풀며, 주말부부나 맞벌이처럼 서로의 시간을 지켜 주는 사이가 잘 맞는다고 봅니다.`
+     :`<b>일주 ${gz(P.d)}</b> — 고란살의 다섯 일주(${names(GR)})에 들지 않습니다.`));
+   const oth=ALL.filter(([k])=>k!=='d').map(([k,lb,seat])=>{const c=has(CC,P[k]),g=has(GR,P[k]);return (c||g)?`${lb}에 ${[c?'음양차착':'',g?'고란':''].filter(Boolean).join('·')} 간지 ${gz(P[k])}(${seat} 자리)`:'';}).filter(Boolean);
+   out.push(box(`<b>다른 기둥</b> — ${oth.length?oth.join(', ')+'이 있습니다. 일주가 아닌 기둥에 있으면 뜻을 가볍게 보고, 그 자리의 사람과 거리를 두고 지내는 모습 정도로 풉니다.':'연주·월주·시주에는 두 이름에 드는 간지가 없습니다.'}`));
+   if(dC&&dG)out.push(box('<b>둘이 겹칠 때</b> — 무신(戊申) 일주는 두 이름에 함께 듭니다. 혼자 서는 힘이 그만큼 또렷하다고 보고, 인연은 서두르지 않고 늦게 맺을수록 편안하다고 풀었습니다.'));
+   $('chachakBox').innerHTML=out.join('');
+   $('chachakNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'고란살은 병오·무오·임자 일주까지 넣는 책도 있고, 음양차착살을 시주로도 보는 방법이 있습니다. 예순 일주 가운데 열두 개와 다섯 개나 되는 흔한 이름이라, 이것 하나로 혼인이나 인연의 좋고 나쁨을 정하지 않습니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
