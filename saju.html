@@ -721,6 +721,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="chachakNote"></p>
     </div>
     <div class="card">
+      <h2>홍란·천희 풀이 <span class="sub">紅鸞 · 天喜 · 띠로 보는 경사와 인연의 해</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">홍란(붉은 난새)과 천희(하늘의 기쁨)는 태어난 해의 띠(연지)로 찾는 두 자리입니다. 예부터 이 글자가 든 해에는 혼인·연애·출산·집안 잔치 같은 기쁜 일이 들기 쉽다고 보았습니다. 원국에 이 글자가 있는지와 앞으로 이 글자가 돌아오는 해를 함께 적었습니다.</p>
+      <div id="hongBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="hongNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1474,6 +1480,21 @@ function render(r){
    if(dC&&dG)out.push(box('<b>둘이 겹칠 때</b> — 무신(戊申) 일주는 두 이름에 함께 듭니다. 혼자 서는 힘이 그만큼 또렷하다고 보고, 인연은 서두르지 않고 늦게 맺을수록 편안하다고 풀었습니다.'));
    $('chachakBox').innerHTML=out.join('');
    $('chachakNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'고란살은 병오·무오·임자 일주까지 넣는 책도 있고, 음양차착살을 시주로도 보는 방법이 있습니다. 예순 일주 가운데 열두 개와 다섯 개나 되는 흔한 이름이라, 이것 하나로 혼인이나 인연의 좋고 나쁨을 정하지 않습니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 홍란·천희 (연지 기준)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const yz=P.y[1], HL=(15-yz)%12, TH=(HL+6)%12;
+   const zz=z=>`${ZK[z]}(${ZHI[z]})`;
+   const SEAT={y:'연지',m:'월지',d:'일지',h:'시지'};
+   const out=[];
+   out.push(box(`<b>내 홍란·천희</b> — ${zz(yz)}띠 해에 태어나 홍란은 <b>${zz(HL)}</b>, 천희는 <b>${zz(TH)}</b>입니다. 두 글자는 늘 정반대 자리에 서 있어서, 한쪽 해가 지나고 6년 뒤 다른 쪽 해가 옵니다.`));
+   const inn=Object.keys(SEAT).filter(k=>P[k]&&(k!=='h'||r.known)&&(P[k][1]===HL||P[k][1]===TH)).map(k=>`${SEAT[k]} ${zz(P[k][1])}(${P[k][1]===HL?'홍란':'천희'})`);
+   out.push(box(`<b>원국 안에서</b> — ${inn.length?inn.join(', ')+'이 있습니다. 타고난 자리에 있으면 사람을 끌어당기는 밝은 기운이 있고, 잔치나 모임에서 분위기를 띄우는 역할을 자주 맡는다고 풉니다.':'네 기둥(시간을 모르면 세 기둥)에는 홍란·천희 글자가 없습니다. 없다고 인연이 적은 것은 아니고, 해마다 돌아오는 글자로 보면 됩니다.'}`));
+   const nowY=new Date().getFullYear(), ys=[];
+   for(let Y=nowY;Y<nowY+12;Y++){const z=((Y-4)%12+12)%12; if(z===HL||z===TH) ys.push(`<b>${Y}년</b>(${ZK[z]}(${ZHI[z]})년, ${z===HL?'홍란':'천희'})`);}
+   out.push(box(`<b>앞으로 돌아오는 해</b> — ${ys.join(' · ')}. 홍란 해는 새 인연이나 혼사 이야기가, 천희 해는 출산·합격·집안 경사 같은 기쁜 소식이 들기 쉽다고 봅니다. 이미 짝이 있다면 둘의 관계를 한 단계 다지는 해로 풀어도 좋습니다.`));
+   $('hongBox').innerHTML=out.join('');
+   $('hongNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'홍란·천희는 자미두수에서 많이 쓰는 별을 명리에서도 신살처럼 빌려 보는 것입니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀌므로, 위의 띠와 해도 입춘을 기준으로 봤습니다. 인연과 경사는 사람의 노력과 만남이 만드는 것이니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
