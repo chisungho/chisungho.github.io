@@ -729,8 +729,8 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
     <div class="card">
       <h2>태극귀인·천주귀인 풀이 <span class="sub">太極貴人 · 天廚貴人 · 일간으로 찾는 복의 자리</span></h2>
       <p class="mini" style="margin:-4px 0 10px">태극귀인은 일이 처음과 끝을 잘 맺도록 돕는 귀인으로, 천주귀인은 '하늘의 부엌'이라는 이름처럼 먹을 복·살림 복이 따르는 자리로 봅니다. 둘 다 일간(태어난 날의 천간)을 기준으로 찾습니다. 원국에 이 글자가 있는지와 앞으로 이 글자가 돌아오는 해를 함께 적었습니다.</p>
-      <div id="tgBox" style="display:grid;gap:8px"></div>
-      <p class="note" id="tgNote"></p>
+      <div id="tjgBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="tjgNote"></p>
     </div>
     <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
@@ -1520,8 +1520,8 @@ function render(r){
    const nowY=new Date().getFullYear(), ys=[];
    for(let Y=nowY;Y<nowY+12;Y++){const z=((Y-4)%12+12)%12; const a=[]; if(tg.includes(z))a.push('태극'); if(z===tj)a.push('천주'); if(a.length) ys.push(`<b>${Y}년</b>(${zz(z)}년, ${a.join('·')})`);}
    out.push(box(`<b>앞으로 돌아오는 해</b> — ${ys.join(' · ')}. 태극 해에는 미뤄 둔 일을 매듭짓기 좋고, 천주 해에는 살림을 넉넉히 다지고 주변과 나누기 좋은 해로 풉니다.`));
-   $('tgBox').innerHTML=out.join('');
-   $('tgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'태극귀인은 연간으로도 함께 보는 책이 있고, 천주귀인도 책마다 표가 조금씩 다릅니다. 여기서는 널리 쓰는 일간 기준 표를 따랐습니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀝니다. 귀인 글자 하나로 삶의 좋고 나쁨을 정하지 않으니 재미·참고용으로 봐 주세요.';}
+   $('tjgBox').innerHTML=out.join('');
+   $('tjgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'태극귀인은 연간으로도 함께 보는 책이 있고, 천주귀인도 책마다 표가 조금씩 다릅니다. 여기서는 널리 쓰는 일간 기준 표를 따랐습니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀝니다. 귀인 글자 하나로 삶의 좋고 나쁨을 정하지 않으니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
