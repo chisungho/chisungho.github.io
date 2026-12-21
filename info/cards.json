@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-22 00:10",
+ "updated": "2026-12-22 07:09",
  "items": [
+  {
+   "id": "261222-s1-naver",
+   "date": "2026-12-22 07:09",
+   "title": "온동네 돌봄, 정부24에서 한 번에",
+   "imgs": [
+    "info/img/261222-s1-naver/card1.webp",
+    "info/img/261222-s1-naver/card2.webp",
+    "info/img/261222-s1-naver/card3.webp",
+    "info/img/261222-s1-naver/card4.webp",
+    "info/img/261222-s1-naver/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261221-s5-naver",
    "date": "2026-12-21 17:12",
@@ -963,40 +997,6 @@
     "info/img/261215-s5-naver/card3.webp",
     "info/img/261215-s5-naver/card4.webp",
     "info/img/261215-s5-naver/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "261215-s1-naver",
-   "date": "2026-12-15 13:22",
-   "title": "고용보험료율, 내년 2.0% 되면",
-   "imgs": [
-    "info/img/261215-s1-naver/card1.webp",
-    "info/img/261215-s1-naver/card2.webp",
-    "info/img/261215-s1-naver/card3.webp",
-    "info/img/261215-s1-naver/card4.webp",
-    "info/img/261215-s1-naver/card5.webp"
    ],
    "links": [
     {
