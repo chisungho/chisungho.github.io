@@ -727,6 +727,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="hongNote"></p>
     </div>
     <div class="card">
+      <h2>태극귀인·천주귀인 풀이 <span class="sub">太極貴人 · 天廚貴人 · 일간으로 찾는 복의 자리</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">태극귀인은 일이 처음과 끝을 잘 맺도록 돕는 귀인으로, 천주귀인은 '하늘의 부엌'이라는 이름처럼 먹을 복·살림 복이 따르는 자리로 봅니다. 둘 다 일간(태어난 날의 천간)을 기준으로 찾습니다. 원국에 이 글자가 있는지와 앞으로 이 글자가 돌아오는 해를 함께 적었습니다.</p>
+      <div id="tgBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="tgNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1495,6 +1501,27 @@ function render(r){
    out.push(box(`<b>앞으로 돌아오는 해</b> — ${ys.join(' · ')}. 홍란 해는 새 인연이나 혼사 이야기가, 천희 해는 출산·합격·집안 경사 같은 기쁜 소식이 들기 쉽다고 봅니다. 이미 짝이 있다면 둘의 관계를 한 단계 다지는 해로 풀어도 좋습니다.`));
    $('hongBox').innerHTML=out.join('');
    $('hongNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'홍란·천희는 자미두수에서 많이 쓰는 별을 명리에서도 신살처럼 빌려 보는 것입니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀌므로, 위의 띠와 해도 입춘을 기준으로 봤습니다. 인연과 경사는 사람의 노력과 만남이 만드는 것이니 재미·참고용으로 봐 주세요.';}
+
+  {// 태극귀인·천주귀인 (일간 기준)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const dg=P.d[0];
+   const TGT=[[0,6],[0,6],[3,9],[3,9],[4,10,1,7],[4,10,1,7],[2,11],[2,11],[5,8],[5,8]];
+   const TJT=[5,6,5,6,8,9,11,0,2,3];
+   const tg=TGT[dg], tj=TJT[dg];
+   const zz=z=>`${ZK[z]}(${ZHI[z]})`;
+   const SEAT={y:'연지',m:'월지',d:'일지',h:'시지'};
+   const out=[];
+   out.push(box(`<b>내 귀인 글자</b> — 일간 ${GK[dg]}(${GAN[dg]}) 기준으로 태극귀인은 <b>${tg.map(zz).join('·')}</b>, 천주귀인은 <b>${zz(tj)}</b>입니다.`));
+   const has=k=>P[k]&&(k!=='h'||r.known);
+   const inTG=Object.keys(SEAT).filter(k=>has(k)&&tg.includes(P[k][1])).map(k=>`${SEAT[k]} ${zz(P[k][1])}`);
+   const inTJ=Object.keys(SEAT).filter(k=>has(k)&&P[k][1]===tj).map(k=>`${SEAT[k]} ${zz(P[k][1])}`);
+   out.push(box(`<b>태극귀인</b> — ${inTG.length?inTG.join(', ')+'에 있습니다. 시작한 일을 끝까지 끌고 가는 끈기가 있고, 막힌 일이 뜻밖의 도움으로 풀리는 경우가 많다고 풉니다. 공부나 종교·철학처럼 깊이 파고드는 분야와도 잘 맞는다고 봅니다.':'원국에는 태극귀인 글자가 없습니다. 없다고 복이 적은 것이 아니라, 이 글자가 들어오는 해에 마무리 짓는 일이 잘 풀린다고 보면 됩니다.'}`));
+   out.push(box(`<b>천주귀인</b> — ${inTJ.length?inTJ.join(', ')+'에 있습니다. 먹을 것과 살림에 궁하지 않고, 손님을 대접하거나 음식·요리와 인연이 깊다고 풉니다. 식신(食神)의 녹(祿) 자리라서 여유와 넉넉함을 뜻합니다.':'원국에는 천주귀인 글자가 없습니다. 이 글자가 들어오는 해에는 식복·살림이 넉넉해지고 사람을 대접할 일이 많아진다고 봅니다.'}`));
+   const nowY=new Date().getFullYear(), ys=[];
+   for(let Y=nowY;Y<nowY+12;Y++){const z=((Y-4)%12+12)%12; const a=[]; if(tg.includes(z))a.push('태극'); if(z===tj)a.push('천주'); if(a.length) ys.push(`<b>${Y}년</b>(${zz(z)}년, ${a.join('·')})`);}
+   out.push(box(`<b>앞으로 돌아오는 해</b> — ${ys.join(' · ')}. 태극 해에는 미뤄 둔 일을 매듭짓기 좋고, 천주 해에는 살림을 넉넉히 다지고 주변과 나누기 좋은 해로 풉니다.`));
+   $('tgBox').innerHTML=out.join('');
+   $('tgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'태극귀인은 연간으로도 함께 보는 책이 있고, 천주귀인도 책마다 표가 조금씩 다릅니다. 여기서는 널리 쓰는 일간 기준 표를 따랐습니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀝니다. 귀인 글자 하나로 삶의 좋고 나쁨을 정하지 않으니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
