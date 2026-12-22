@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공학용 계산기 - 삼각함수·로그·순열 조합 무료 | 새로운 도전을 위하여</title>
+<meta name="description" content="삼각함수, 로그, 거듭제곱, 팩토리얼, 순열과 조합을 휴대폰과 PC에서 바로 계산하는 무료 공학용 계산기입니다. 식을 고치고 지난 계산을 다시 부를 수 있습니다.">
+<link rel="canonical" href="https://csh2020.com/calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="새로운 도전을 위하여">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="공학용 계산기 - 삼각함수·로그·순열 조합">
+<meta property="og:description" content="삼각함수, 로그, 거듭제곱, 팩토리얼, 순열과 조합을 휴대폰과 PC에서 바로 계산하는 무료 공학용 계산기입니다. 식을 고치고 지난 계산을 다시 부를 수 있습니다.">
+<meta property="og:url" content="https://csh2020.com/calculator">
+<meta property="og:image" content="https://csh2020.com/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"공학용 계산기","url":"https://csh2020.com/calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>body{font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all}
+.sc{--a:#2456C7;--as:#E8EEFB;--t:#191F28;--s:#4E5968;--l:#E3E7EB;--b:#F2F4F6;color:var(--t);font-variant-numeric:tabular-nums;user-select:none;-webkit-user-select:none}
+.sc *{box-sizing:border-box}.sc [hidden]{display:none!important}.sc button{border:0;font:inherit;color:inherit;cursor:pointer;padding:0;touch-action:manipulation}
+.sc button:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+.sc-top{display:flex;gap:5px}.sc-top span{flex:1}.sc .sc-s{white-space:nowrap;min-height:42px;padding:0 11px;border-radius:12px;background:var(--b);font-size:13.5px;font-weight:600;color:var(--s)}.sc .sc-m{flex:none;width:40px;padding:0}
+.sc-view{padding:14px 2px 12px;text-align:right}
+.sc-exp{overflow-x:auto;white-space:pre;font-size:25px;line-height:44px;height:46px;scrollbar-width:none;position:relative}.sc-exp::-webkit-scrollbar{display:none}
+.sc-exp i{display:inline-block;width:2px;height:27px;margin:0 -1px;background:var(--a);vertical-align:-5px;animation:scb 1.1s steps(1) infinite}@keyframes scb{50%{opacity:0}}
+.sc-res{font-size:clamp(28px,9vw,40px);font-weight:700;line-height:54px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.sc-res.pre{font-weight:500;font-size:21px;color:var(--s)}.sc-res.err{font-size:16px;color:#C2331F;font-weight:600}
+.sc-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sc-keys button{min-height:52px;border-radius:14px;font-size:22px;font-weight:600;background:var(--b)}.sc-keys button:active{filter:brightness(.92)}
+.sc .fn{min-height:42px;font-size:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--l);font-weight:500}.sc .f{font-size:18px;color:var(--s)}.sc .o{background:var(--as);color:var(--a)}.sc .eq{background:var(--a);color:#fff}
+.sc-hist{min-height:380px}.sc-hist>button{display:block;width:100%;text-align:right;background:none;padding:12px 2px;border-bottom:1px solid var(--l)}.sc-hist span{display:block;color:var(--s);font-size:15px;overflow-wrap:anywhere}.sc-hist b{font-size:21px}.sc .sc-clear{color:var(--s);text-align:center;border:0;min-height:52px}.sc-hist p{color:var(--s);padding:40px 0;text-align:center}
+@media(prefers-reduced-motion:reduce){.sc-exp i{animation:none}}
+</style>
+<meta name="google-adsense-account" content="ca-pub-2790239178229519">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2790239178229519" crossorigin="anonymous"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+<header class="bg-white border-b border-slate-200">
+<div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+<a href="/" aria-label="홈으로" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-house"></i></a>
+<div><h1 class="text-lg font-bold text-slate-900">공학용 계산기</h1>
+<p class="text-xs text-slate-500">삼각함수, 로그, 거듭제곱, 순열과 조합</p></div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+<section class="bg-white rounded-2xl border border-slate-200 p-4" style="max-width:520px;margin-left:auto;margin-right:auto"><div class="sc" id="calc"></div></section>
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">이렇게 누르면 됩니다</h2>
+<div class="overflow-x-auto"><table class="w-full text-sm border border-slate-200 rounded-lg">
+<thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">구할 값</th><th class="py-2 px-3">누르는 순서</th><th class="py-2 px-3">답</th></tr></thead><tbody>
+<tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">sin 30°</td><td class="py-2 px-3">sin 3 0 =</td><td class="py-2 px-3">0.5</td></tr><tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">2의 10제곱</td><td class="py-2 px-3">2 xⁿ 1 0 =</td><td class="py-2 px-3">1,024</td></tr><tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">45개 중 6개를 고르는 경우의 수</td><td class="py-2 px-3">4 5 nCr 6 =</td><td class="py-2 px-3">8,145,060</td></tr><tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">5명을 줄 세우는 방법</td><td class="py-2 px-3">5 n! =</td><td class="py-2 px-3">120</td></tr><tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">상용로그 1000</td><td class="py-2 px-3">log 1 0 0 0 =</td><td class="py-2 px-3">3</td></tr><tr class="border-t border-slate-100"><td class="py-2 px-3 font-semibold">8의 세제곱근</td><td class="py-2 px-3">³√ 8 =</td><td class="py-2 px-3">2</td></tr>
+</tbody></table></div>
+<p>마지막 닫는 괄호는 빼고 눌러도 계산됩니다. 식 중간을 고치려면 ◀ ▶로 옮겨서 지우거나 넣으세요. PC에서는 키보드 숫자와 Enter, Backspace, Esc도 됩니다.</p>
+</section>
+<section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
+<h2 class="font-bold text-slate-900">답이 다르게 나올 때 볼 것</h2>
+<p><strong>각도 단위.</strong> 왼쪽 위 버튼이 '각도 °'이면 도, '라디안'이면 라디안으로 계산합니다. sin 30이 −0.988로 나왔다면 라디안 상태입니다.</p>
+<p><strong>음수의 제곱.</strong> −2²은 −4이고 (−2)²은 4입니다. 거듭제곱을 부호보다 먼저 계산하기 때문입니다.</p>
+<p><strong>곱하기를 뺀 식.</strong> 1÷2π처럼 ×를 빼고 쓰면 2π를 먼저 묶어 0.159가 나옵니다. 1÷2×π로 쓰면 1.571입니다. 헷갈리면 괄호를 넣으세요.</p>
+<p><strong>퍼센트.</strong> %는 앞의 수를 100으로 나눕니다. 200의 10%는 200×10%로 누르면 20입니다. 200+10%는 200.1이 됩니다.</p>
+<p class="text-xs text-slate-500">답은 유효숫자 12자리까지 보여 주고, 팩토리얼은 170까지 계산합니다. 시험이나 설계처럼 정확해야 하는 계산은 한 번 더 확인하세요.</p>
+<p class="pt-2 text-xs text-slate-500">관련 도구: <a class="text-blue-600" href="/loan">대출이자 계산기</a> · <a class="text-blue-600" href="/salary">연봉 실수령액 계산기</a> · <a class="text-blue-600" href="/">생활도구 홈</a></p>
+</section>
+</main>
+<script>
+(function(){
+// 공학용 계산 엔진. 식은 글쇠(토큰) 배열이에요. eval을 쓰지 않아요.
+const FN = {
+  'sin(': 'sin', 'cos(': 'cos', 'tan(': 'tan', 'sin⁻¹(': 'asin', 'cos⁻¹(': 'acos', 'tan⁻¹(': 'atan',
+  'sinh(': 'sinh', 'cosh(': 'cosh', 'tanh(': 'tanh', 'ln(': 'ln', 'log(': 'log', '√(': 'sqrt', '³√(': 'cbrt', '|x|(': 'abs',
+};
+const err = (m) => { const e = new Error(m); e.user = true; return e; };
+const D = Math.PI / 180;
+function fact(n) {
+  if (n < 0 || !Number.isInteger(n)) throw err('!는 0 이상의 정수에만 쓸 수 있어요');
+  if (n > 170) throw err('수가 너무 커요');
+  let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+}
+function perm(n, r, comb) {
+  if (n < 0 || r < 0 || !Number.isInteger(n) || !Number.isInteger(r)) throw err('P와 C는 0 이상의 정수에만 쓸 수 있어요');
+  if (r > n) return 0;
+  if (comb) r = Math.min(r, n - r);
+  if (r > 100000) throw err('수가 너무 커요');
+  let x = 1; for (let i = 1; i <= r; i++) x = comb ? (x * (n - r + i)) / i : x * (n - i + 1);
+  return x < 9e15 ? Math.round(x) : x;
+}
+function trig(name, x, deg) {
+  if (deg) {
+    // 30도 단위의 딱 떨어지는 값은 오차 없이 돌려줘요
+    const a = ((x % 360) + 360) % 360, q = name === 'cos' ? (a + 90) % 360 : a;
+    if (name !== 'tan') { const S = { 0: 0, 30: 0.5, 90: 1, 150: 0.5, 180: 0, 210: -0.5, 270: -1, 330: -0.5 }; if (q in S) return S[q]; }
+    else { const h = a % 180; if (h === 90) throw err('tan 90°는 값이 없어요'); if (h === 0) return 0; if (h === 45) return 1; if (h === 135) return -1; }
+    return Math[name](x * D);
+  }
+  const s = Math.sin(x), c = Math.cos(x), tiny = Math.max(1, Math.abs(x)) * 4e-16;
+  if (name === 'sin') return Math.abs(s) < tiny ? 0 : s;
+  if (name === 'cos') return Math.abs(c) < tiny ? 0 : c;
+  if (Math.abs(c) < tiny) throw err('tan의 값이 없는 각도예요');
+  return Math.abs(s) < tiny ? 0 : Math.tan(x);
+}
+function call(f, x, deg) {
+  switch (f) {
+    case 'sin': case 'cos': case 'tan': return trig(f, x, deg);
+    case 'asin': case 'acos': if (Math.abs(x) > 1) throw err('−1에서 1 사이의 수만 넣을 수 있어요'); return Math[f](x) / (deg ? D : 1);
+    case 'atan': return Math.atan(x) / (deg ? D : 1);
+    case 'ln': case 'log': if (x <= 0) throw err('로그에는 0보다 큰 수만 넣을 수 있어요'); return f === 'ln' ? Math.log(x) : Math.log10(x);
+    case 'sqrt': if (x < 0) throw err('음수의 제곱근은 구할 수 없어요'); return Math.sqrt(x);
+    default: return Math[f](x);
+  }
+}
+/* 우선순위: ( ) 함수 > ! % > ^ > 음수 부호 > P C > 생략한 곱하기 > × ÷ > + − */
+function evaluate(tokens, { deg = true, ans = 0 } = {}) {
+  // 숫자 글쇠를 한 수로 묶기
+  const T = [];
+  for (let i = 0; i < tokens.length;) {
+    if (/^[\d.]$/.test(tokens[i])) {
+      let s = ''; while (i < tokens.length && /^[\d.]$/.test(tokens[i])) s += tokens[i++];
+      if ((s.match(/\./g) || []).length > 1 || s === '.') throw err('소수점을 확인해 주세요');
+      if (tokens[i] === 'E') { i++; let e = ''; if (tokens[i] === '−' || tokens[i] === '+') e = tokens[i++] === '−' ? '-' : ''; let d = ''; while (i < tokens.length && /^\d$/.test(tokens[i])) d += tokens[i++]; if (!d) throw err('×10ⁿ 뒤에 숫자를 넣어 주세요'); s += `e${e}${d}`; }
+      T.push(parseFloat(s));
+    } else T.push(tokens[i++]);
+  }
+  if (!T.length) throw err('식을 넣어 주세요');
+  let p = 0, depth = 0;
+  const peek = () => T[p];
+  const starts = (t) => typeof t === 'number' || t === '(' || t === 'π' || t === 'e' || t === 'Ans' || t in FN;
+  const fin = (v) => { if (Number.isNaN(v)) throw err('계산할 수 없는 식이에요'); if (!Number.isFinite(v)) throw err('수가 너무 커요'); return v; };
+  function sum() { let v = prod(); while (peek() === '+' || peek() === '−') { const o = T[p++], r = prod(), z = o === '+' ? v + r : v - r; v = Math.abs(z) < Math.max(Math.abs(v), Math.abs(r)) * 2.3e-16 ? 0 : z; } return fin(v); }
+  function prod() { let v = implied(); while (peek() === '×' || peek() === '÷') { const o = T[p++], r = implied(); if (o === '÷' && r === 0) throw err('0으로 나눌 수 없어요'); v = o === '×' ? v * r : v / r; } return fin(v); }
+  function implied() { let v = pc(); while (starts(peek())) v *= pc(); return fin(v); }
+  function pc() { let v = unary(); while (peek() === 'P' || peek() === 'C') { const o = T[p++]; v = perm(v, unary(), o === 'C'); } return v; }
+  function unary() { if (peek() === '−') { p++; return -unary(); } if (peek() === '+') { p++; return unary(); } return pow(); }
+  function pow() {
+    const b = post();
+    if (peek() !== '^') return b;
+    p++; const e = unary();
+    if (b === 0 && e < 0) throw err('0으로 나눌 수 없어요');
+    if (b < 0 && !Number.isInteger(e)) { const n = Math.round(1 / e); if (Math.abs(1 / e - n) < 1e-12 && n % 2) return -((-b) ** e); throw err('음수의 거듭제곱근은 구할 수 없어요'); }
+    return fin(b ** e);
+  }
+  function post() { let v = atom(); for (;;) { if (peek() === '!') { p++; v = fact(v); } else if (peek() === '%') { p++; v /= 100; } else return v; } }
+  function atom() {
+    const t = T[p++];
+    if (typeof t === 'number') return t;
+    if (t === 'π') return Math.PI; if (t === 'e') return Math.E; if (t === 'Ans') return ans;
+    if (t === '(' || t in FN) {
+      if (++depth > 200) throw err('괄호가 너무 많아요');
+      const v = sum();
+      if (peek() === ')') p++; else if (p < T.length) throw err('괄호를 확인해 주세요'); // 끝의 닫는 괄호는 빼도 돼요
+      depth--;
+      return t === '(' ? v : fin(call(FN[t], v, deg));
+    }
+    throw err(t === undefined ? '식이 덜 끝났어요' : '식을 확인해 주세요');
+  }
+  const v = sum();
+  if (p < T.length) throw err(T[p] === ')' ? '괄호를 확인해 주세요' : '식을 확인해 주세요');
+  return v === 0 ? 0 : v;
+}
+/* 유효숫자 12자리로 보여 줘요. 정수는 15자리까지 그대로 보여 줘요 */
+function format(v) {
+  const sg = v < 0 ? '−' : '', a = Math.abs(v), group = (t) => t.replace(/\B(?=(\d{3})+$)/g, ',');
+  if (a === 0) return '0';
+  if (Number.isInteger(a) && a < 1e15) return sg + group(String(a));
+  const [m, x] = a.toExponential(11).split('e'), e = Number(x), d = m.replace('.', '').replace(/0+$/, '');
+  if (e >= 12 || e < -9) return `${sg}${d[0]}${d.length > 1 ? `.${d.slice(1)}` : ''}×10^${String(e).replace('-', '−')}`;
+  if (e < 0) return `${sg}0.${'0'.repeat(-e - 1)}${d}`;
+  const n = d.padEnd(e + 1, '0'), f = n.slice(e + 1);
+  return `${sg}${group(n.slice(0, e + 1))}${f ? `.${f}` : ''}`;
+}
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const KEY = 'scicalc_v1';
+const TOP = [[['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log('], ['sin⁻¹', 'sin⁻¹('], ['cos⁻¹', 'cos⁻¹('], ['tan⁻¹', 'tan⁻¹('], ['√', '√('], ['³√', '³√(']],
+  [['sinh', 'sinh('], ['cosh', 'cosh('], ['tanh', 'tanh('], ['|x|', '|x|('], ['1/x', '^ − 1'], ['10ˣ', '1 0 ^'], ['eˣ', 'e ^'], ['x³', '^ 3'], ['√', '√('], ['³√', '³√(']]];
+const MID = [['x²', '^ 2'], ['xⁿ', '^'], ['n!', '!'], ['π', 'π'], ['e', 'e'], ['nPr', 'P'], ['nCr', 'C'], ['×10ⁿ', 'E'], ['(', '('], [')', ')']];
+const PAD = [['7'], ['8'], ['9'], ['⌫', 'DEL', 'f'], ['AC', 'AC', 'f'], ['4'], ['5'], ['6'], ['×', '×', 'o'], ['÷', '÷', 'o'], ['1'], ['2'], ['3'], ['+', '+', 'o'], ['−', '−', 'o'], ['0'], ['.'], ['Ans', 'Ans', 'f'], ['%', '%', 'o'], ['=', '=', 'eq']];
+const SAY = { '⌫': '하나 지우기', AC: '모두 지우기', '×': '곱하기', '÷': '나누기', '+': '더하기', '−': '빼기', '=': '계산하기', Ans: '이전 답', '%': '퍼센트', '√': '제곱근', '³√': '세제곱근', 'n!': '팩토리얼', nPr: '순열', nCr: '조합' };
+const SHOW = { E: '×10^', P: ' P ', C: ' C ', '|x|(': 'abs(' };
+function mount(root) {
+  root.innerHTML = `<div class="sc-top"><button type="button" class="sc-s" data-a="deg"></button><button type="button" class="sc-s" data-a="more"></button><button type="button" class="sc-s" data-a="hist">기록</button><span></span><button type="button" class="sc-s sc-m" data-a="left" aria-label="왼쪽으로">◀</button><button type="button" class="sc-s sc-m" data-a="right" aria-label="오른쪽으로">▶</button></div>
+<div class="sc-view"><div class="sc-exp" aria-label="식"></div><div class="sc-res" role="status"></div></div><div class="sc-hist" hidden></div><div class="sc-keys"></div>`;
+  const q = (s) => root.querySelector(s), exp = q('.sc-exp'), res = q('.sc-res'), hist = q('.sc-hist'), keys = q('.sc-keys');
+  let S = { deg: true, ans: 0, h: [] }; try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.h) && Number.isFinite(o.ans)) S = { deg: o.deg !== false, ans: o.ans, h: o.h.filter((x) => Array.isArray(x.t) && typeof x.r === 'string').slice(0, 30) }; } catch { /* 처음 */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* 저장 없이 써요 */ } };
+  let T = [], c = 0, done = false, more = 0;
+  const btn = (k, cls) => `<button type="button" class="${cls}" data-k="${k[1] || k[0]}"${SAY[k[0]] ? ` aria-label="${SAY[k[0]]}"` : ''}>${k[0]}</button>`;
+  const drawKeys = () => { keys.innerHTML = TOP[more].concat(MID).map((k) => btn(k, 'fn')).join('') + PAD.map((k) => btn(k, k[2] || 'n')).join(''); q('[data-a=more]').textContent = more ? '삼각함수' : '함수 더 보기'; q('[data-a=deg]').textContent = S.deg ? '각도 °' : '라디안'; q('[data-a=deg]').setAttribute('aria-label', S.deg ? '각도 단위는 도예요. 누르면 라디안으로 바꿔요' : '각도 단위는 라디안이에요. 누르면 도로 바꿔요'); };
+  const text = (t) => t.map((x) => SHOW[x] || x).join('');
+  function draw() {
+    exp.innerHTML = `${esc(text(T.slice(0, c)))}<i></i>${esc(text(T.slice(c)))}`;
+    const cur = exp.querySelector('i'); exp.scrollLeft = Math.max(0, cur.offsetLeft - exp.clientWidth * 0.8);
+    if (done) return;
+    res.className = 'sc-res pre'; res.textContent = '';
+    if (T.length > 1) try { res.textContent = `= ${format(evaluate(T, S))}`; } catch { /* 아직 덜 쓴 식 */ }
+  }
+  const drawHist = () => { hist.innerHTML = S.h.length ? S.h.map((x, i) => `<button type="button" data-h="${i}"><span>${esc(text(x.t))}</span><b>${esc(x.r)}</b></button>`).join('') + '<button type="button" class="sc-clear" data-h="x">기록 지우기</button>' : '<p>아직 계산한 기록이 없어요.</p>'; };
+  function press(k) {
+    if (k === '=') {
+      if (!T.length) return;
+      try { const v = evaluate(T, S), r = format(v); S.ans = v; S.h.unshift({ t: [...T], r }); S.h.length = Math.min(S.h.length, 30); save(); drawHist(); res.className = 'sc-res'; res.textContent = r; done = true; c = T.length; } catch (e) { res.className = 'sc-res err'; res.textContent = e.user ? e.message : '식을 확인해 주세요'; }
+      return;
+    }
+    if (k === 'AC') { T = []; c = 0; done = false; return draw(); }
+    if (k === 'DEL') { done = false; if (c > 0) T.splice(--c, 1); return draw(); }
+    if (done) { done = false; T = /^[+−×÷^!%PC]/.test(k) ? ['Ans'] : []; c = T.length; }
+    const add = k.split(' '); if (T.length + add.length > 200) return;
+    if (/^[\^!%PC×÷]/.test(k) && c === 0) add.unshift('Ans');
+    if (k === '1 0 ^' && /^[\d.]$/.test(T[c - 1] || '')) add.unshift('×');
+    T.splice(c, 0, ...add); c += add.length; draw();
+  }
+  root.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) return press(b.dataset.k);
+    if (b.dataset.h === 'x') { S.h = []; save(); return drawHist(); }
+    if (b.dataset.h) { T = [...S.h[+b.dataset.h].t]; c = T.length; done = false; hist.hidden = true; keys.hidden = false; return draw(); }
+    const a = b.dataset.a;
+    if (a === 'deg') { S.deg = !S.deg; save(); done = false; drawKeys(); draw(); } else if (a === 'more') { more = 1 - more; drawKeys(); } else if (a === 'hist') toggle(); else { done = false; c = Math.max(0, Math.min(T.length, c + (a === 'left' ? -1 : 1))); draw(); }
+  });
+  const toggle = () => { drawHist(); hist.hidden = !hist.hidden; keys.hidden = !hist.hidden; };
+  const PC = { '*': '×', '/': '÷', '-': '−', Enter: '=', Backspace: 'DEL', Escape: 'AC', p: 'π' };
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'Enter' && e.target.closest('a,button') && !root.contains(e.target)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { done = false; c = Math.max(0, Math.min(T.length, c + (e.key === 'ArrowLeft' ? -1 : 1))); return draw(); }
+    const k = PC[e.key] || (/^[\d.+()^!%e=]$/.test(e.key) ? e.key : null); if (k) { e.preventDefault(); press(k); }
+  });
+  drawKeys(); draw();
+  return { back() { if (hist.hidden) return false; toggle(); return true; } };
+}
+
+mount(document.getElementById('calc'));
+})();
+</script>
+<script src="/track.js" data-k="calculator" defer></script>
+<div style="text-align:center;padding:16px 12px 28px;font-size:13px"><a href="/privacy" style="color:#8aa0b8;text-decoration:none">개인정보처리방침</a> · <a href="/terms" style="color:#8aa0b8;text-decoration:none">이용약관</a></div>
+</body>
+</html>
