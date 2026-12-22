@@ -733,6 +733,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="tjgNote"></p>
     </div>
     <div class="card">
+      <h2>암합 풀이 <span class="sub">暗合 · 지지 속에 숨은 합</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">겉으로 드러난 합(육합·삼합)과 달리, 지지 속에 숨은 천간(지장간)끼리 짝을 이루는 것을 암합이라고 합니다. 남들 눈에는 잘 보이지 않는 끌림, 말없이 통하는 사이, 조용히 이어지는 인연으로 풉니다.</p>
+      <div id="amhapBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="amhapNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1522,6 +1528,28 @@ function render(r){
    out.push(box(`<b>앞으로 돌아오는 해</b> — ${ys.join(' · ')}. 태극 해에는 미뤄 둔 일을 매듭짓기 좋고, 천주 해에는 살림을 넉넉히 다지고 주변과 나누기 좋은 해로 풉니다.`));
    $('tjgBox').innerHTML=out.join('');
    $('tjgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'태극귀인은 연간으로도 함께 보는 책이 있고, 천주귀인도 책마다 표가 조금씩 다릅니다. 여기서는 널리 쓰는 일간 기준 표를 따랐습니다. 사주에서 한 해는 입춘(2월 4일 무렵)에 바뀝니다. 귀인 글자 하나로 삶의 좋고 나쁨을 정하지 않으니 재미·참고용으로 봐 주세요.';}
+
+  {// 암합 (지지 정기끼리의 천간합, 일주 명암합)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const zz=z=>`${ZK[z]}(${ZHI[z]})`, gg=g=>`${GK[g]}(${GAN[g]})`;
+   const main=z=>HIDE[z][HIDE[z].length-1];
+   const HAP=['갑기합','을경합','병신합','정임합','무계합'];
+   const PAIR=[[0,10],[1,2],[2,7],[3,8],[6,11]];
+   const MEAN={'0-10':'현실 감각과 속정이 맞물려, 겉으로는 무심해도 뒤에서 챙겨 주는 사이로 봅니다.','1-2':'묵묵한 힘과 새로 뻗는 힘이 손을 잡아, 조용히 준비한 일이 시작으로 이어진다고 봅니다.','2-7':'벌이는 힘과 다듬는 힘이 만나, 뜻이 다른 사람과도 실속 있게 손을 잡는다고 봅니다.','3-8':'부드러움과 단단함이 서로 끌려, 겉은 부딪쳐 보여도 속으로는 통하는 사이로 봅니다.','6-11':'뜨거움과 차가움이 은근히 섞여, 감정의 끌림이 깊고 비밀스러운 인연으로 봅니다.'};
+   const mate=z=>PAIR.filter(p=>p.includes(z)).map(p=>p[0]===z?p[1]:p[0]);
+   const SEAT={y:'연지',m:'월지',d:'일지',h:'시지'};
+   const ks=Object.keys(SEAT).filter(k=>P[k]&&(k!=='h'||r.known));
+   const out=[], found=[];
+   for(let i=0;i<ks.length;i++)for(let k=i+1;k<ks.length;k++){const a=P[ks[i]][1],b=P[ks[k]][1],lo=Math.min(a,b),hi=Math.max(a,b);
+     if(PAIR.some(p=>p[0]===lo&&p[1]===hi)) found.push(`<b>${SEAT[ks[i]]} ${zz(a)} · ${SEAT[ks[k]]} ${zz(b)}</b> (속글자 ${gg(main(a))}·${gg(main(b))}의 ${HAP[main(a)%5]}) — ${MEAN[lo+'-'+hi]}`);}
+   out.push(box(`<b>지지끼리의 암합</b> — ${found.length?'원국에 있습니다.<br>'+found.join('<br>'):'원국의 지지끼리는 암합이 없습니다. 숨은 끌림보다 드러난 관계로 일이 풀리는 편이라고 보면 됩니다.'}`));
+   const dg=P.d[0], dz=P.d[1], hid=HIDE[dz], hit=hid.find(g=>Math.abs(g-dg)===5);
+   out.push(box(`<b>내 일주 안의 암합</b> — ${hit===undefined?`${gg(dg)} 일간이 앉은 ${zz(dz)} 속에는 짝이 되는 글자가 없습니다. 배우자 자리에 얽매이기보다 서로 자기 자리를 지키는 관계가 편하다고 풉니다.`:hit===main(dz)?`${gg(dg)} 일간이 앉은 ${zz(dz)} 속의 중심인 ${gg(hit)} 글자와 ${HAP[dg%5]}을 이룹니다. 정해·무자·신사·임오 일주만 가진 모양으로, 배우자 자리와 정이 깊고 가까운 사람에게 마음을 많이 쓴다고 풉니다.`:`${gg(dg)} 일간이 앉은 ${zz(dz)} 속에 ${gg(hit)} 글자가 곁들어 있어 ${HAP[dg%5]}을 약하게 이룹니다. 겉으로 티 내지 않아도 가까운 사람에게 은근히 마음이 간다고 풉니다.`}`));
+   const mt=mate(dz), nowY=new Date().getFullYear(), ys=[];
+   for(let Y=nowY;Y<nowY+12;Y++){const z=((Y-4)%12+12)%12; if(mt.includes(z)) ys.push(`<b>${Y}년</b>(${zz(z)}년)`);}
+   out.push(box(`<b>내 일지와 암합하는 해</b> — ${ys.length?ys.join(' · ')+'. 조용히 가까워지는 인연, 물밑에서 오가던 이야기가 자리를 잡는 해로 풉니다. 말로 한 약속은 글로 남겨 두면 좋습니다.':`일지 ${zz(dz)} 글자는 여기서 보는 다섯 쌍에 들지 않아 따로 꼽는 해가 없습니다. 위의 합·충 풀이와 세운을 함께 보세요.`}`));
+   $('amhapBox').innerHTML=out.join('');
+   $('amhapNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'암합을 어디까지 인정하는지는 책마다 다릅니다. 여기서는 지지의 중심 글자(정기)끼리 천간합이 되는 자술·축인·인미·묘신·오해 다섯 쌍을 봤고, 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 숨은 인연이 있다고 나쁜 뜻은 아니니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
