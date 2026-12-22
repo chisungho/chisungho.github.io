@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>도보지도 - 30분 산책 코스·주변 상권·음성 길안내 | 토스 미니앱 | 새로운 도전을 위하여</title>
+<meta name="description" content="주식회사 에이오씨가 만든 토스 미니앱 '도보지도'가 2026년 12월 22일 정식 출시되었습니다. 현재 위치와 출발·도착지 검색으로 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공합니다. 토스 앱 검색창에 '도보지도'를 검색해 보세요.">
+<link rel="canonical" href="https://csh2020.com/dobojido">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="새로운 도전을 위하여">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="도보지도 - 30분 산책 코스와 주변 상권, 음성 길안내까지 (토스 미니앱 출시)">
+<meta property="og:description" content="주식회사 에이오씨의 토스 미니앱 '도보지도'가 2026년 12월 22일 정식 출시되었습니다. 토스 앱 검색창에 '도보지도'를 검색해 보세요.">
+<meta property="og:url" content="https://csh2020.com/dobojido">
+<meta property="og:image" content="https://csh2020.com/img/dobojido-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="도보지도 - 토스 미니앱 정식 출시">
+<meta name="twitter:description" content="30분 산책 코스·주변 상권 전체 표시·한국어 음성 길안내. 토스 앱 검색창에 '도보지도' 검색.">
+<meta name="twitter:image" content="https://csh2020.com/img/dobojido-logo.png">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#02bc70">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"도보지도","alternateName":"dobojido","url":"https://csh2020.com/dobojido","image":"https://csh2020.com/img/dobojido-logo.png","applicationCategory":"TravelApplication","operatingSystem":"Toss (앱인토스) 미니앱","inLanguage":"ko","datePublished":"2026-12-22","softwareVersion":"20261222-3","description":"현재 위치와 출발·도착지 검색 기반 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공하는 토스 미니앱입니다.","publisher":{"@type":"Organization","name":"주식회사 에이오씨","alternateName":"AOC Co., Ltd.","url":"https://www.aoc-corp.com/"}}</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f8fafc;color:#0f172a;line-height:1.7;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#f8fafc var(--wall,url(/bg/wall.webp)) center/cover no-repeat}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);border-bottom:1px solid rgba(15,23,42,.08);box-shadow:0 6px 20px rgba(15,23,42,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:900;font-size:17px;display:flex;align-items:center;gap:8px;color:#0f172a;white-space:nowrap}
+.logo i{font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#fff;font-size:15px}
+nav .lk{display:flex;gap:16px;font-size:14px;font-weight:700;color:#334155}
+nav .lk a:hover{color:#047857}
+
+.hero{margin:26px 0 0;background:linear-gradient(160deg,#02bc70 0%,#04996a 55%,#047857 100%);border-radius:26px;padding:34px 30px 30px;color:#fff;box-shadow:0 24px 50px -28px rgba(2,150,105,.75);overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 14px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.hero .top{display:flex;align-items:center;gap:22px;margin-top:18px;position:relative;z-index:1}
+.hero .applogo{flex:none;width:112px;height:112px;border-radius:26px;box-shadow:0 14px 30px -12px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.85);background:#02bc70}
+.hero h1{font-size:clamp(30px,5.2vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.hero .sub{font-size:clamp(15.5px,2.4vw,18px);font-weight:600;color:#eafff6;margin-top:8px;word-break:keep-all}
+.hero .meta{margin-top:18px;font-size:13.5px;font-weight:600;color:#d7fbe9;display:flex;flex-wrap:wrap;gap:6px 14px;position:relative;z-index:1}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;position:relative;z-index:1}
+.hero .go{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#046c4e;font-weight:900;font-size:16px;border-radius:99px;padding:13px 22px;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:transform .15s}
+.hero .go:hover{transform:translateY(-2px)}
+.hero .hint{font-size:13.5px;color:#eafff6;font-weight:600}
+.hero .note{margin-top:10px;font-size:12.5px;color:#c9f7e3;position:relative;z-index:1}
+
+section.card{background:rgba(255,255,255,.93);border:1px solid rgba(15,23,42,.08);border-radius:22px;padding:26px 26px 28px;margin-top:20px;box-shadow:0 10px 26px -16px rgba(15,23,42,.35)}
+.eyebrow{font-size:12.5px;font-weight:800;letter-spacing:.12em;color:#047857}
+h2{font-size:clamp(20px,3vw,25px);font-weight:900;letter-spacing:-.02em;margin-top:2px}
+.lead{color:#475569;font-size:15px;margin-top:6px;word-break:keep-all}
+
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.f{background:#f0fdf7;border:1px solid #bbf7dc;border-radius:18px;padding:18px 17px}
+.f .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#02bc70,#047857);color:#fff;font-size:21px;margin-bottom:10px}
+.f h3{font-size:16.5px;font-weight:900;letter-spacing:-.01em;color:#064e3b}
+.f p{font-size:14px;color:#334155;margin-top:6px;word-break:keep-all}
+.f ul{margin:8px 0 0 17px;font-size:13.5px;color:#334155}
+.f li{margin-bottom:3px}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.st{background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:16px;padding:16px 16px 18px}
+.st .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#02bc70;color:#fff;font-weight:900;font-size:14px;margin-bottom:8px}
+.st b{display:block;font-size:15px;font-weight:800;color:#0f172a}
+.st span{display:block;font-size:13.5px;color:#475569;margin-top:3px;word-break:keep-all}
+
+table.info{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:14px;overflow:hidden}
+table.info th,table.info td{padding:11px 14px;border-bottom:1px solid rgba(15,23,42,.07);text-align:left;vertical-align:top}
+table.info tr:last-child th,table.info tr:last-child td{border-bottom:0}
+table.info th{width:150px;background:#f0fdf7;color:#064e3b;font-weight:800;white-space:nowrap}
+table.info td{color:#1e293b}
+table.info code{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:1px 6px;font-size:13px;color:#065f46}
+
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.linkrow a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;border-radius:99px;padding:10px 18px;background:#f0fdf7;border:1px solid #bbf7dc;color:#047857}
+.linkrow a.k{background:#0f172a;border-color:#0f172a;color:#fff}
+.disclaim{margin-top:16px;padding:13px 16px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,42,.10);font-size:13px;color:#64748b;line-height:1.65}
+
+footer{border-top:1px solid rgba(15,23,42,.08);padding:26px 0 34px;text-align:center;font-size:13px;color:#475569;margin-top:34px;background:rgba(255,255,255,.6)}
+footer a{color:#047857;font-weight:700}
+footer .wrap{display:grid;gap:6px}
+@media(max-width:760px){.fx,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  nav .lk a:not(.keep){display:none}
+  .hero{padding:26px 20px 24px;border-radius:22px}
+  .hero .top{gap:14px}
+  .hero .applogo{width:82px;height:82px;border-radius:20px}
+  section.card{padding:20px 17px 22px;border-radius:18px}
+  table.info th{width:104px;padding:10px 10px;font-size:13.5px}
+  table.info td{padding:10px 10px;font-size:13.5px}
+  .hero .go{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><i>新</i>새로운 도전을 위하여</a>
+  <div class="lk"><a href="/">홈으로</a><a href="/board">게시판</a><a class="keep" href="/info">좋은 정보</a></div>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <span class="badge">NEW RELEASE · TOSS MINI-APP</span>
+    <div class="top">
+      <img class="applogo" src="/img/dobojido-logo.png" alt="도보지도 앱 로고" width="112" height="112">
+      <div>
+        <h1>도보지도</h1>
+        <p class="sub">30분 산책 코스와 주변 상권,<br>한국어 음성 길안내까지 한 번에.</p>
+      </div>
+    </div>
+    <div class="meta"><span>제작·운영 주식회사 에이오씨</span><span>2026년 12월 22일 정식 출시</span><span>토스 앱인토스 미니앱</span></div>
+    <div class="cta">
+      <a class="go" href="intoss://dobojido">토스 앱에서 바로 열기 →</a>
+      <span class="hint">또는 토스 앱 검색창에 <b>'도보지도'</b> 검색</span>
+    </div>
+    <p class="note">※ '토스 앱에서 바로 열기' 버튼은 모바일 기기의 토스(Toss) 앱이 설치된 환경에서 열립니다. PC에서는 토스 앱 검색창에 '도보지도'를 검색해 주세요.</p>
+  </header>
+
+  <section class="card" id="features">
+    <span class="eyebrow">FEATURES</span>
+    <h2>이런 걸 할 수 있어요</h2>
+    <p class="lead">걸어서 다니는 길 위에서 필요한 정보를 한 화면에 담았습니다. 산책을 계획할 때도, 낯선 동네를 걸을 때도 바로 꺼내 쓸 수 있습니다.</p>
+    <div class="fx">
+      <article class="f">
+        <div class="ic" aria-hidden="true">🚶</div>
+        <h3>30분 산책 코스 &amp; 도보 길찾기</h3>
+        <p>현재 위치와 출발·도착지 검색을 바탕으로 30분 산책 코스와 도보 길찾기 경로를 안내합니다. 목적지까지 걸어갈 길을 찾거나, 30분 남짓 가볍게 걸을 코스를 짤 때 활용해 보세요.</p>
+      </article>
+      <article class="f">
+        <div class="ic" aria-hidden="true">🗺</div>
+        <h3>주변 상권 전체 표시</h3>
+        <p>음식점·카페·편의점·약국·대형마트·은행·병원·문화시설·관광명소 등 주변 상권을 지도에서 모두 볼 수 있습니다.</p>
+        <ul>
+          <li>필터 칩으로 원하는 업종만 골라 보기</li>
+          <li>지도의 장소를 눌러 상세 정보 팝업 확인</li>
+        </ul>
+      </article>
+      <article class="f">
+        <div class="ic" aria-hidden="true">🔊</div>
+        <h3>화면 안내 + 한국어 음성 안내</h3>
+        <p>출발·전환·도착 포인트마다 화면으로 길을 알려 주고, 한국어 음성으로도 안내합니다.</p>
+        <ul>
+          <li>45m 이내 주변 상권을 자동으로 안내</li>
+          <li>음성 켜짐/꺼짐 토글 지원</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="card" id="howto">
+    <span class="eyebrow">HOW TO USE</span>
+    <h2>이렇게 이용하세요</h2>
+    <div class="steps">
+      <div class="st"><span class="no">1</span><b>토스 앱에서 열기</b><span>토스 앱 검색창에 '도보지도'를 검색하거나, 모바일에서 '토스 앱에서 바로 열기' 버튼을 누릅니다.</span></div>
+      <div class="st"><span class="no">2</span><b>위치·목적지 정하기</b><span>현재 위치에서 시작하거나 출발지와 도착지를 검색합니다.</span></div>
+      <div class="st"><span class="no">3</span><b>코스·길 안내 시작</b><span>30분 산책 코스 또는 도보 길찾기를 골라 화면과 음성 안내를 따라 걷습니다.</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="info">
+    <span class="eyebrow">APP INFO</span>
+    <h2>앱 정보</h2>
+    <table class="info">
+      <tbody>
+        <tr><th>앱 이름</th><td><b>도보지도</b> (<code>dobojido</code>)</td></tr>
+        <tr><th>제작·운영</th><td>주식회사 에이오씨 (AOC Co., Ltd.)</td></tr>
+        <tr><th>출시</th><td>2026년 12월 22일 20:24, 토스 앱인토스 정식 출시 (버전 <code>20261222-3</code>)</td></tr>
+        <tr><th>플랫폼</th><td>토스(Toss) 앱 내 미니앱 (앱인토스)</td></tr>
+        <tr><th>주요 기능</th><td>30분 산책 코스 · 도보 길찾기 · 주변 상권 전체 표시 · 화면 및 한국어 음성 안내</td></tr>
+        <tr><th>이용 방법</th><td>토스 앱 검색창에 <b>'도보지도'</b> 검색 · 모바일 바로 열기 <code>intoss://dobojido</code></td></tr>
+      </tbody>
+    </table>
+    <div class="linkrow">
+      <a class="k" href="intoss://dobojido">토스 앱에서 바로 열기 →</a>
+      <a href="https://www.aoc-corp.com/" target="_blank" rel="noopener">주식회사 에이오씨 홈페이지 ↗</a>
+      <a href="/board">의견 남기기</a>
+    </div>
+    <p class="disclaim">이 페이지는 주식회사 에이오씨의 토스 미니앱 '도보지도' 정식 출시 소식입니다. 앱의 기능과 화면은 업데이트에 따라 달라질 수 있으며, 안내 내용은 2026년 12월 22일 출시 시점 기준입니다. '토스' 및 '앱인토스'는 각 사의 상표입니다.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div><b>새로운 도전을 위하여</b> · csh2020.com</div>
+  <div><a href="/">홈</a> · <a href="/board">게시판</a> · <a href="/info">좋은 정보</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></div>
+</div></footer>
+<script>
+fetch('/bg/wall.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.v)document.documentElement.style.setProperty('--wall','url(/bg/wall.webp?v='+j.v+')')}).catch(function(){});
+</script>
+<script src="/track.js" data-k="info" defer></script>
+</body>
+</html>
