@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>도보지도 - 30분 산책 코스·도보 길찾기·주변 상권 | 웹 버전</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="description" content="토스 미니앱 '도보지도'를 토스 앱 없이 웹 브라우저에서 바로 쓰는 웹 버전입니다. 현재 위치와 출발·도착지 검색으로 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#02bc70">
+<link rel="canonical" href="https://csh2020.com/dobojido/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="도보지도">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="도보지도 - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 도보지도 웹 버전. 주변 상권 전체 표시와 한국어 음성 길안내까지.">
+<meta property="og:url" content="https://csh2020.com/dobojido/">
+<meta property="og:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="도보지도 - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기">
+<meta name="twitter:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
+<link rel="icon" type="image/png" href="./dobojido-logo.png">
+<link rel="apple-touch-icon" href="./dobojido-logo.png">
+  <script type="module" crossorigin src="/dobojido/assets/index-68ZcqAAk.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-CCz6HmUB.css">
+</head>
+<body>
+<div class="webbar"><a href="/">← csh2020.com</a><span>도보지도 · 웹 버전</span><a class="toss" href="intoss://dobojido">토스 앱에서 열기</a></div>
+<main>
+<section class="map" aria-label="지도"><div id="map"></div><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><p id="mapMsg">지도를 불러오는 중이에요.</p></section>
+<div class="side">
+<div class="top-row pl">
+  <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">산책 코스</label><label><input type="radio" name="mode" value="nav">길찾기</label></div>
+  <button id="voiceToggle" type="button" class="voice-btn" aria-pressed="true">🔊 음성 켜짐</button>
+</div>
+<section class="pl">
+<div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 카카오맵에 전달하고, 저장하지 않아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
+<div class="f"><label for="from">출발</label><input id="from" type="search" autocomplete="off" placeholder="장소나 주소"><button id="gps">현재 위치</button></div>
+<div class="sug" id="fromSug" hidden></div>
+<p id="gst" aria-live="polite"></p>
+<div class="n"><div class="f t"><label for="to">도착</label><input id="to" type="search" autocomplete="off" placeholder="장소나 주소, 또는 지도 누르기"></div><div class="sug" id="toSug" hidden></div></div>
+</section>
+<fieldset class="w pl"><legend>산책 시간</legend><div class="seg" id="mins"></div></fieldset>
+<header><h1 id="title"></h1><p id="sum" aria-live="polite"></p><button id="retry" class="line pl" hidden>다시 시도하기</button></header>
+<section class="n pl" id="routeBox" hidden><h2>길 고르기</h2><div id="routes"></div></section>
+<div class="go pl" id="goPlan" hidden><button id="other" class="w">다른 코스</button><button id="start" class="p"></button></div>
+<section id="walk" hidden>
+  <div class="walk-top">
+    <p id="now" aria-live="polite"></p>
+    <button id="replayGuide" type="button" class="mini-white">🔊 다시 듣기</button>
+  </div>
+  <p id="guideLine" class="guide-line"></p>
+  <p id="after"></p>
+  <div class="bar"><i id="fill"></i></div>
+  <p id="left"></p>
+  <div id="poiToast" class="poi-toast" hidden>
+    <b id="poiTitle"></b>
+    <p id="poiDesc"></p>
+  </div>
+  <p id="warn" aria-live="polite" hidden></p>
+  <div class="go"><button id="stop">그만하기</button><button id="follow" class="p">내 위치 보기</button></div>
+  <p class="tip">걸을 때는 주변을 먼저 살펴 주세요. 화면을 켜 둔 동안에만 안내해요.</p>
+</section>
+<p id="done" hidden></p>
+<section id="shopBox" class="shop-box">
+  <div class="shop-head">
+    <h2>주변 상권 <span id="shopCount" class="count-badge">0</span></h2>
+    <button id="shopRefresh" type="button" class="mini-btn">새로고침</button>
+  </div>
+  <div id="shopCats" class="cat-chips" role="tablist" aria-label="상권 종류"></div>
+  <p id="shopMsg" class="shop-msg">지도 위치의 주변 상권을 불러오는 중이에요.</p>
+  <ul id="shopList" class="shop-list"></ul>
+</section>
+<div id="opts" class="pl"><fieldset><legend>걷는 속도</legend><div class="seg" id="pace"></div></fieldset>
+<fieldset class="w"><legend>길 취향</legend><div class="seg" id="pref"></div></fieldset></div>
+<section id="stepBox" hidden><h2>가는 길 (포인트별 안내)</h2><ol id="steps"></ol></section>
+<section class="pl"><h2>산책 기록</h2><ul id="log"></ul></section>
+</div>
+</main>
+</body>
+</html>
