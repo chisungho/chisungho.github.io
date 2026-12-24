@@ -170,9 +170,13 @@ const T_SHOP = /^(convenience|chemist|supermarket|department_store|mall)$/, T_TO
 async function fromTiles(at, r) {
   const ready = () => gl && styled && gl.getZoom() >= 13.5 && gl.getBounds().contains(at) && gl.areTilesLoaded();
   let out = [], still = 0;
-  // 자료가 다 올 때까지 기다린다(두 번 이어서 같은 수가 나오면 끝).
-  for (let i = 0; i < 28; i++) {
-    if (ready()) { const got = readTiles(at, r); if (got.length && got.length === out.length && ++still >= 2) break; if (got.length !== out.length) still = 0; out = got; }
+  // 자료가 다 올 때까지 최대 20초 기다린다. 같은 수가 이어지면 끝(0곳이면 조금 더 확인).
+  for (let i = 0; i < 80; i++) {
+    if (ready()) {
+      const got = readTiles(at, r);
+      still = got.length === out.length ? still + 1 : 0; out = got;
+      if (still >= (out.length ? 2 : 8)) break;
+    }
     await new Promise((ok) => setTimeout(ok, 250));
   }
   return out;
@@ -217,6 +221,8 @@ async function nearby(b) {
 }
 
 /* ---------- 카카오 중계 서버로 가던 요청을 대신 처리 ---------- */
+// 지도 자료가 늦게 와서 상권을 못 불러왔으면, 지도가 다 그려진 뒤 한 번씩(최대 3번) 다시 불러온다.
+let shopFailed = false, shopRetry = 0;
 const ROUTES = { '/config': async () => ({ jsKey: 'world' }), '/search': search, '/nearby': nearby, '/address': address, '/walk': walk };
 window.fetch = async (input, opt) => {
   const url = typeof input === 'string' ? input : input.url;
@@ -224,7 +230,10 @@ window.fetch = async (input, opt) => {
   if (!m || !ROUTES[m[1]]) return realFetch(input, opt);
   const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
   try { return json(await ROUTES[m[1]](JSON.parse(opt?.body || '{}'))); }
-  catch (e) { console.warn('[도보지도 해외판]', m[1], e.status || e.message); return json({ error: 'upstream' }, e.status === 429 ? 429 : 502); }
+  catch (e) {
+    if (m[1] === '/nearby') shopFailed = true;
+    console.warn('[도보지도 해외판]', m[1], e.status || e.message); return json({ error: 'upstream' }, e.status === 429 ? 429 : 502);
+  }
 };
 
 /* ---------- 카카오 지도 자리에 MapLibre ---------- */
@@ -241,7 +250,9 @@ class KMap {
     gl = new maplibregl.Map({ container: el, style: STYLE, center: near(c, KR_HOME) ? START : c, zoom: zoomOf(o.level), attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false });
     // 처음 여는 지역은 지도 자료를 받는 데 몇 초 걸린다. 그동안 빈 화면으로 보이지 않게 알린다.
     const load = document.createElement('p'); load.className = 'wload'; load.textContent = '지도를 그리는 중이에요…'; el.append(load);
-    setInterval(() => { load.hidden = styled && (gl.areTilesLoaded() || gl.queryRenderedFeatures().length > 30); }, 500);
+    setInterval(() => { load.hidden = styled && (gl.areTilesLoaded() || gl.queryRenderedFeatures().length > 30);
+      if (shopFailed && shopRetry < 3 && styled && gl.areTilesLoaded()) { shopFailed = false; shopRetry++; $('shopRefresh')?.click(); }
+    }, 500);
     gl.touchZoomRotate.disableRotation();
     gl.on('styleimagemissing', (e) => { if (!gl.hasImage(e.id)) gl.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) }); });
     gl.once('load', () => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
