@@ -745,6 +745,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="byungNote"></p>
     </div>
     <div class="card">
+      <h2>협공 풀이 <span class="sub">夾拱 · 두 글자 사이에 숨은 글자</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">이웃한 두 지지가 한 글자를 사이에 두고 마주하면, 겉에 없는 그 가운데 글자를 불러온다고 봅니다. 자와 인 사이의 축처럼 끼인 것을 협(夾), 신과 진이 삼합의 자를 부르듯 받드는 것을 공(拱)이라고 합니다.</p>
+      <div id="hgBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="hgNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1575,6 +1581,29 @@ function render(r){
    out.push(box(`<b>해의 글자가 내 일간과 같아지는 해</b> — ${ys.join(' · ')}. 나와 같은 글자가 하나 더 들어와 내 뜻이 강해지는 해로 봅니다. 홀로 서거나 동료를 얻기 좋지만, 돈을 나누는 일은 몫을 분명히 적어 두세요.`));
    $('byungBox').innerHTML=out.join('');
    $('byungNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'병존은 요즘 명리에서 주로 쓰는 풀이라 책마다 뜻이 조금씩 다릅니다. 떨어져 있는 같은 글자는 여기서 세지 않았고, 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 글자 하나로 성격이나 앞날을 정하지 않으니 재미·참고용으로 봐 주세요.';}
+
+  {// 협공 (이웃한 두 지지 사이에 숨은 글자)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const SEAT={y:'연지',m:'월지',d:'일지',h:'시지'}, ks=['y','m','d','h'].filter(k=>P[k]&&(k!=='h'||r.known));
+   const zn=z=>`${ZK[z]}(${ZHI[z]})`, has=ks.map(k=>P[k][1]);
+   const LOK=[2,3,5,6,5,6,8,9,11,0][dg], GWI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][dg];
+   const GONG={'8,4':0,'11,7':3,'2,10':6,'5,1':9};
+   const MID=['조용히 궁리하는 힘과 새 생각','참고 모으는 힘과 살림 밑천','먼저 나서는 용기와 새 출발','부드러운 말솜씨와 꾸미는 재주','큰 그림을 그리는 포부','빠른 눈치와 배우는 힘','밝은 표현력과 사람을 모으는 힘','다정하게 챙기는 마음과 입맛','여러 일을 해내는 재주','야무진 마무리와 고르는 눈','지키는 책임감과 믿음','너른 마음과 상상력'];
+   const find=(p,q)=>{const f=(q-p+12)%12; if(f===2)return ['협',(p+1)%12]; if(f===10)return ['협',(q+1)%12];
+     const g=GONG[p+','+q]??GONG[q+','+p]; return g===undefined?null:['공',g];};
+   const hit=[];
+   for(let i=0;i+1<ks.length;i++){const f=find(has[i],has[i+1]); if(f)hit.push({a:ks[i],b:ks[i+1],t:f[0],z:f[1]});}
+   const out=[], nowY=new Date().getFullYear();
+   if(hit.length)hit.forEach(o=>{
+     const seen=has.includes(o.z), tag=[];
+     if(o.z===LOK)tag.push('이 글자는 내 일간의 <b>건록</b>이라, 숨은 밥그릇을 품었다고 반깁니다(공록).');
+     if(GWI.includes(o.z))tag.push('이 글자는 내 일간의 <b>천을귀인</b>이라, 드러나지 않게 돕는 사람이 있다고 봅니다(공귀).');
+     let Y=nowY; while(((Y-4)%12+12)%12!==o.z)Y++;
+     out.push(box(`<b>${SEAT[o.a]} ${zn(P[o.a][1])} · ${SEAT[o.b]} ${zn(P[o.b][1])} → ${zn(o.z)}</b> (${o.t}) — ${MID[o.z]}${(MID[o.z].charCodeAt(MID[o.z].length-1)-0xAC00)%28?'을':'를'} 속에 품은 모습으로 풉니다. ${tag.join(' ')} ${seen?'다만 같은 글자가 이미 원국에 드러나 있어 숨은 맛은 덜합니다.':`가까운 ${zn(o.z)}의 해는 <b>${Y}년</b>입니다. 숨어 있던 글자가 겉으로 나오는 때로 봅니다.`}`));});
+   else out.push(box('이웃한 지지 사이에 숨은 글자가 없습니다. 겉으로 드러난 글자가 곧 내 모습인 편이라, 풀이가 단순하고 분명하다고 봅니다. 없어서 모자란 것은 아닙니다.'));
+   if(!hit.some(o=>o.z===LOK||GWI.includes(o.z)))out.push(box(`내 일간 ${GK[dg]}(${GAN[dg]})의 건록은 <b>${zn(LOK)}</b>, 천을귀인은 <b>${GWI.map(zn).join('·')}</b>입니다. 이 글자가 두 지지 사이에 숨어 있으면 공록·공귀라고 부르는데, 이 원국에는 없습니다.`));
+   $('hgBox').innerHTML=out.join('');
+   $('hgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'옛 책에서는 일주와 시주의 천간까지 같을 때만 공록·공귀로 인정하기도 합니다. 여기서는 이웃한 지지만 넓게 봤고, 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
