@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-24 17:16",
+ "updated": "2026-12-24 20:17",
  "items": [
+  {
+   "id": "261224-s6-p",
+   "date": "2026-12-24 20:17",
+   "title": "환율우대 90%, 천 달러에 2만 원",
+   "imgs": [
+    "info/img/261224-s6-p/card1.webp",
+    "info/img/261224-s6-p/card2.webp",
+    "info/img/261224-s6-p/card3.webp",
+    "info/img/261224-s6-p/card4.webp",
+    "info/img/261224-s6-p/card5.webp"
+   ],
+   "links": [
+    {
+     "label": "인스타그램 채널",
+     "url": "https://www.instagram.com/jiseungho7/"
+    },
+    {
+     "label": "페이스북 채널",
+     "url": "https://www.facebook.com/profile.php?id=61595527151362"
+    },
+    {
+     "label": "유튜브 게시물 탭",
+     "url": "https://www.youtube.com/@hochi9126/posts"
+    },
+    {
+     "label": "틱톡 채널",
+     "url": "https://www.tiktok.com/@hochi285"
+    },
+    {
+     "label": "밴드 페이지",
+     "url": "https://band.us/page/104755528"
+    }
+   ]
+  },
   {
    "id": "261224-s5-naver",
    "date": "2026-12-24 17:14",
@@ -963,40 +997,6 @@
     "info/img/261218-s6-p/card3.webp",
     "info/img/261218-s6-p/card4.webp",
     "info/img/261218-s6-p/card5.webp"
-   ],
-   "links": [
-    {
-     "label": "인스타그램 채널",
-     "url": "https://www.instagram.com/jiseungho7/"
-    },
-    {
-     "label": "페이스북 채널",
-     "url": "https://www.facebook.com/profile.php?id=61595527151362"
-    },
-    {
-     "label": "유튜브 게시물 탭",
-     "url": "https://www.youtube.com/@hochi9126/posts"
-    },
-    {
-     "label": "틱톡 채널",
-     "url": "https://www.tiktok.com/@hochi285"
-    },
-    {
-     "label": "밴드 페이지",
-     "url": "https://band.us/page/104755528"
-    }
-   ]
-  },
-  {
-   "id": "261218-s5-naver",
-   "date": "2026-12-18 17:11",
-   "title": "병역판정검사, 날짜와 장소 고르기",
-   "imgs": [
-    "info/img/261218-s5-naver/card1.webp",
-    "info/img/261218-s5-naver/card2.webp",
-    "info/img/261218-s5-naver/card3.webp",
-    "info/img/261218-s5-naver/card4.webp",
-    "info/img/261218-s5-naver/card5.webp"
    ],
    "links": [
     {
