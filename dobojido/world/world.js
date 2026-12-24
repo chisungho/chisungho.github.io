@@ -1,9 +1,9 @@
-/* 도보지도 해외판(시범) 2026-12-24
+/* 도보지도 해외판 2026-12-24
    한국판 프로그램(/dobojido/의 화면·스크립트)을 그대로 불러오고, 카카오 지도·검색·상권·길찾기 자리에
    MapLibre + OpenStreetMap 계열 서비스를 끼운다. 한국판을 새로 올려도 이 파일은 그대로 쓴다. */
 import PLACES from './places.js';
 
-const APP = '/dobojido/', TITLE = '도보지도 · 해외판(시범)';
+const APP = '/dobojido/', TITLE = '도보지도 · 해외판';
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const VALHALLA = 'https://valhalla1.openstreetmap.de/route';
 const OVERPASS = 'https://overpass-api.de/api/interpreter';
@@ -296,7 +296,7 @@ function dress() {
   const ask = document.querySelector('#ask p');
   if (ask) ask.textContent = '위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 해외 지도 서비스(OpenStreetMap 계열)에 전달하고, 저희는 저장하지 않아요.';
   const n = document.createElement('p'); n.className = 'wnote';
-  n.innerHTML = '시범 서비스예요. 나라에 따라 길·가게 정보가 실제와 다를 수 있으니 현장 표지판을 먼저 확인해 주세요. 중국은 정보가 적어요.<br>지도·장소 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 지도 화면 OpenFreeMap · 길찾기 Valhalla(FOSSGIS) · 검색 Nominatim·Photon';
+  n.innerHTML = '나라에 따라 길·가게 정보가 실제와 다를 수 있으니 현장 표지판을 먼저 확인해 주세요. 중국은 정보가 적어요.<br>지도·장소 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 지도 화면 OpenFreeMap · 길찾기 Valhalla(FOSSGIS) · 검색 Nominatim·Photon';
   document.querySelector('main .side')?.append(n);
   for (const k of ['from', 'to']) {
     $(k).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) enterAt = Date.now(); }, true);
