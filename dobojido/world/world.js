@@ -1,7 +1,7 @@
 /* 도보지도 해외판 2026-12-24
    한국판 프로그램(/dobojido/의 화면·스크립트)을 그대로 불러오고, 카카오 지도·검색·상권·길찾기 자리에
    MapLibre + OpenStreetMap 계열 서비스를 끼운다. 한국판을 새로 올려도 이 파일은 그대로 쓴다. */
-import PLACES from './places.js';
+import PLACES from './places.js?v=202612242228';
 
 const APP = '/dobojido/', TITLE = '도보지도 · 해외판';
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
@@ -105,6 +105,12 @@ const HANGUL = /[가-힣]/;
 const pickName = (t) => t['name:ko'] || t['name:en'] || t.int_name || t.name || '';
 const plain = (s) => s.replace(/[\s·]/g, '').toLowerCase();
 let enterAt = 0, emptyHint = false;
+// 한글 지명은 위키데이터(한국어 이름표)에서 먼저 찾는다. 막히면 조용히 넘어가고 Nominatim 결과만 쓴다.
+async function wiki(q) {
+  const r = await getJson(`https://www.wikidata.org/w/api.php?${new URLSearchParams({ action: 'query', format: 'json', formatversion: 2, origin: '*', generator: 'wbsearch', gwbssearch: q, gwbslanguage: 'ko', gwbslimit: 8, prop: 'coordinates|entityterms', colimit: 'max', wbetterms: 'label|description', wbetlanguage: 'ko', uselang: 'ko' })}`);
+  return (r.query?.pages || []).filter((p) => p.coordinates && p.entityterms?.label).sort((a, c) => a.index - c.index).slice(0, 4)
+    .map((p) => ({ name: p.entityterms.label[0], sub: p.entityterms.description?.[0] || '해외 지명', x: p.coordinates[0].lon, y: p.coordinates[0].lat }));
+}
 async function search(b) {
   const q = String(b.q || '').trim().slice(0, 60), at = b.at ? xy(b.at) : null;
   if (!q) return { places: [] };
@@ -115,8 +121,13 @@ async function search(b) {
   if (mine.length && (done || HANGUL.test(q))) return { places: mine.slice(0, 8) };
   let more = [];
   if (done) {
-    const r = await viaNomi(() => getJson(`${NOMI}search?${new URLSearchParams({ q, format: 'jsonv2', limit: 6, 'accept-language': 'ko,en' })}`));
-    more = r.map((x) => ({ name: x.name || x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1).map((s) => s.trim()).filter((s) => !/^[\d-]+$/.test(s)).slice(-4).join(', '), x: +x.lon, y: +x.lat }));
+    const [w, r] = await Promise.all([
+      HANGUL.test(q) ? wiki(q).catch(() => []) : [],
+      viaNomi(() => getJson(`${NOMI}search?${new URLSearchParams({ q, format: 'jsonv2', limit: 6, 'accept-language': 'ko,en' })}`)).catch(() => null),
+    ]);
+    if (!r && !w.length) throw new Error('search');
+    const n = (r || []).map((x) => ({ name: x.name || x.display_name.split(',')[0], sub: x.display_name.split(',').slice(1).map((s) => s.trim()).filter((s) => !/^[\d-]+$/.test(s)).slice(-4).join(', '), x: +x.lon, y: +x.lat }));
+    more = [...w, ...n.filter((x) => !w.some((v) => dist([v.x, v.y], [x.x, x.y]) < 300))];
   } else if (!HANGUL.test(q)) {
     const p = new URLSearchParams({ q, limit: 7, lang: 'en' });
     const c = at || center();
@@ -223,6 +234,9 @@ class KMap {
   constructor(el, o) {
     const c = pt(o.center);
     gl = new maplibregl.Map({ container: el, style: STYLE, center: near(c, KR_HOME) ? START : c, zoom: zoomOf(o.level), attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false });
+    // 처음 여는 지역은 지도 자료를 받는 데 몇 초 걸린다. 그동안 빈 화면으로 보이지 않게 알린다.
+    const load = document.createElement('p'); load.className = 'wload'; load.textContent = '지도를 그리는 중이에요…'; el.append(load);
+    setInterval(() => { load.hidden = styled && (gl.areTilesLoaded() || gl.queryRenderedFeatures().length > 30); }, 500);
     gl.touchZoomRotate.disableRotation();
     gl.on('styleimagemissing', (e) => { if (!gl.hasImage(e.id)) gl.addImage(e.id, { width: 1, height: 1, data: new Uint8Array(4) }); });
     gl.once('load', () => el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'));
@@ -289,14 +303,15 @@ function dress() {
   if (bar) { bar.querySelector('span').textContent = TITLE; const t = bar.querySelector('.toss'); if (t) { t.textContent = '🇰🇷 한국판'; t.href = APP; t.removeAttribute('target'); } bar.querySelector('.world')?.remove(); }
   const w = document.createElement('div'); w.className = 'wbar';
   const sel = document.createElement('select'); sel.setAttribute('aria-label', '여행지 고르기');
-  sel.append(new Option('🌏 여행지 고르기 (산책 코스 바로 보기)', ''), ...PLACES.map((p) => new Option(p[0], p[0])));
+  sel.append(new Option('🌏 여행지 고르기 (산책 코스 바로 보기)', ''), ...[...new Set(PLACES.map((p) => p[3]))].map((g) => { const o = document.createElement('optgroup'); o.label = g; o.append(...PLACES.filter((p) => p[3] === g).map((p) => new Option(p[0], p[0]))); return o; }));
   sel.value = city ? city[0] : '';
   sel.onchange = () => { if (sel.value) location.href = `${location.pathname}?city=${encodeURIComponent(sel.value)}`; };
-  w.append(sel); bar ? bar.after(w) : document.body.prepend(w);
+  const tip = document.createElement('p'); tip.textContent = '목록에 없는 곳도 전 세계 어디나 돼요. 출발 칸에 지명을 쓰고 키보드의 검색(Enter)을 누르거나, 지도를 누르세요.';
+  w.append(sel, tip); bar ? bar.after(w) : document.body.prepend(w);
   const ask = document.querySelector('#ask p');
   if (ask) ask.textContent = '위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 해외 지도 서비스(OpenStreetMap 계열)에 전달하고, 저희는 저장하지 않아요.';
   const n = document.createElement('p'); n.className = 'wnote';
-  n.innerHTML = '나라에 따라 길·가게 정보가 실제와 다를 수 있으니 현장 표지판을 먼저 확인해 주세요. 중국은 정보가 적어요.<br>지도·장소 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 지도 화면 OpenFreeMap · 길찾기 Valhalla(FOSSGIS) · 검색 Nominatim·Photon';
+  n.innerHTML = '나라에 따라 길·가게 정보가 실제와 다를 수 있으니 현장 표지판을 먼저 확인해 주세요. 중국은 정보가 적어요.<br>지도·장소 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 지도 화면 OpenFreeMap · 길찾기 Valhalla(FOSSGIS) · 검색 Nominatim·Photon·Wikidata';
   document.querySelector('main .side')?.append(n);
   for (const k of ['from', 'to']) {
     $(k).addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) enterAt = Date.now(); }, true);

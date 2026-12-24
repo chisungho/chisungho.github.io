@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>도보지도 해외판 - 일본·베트남·태국·유럽 산책 코스와 한국어 길안내</title>
+<title>도보지도 해외판 - 전 세계 산책 코스와 한국어 도보 길안내 (일본·홍콩·마카오·베트남·유럽)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="해외여행 중에도 한국어로 쓰는 도보지도 해외판. 도쿄·오사카·다낭·방콕·파리 등에서 30분 산책 코스와 도보 길찾기, 주변 상권을 보여 줍니다.">
+<meta name="description" content="해외여행 중에도 한국어로 쓰는 도보지도 해외판. 도쿄·오사카·홍콩·마카오·다낭·방콕·파리 등 여행지 188곳과 전 세계 어디서나 30분 산책 코스와 도보 길찾기, 주변 상권을 보여 줍니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#02bc70">
 <link rel="canonical" href="https://csh2020.com/dobojido/world/">
@@ -12,10 +12,12 @@
 <link rel="apple-touch-icon" href="/dobojido/dobojido-logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
 <style>
-.wbar{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #dfe6e1;font-size:13px}
+.wbar{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:8px 14px;background:#fff;border-bottom:1px solid #dfe6e1;font-size:13px}
 .wbar select{flex:1;min-width:0;height:36px;border:1.5px solid #1d6b45;border-radius:10px;background:#fff;color:#14261e;font:inherit;font-weight:700;padding:0 8px}
-.wbar small{color:#5b6b62;white-space:nowrap}
+.wbar p{flex-basis:100%;margin:0;color:#5b6b62;font-size:12px;line-height:1.45}
 body.fs-map .wbar{display:none}
+.wload{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:9;margin:0;padding:7px 13px;border-radius:99px;background:rgba(20,38,30,.86);color:#fff;font-size:13px;white-space:nowrap;pointer-events:none}
+.wload[hidden]{display:none}
 .wnote{margin:18px 0 0;font-size:12.5px;line-height:1.6;color:#5b6b62}
 .wnote a{color:inherit;text-decoration:underline}
 #map .maplibregl-canvas:focus{outline:none}
@@ -27,6 +29,6 @@ body.fs-map .wbar{display:none}
 <p id="wfail">도보지도 해외판을 여는 중이에요.</p>
 <script src="/dobojido/region.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
-<script type="module" src="/dobojido/world/world.js?v=202612242219"></script>
+<script type="module" src="/dobojido/world/world.js?v=20261224223101"></script>
 </body>
 </html>
