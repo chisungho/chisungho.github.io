@@ -1,7 +1,7 @@
 /* 도보지도 해외판 2026-12-24
    한국판 프로그램(/dobojido/의 화면·스크립트)을 그대로 불러오고, 카카오 지도·검색·상권·길찾기 자리에
    MapLibre + OpenStreetMap 계열 서비스를 끼운다. 한국판을 새로 올려도 이 파일은 그대로 쓴다. */
-import PLACES from './places.js?v=202612242228';
+import PLACES from './places.js?v=20261224224346';
 
 const APP = '/dobojido/', TITLE = '도보지도 · 해외판';
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
