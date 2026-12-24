@@ -16,32 +16,37 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"대출이자 계산기","url":"https://csh2020.com/loan","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ko","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap');*{font-family:'Pretendard',-apple-system,sans-serif}</style>
+<style>*{font-family:'Pretendard',-apple-system,sans-serif}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="/calc3d.css?v=1">
 <meta name="google-adsense-account" content="ca-pub-2790239178229519">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2790239178229519" crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 <header class="bg-white border-b border-slate-200">
-<div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
+<div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
 <a href="/" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-house"></i></a>
 <div><h1 class="text-lg font-bold text-slate-900">대출이자 계산기</h1>
 <p class="text-xs text-slate-500">상환 방식별 월 상환액과 총 이자 비교</p></div>
 </div>
 </header>
-<main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
-<section class="bg-white rounded-2xl border border-slate-200 p-5">
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<label class="block"><span class="text-xs font-semibold text-slate-500">대출금액 (원)</span>
-<input id="amount" type="number" value="100000000" step="1000000" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">연 금리 (%)</span>
-<input id="rate" type="number" value="4.5" step="0.1" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">대출 기간 (년)</span>
-<input id="years" type="number" value="20" step="1" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">거치 기간 (년, 이자만 납부)</span>
-<input id="grace" type="number" value="0" step="1" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
+<main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+<section class="c3 calc" aria-label="대출이자 계산기">
+<div class="scr" aria-live="polite"><p class="q" id="q"></p><p class="big" id="big"></p><p class="sub" id="sub"></p></div>
+<div class="panel in-p">
+<div class="f"><label for="amount">얼마를 빌리나요?</label><div class="box"><input id="amount" data-money inputmode="numeric" autocomplete="off" value="100000000"><span>원</span></div><p class="han" id="amountHan"></p><div class="keys"><button type="button" class="k" data-for="amount" data-add="100000000">+1억</button><button type="button" class="k" data-for="amount" data-add="10000000">+1천만</button><button type="button" class="k" data-for="amount" data-add="1000000">+100만</button><button type="button" class="k del" data-for="amount" data-set="0">지우기</button></div></div>
+<fieldset class="f"><legend>어떻게 갚을까요?</legend><div class="opts tri"><label class="opt"><input type="radio" name="way" value="0" checked><span>원리금균등<small>매달 같은 금액</small></span></label><label class="opt"><input type="radio" name="way" value="1"><span>원금균등<small>갈수록 줄어듦</small></span></label><label class="opt"><input type="radio" name="way" value="2"><span>만기일시<small>이자만 내다 한 번에</small></span></label></div></fieldset>
+<div class="f"><label for="rate">연 금리</label><div class="row"><button type="button" class="k sq" data-for="rate" data-add="-0.1" aria-label="0.1% 줄이기">−</button><div class="box"><input id="rate" data-min="0" inputmode="decimal" autocomplete="off" value="4.5"><span>%</span></div><button type="button" class="k sq" data-for="rate" data-add="0.1" aria-label="0.1% 늘리기">+</button></div></div>
+<div class="f"><label for="years">대출 기간</label><div class="row"><button type="button" class="k sq" data-for="years" data-add="-1" aria-label="1년 줄이기">−</button><div class="box"><input id="years" data-min="0" inputmode="decimal" autocomplete="off" value="20"><span>년</span></div><button type="button" class="k sq" data-for="years" data-add="1" aria-label="1년 늘리기">+</button></div><div class="keys"><button type="button" class="k" data-for="years" data-set="10">10년</button><button type="button" class="k" data-for="years" data-set="20">20년</button><button type="button" class="k" data-for="years" data-set="30">30년</button><button type="button" class="k" data-for="years" data-set="40">40년</button></div></div>
+<div class="f"><label for="grace">거치 기간<span class=tip>이자만 내는 기간</span></label><div class="row"><button type="button" class="k sq" data-for="grace" data-add="-1" aria-label="1년 줄이기">−</button><div class="box"><input id="grace" data-min="0" inputmode="decimal" autocomplete="off" value="0"><span>년</span></div><button type="button" class="k sq" data-for="grace" data-add="1" aria-label="1년 늘리기">+</button></div></div>
 </div>
-<div id="result" class="mt-5 overflow-x-auto"></div>
-<p class="mt-3 text-xs text-slate-500">월 단위 이자 계산 기준의 참고용 결과입니다. 실제 상환액은 금융회사의 일수 계산, 금리 변동, 중도상환수수료 등에 따라 달라질 수 있습니다.</p>
+<div class="panel det">
+<h2 class="h">세 가지 방식 비교</h2>
+<p class="key"><span style="--c:#2563eb">빌린 돈</span><span style="--c:#f59e0b">이자</span></p>
+<div id="cmp"></div>
+<details style="margin-top:14px"><summary id="yrT">해마다 갚는 돈 보기</summary><div class="yr" id="yr"></div></details>
+<p class="note">월 단위 이자 계산 기준의 참고용 결과입니다. 실제 상환액은 금융회사의 일수 계산, 금리 변동, 중도상환수수료 등에 따라 달라질 수 있습니다.</p>
+</div>
 </section>
 <section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
 <h2 class="font-bold text-slate-900">상환 방식, 어떻게 다른가요?</h2>
@@ -90,27 +95,45 @@
 <p class="pt-2 text-xs text-slate-500">관련 도구: <a class="text-blue-600" href="/fin">예·적금 금리 비교</a> · <a class="text-blue-600" href="/salary">연봉 실수령액 계산기</a> · <a class="text-blue-600" href="/">생활도구 홈</a></p>
 </section>
 </main>
+<script src="/calc3d.js?v=1"></script>
 <script>
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
-function calc(){
-  var P=+document.getElementById('amount').value||0;
-  var r=(+document.getElementById('rate').value||0)/100/12;
-  var n=Math.round((+document.getElementById('years').value||0)*12);
-  var g=Math.min(Math.round((+document.getElementById('grace').value||0)*12),Math.max(n-1,0));
-  var m=n-g, rows=[];
-  if(P<=0||n<=0){document.getElementById('result').innerHTML='';return;}
+function loan(P,rate,years,grace){
+  var r=rate/100/12,n=Math.round(years*12),g=Math.min(Math.round(grace*12),Math.max(n-1,0)),m=n-g;
+  if(P<=0||n<=0)return null;
   var pay=r>0?P*r/(1-Math.pow(1+r,-m)):P/m;
-  rows.push(['원리금균등',won(pay),won(P*r*g+pay*m-P),won(P*r*g+pay*m)]);
-  var first=P/m+P*r,last=P/m+(P/m)*r,totInt=P*r*g;
-  for(var i=0;i<m;i++)totInt+=(P-P/m*i)*r;
-  rows.push(['원금균등',won(first)+' → '+won(last),won(totInt),won(P+totInt)]);
-  rows.push(['만기일시',won(P*r)+' (만기 원금 별도)',won(P*r*n),won(P+P*r*n)]);
-  document.getElementById('result').innerHTML='<table class="w-full text-sm"><thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">상환 방식</th><th class="py-2 px-3">월 상환액</th><th class="py-2 px-3">총 이자</th><th class="py-2 px-3">총 상환액</th></tr></thead><tbody>'
-    +rows.map(function(x){return '<tr class="border-b border-slate-100"><td class="py-2 px-3 font-semibold">'+x[0]+'</td><td class="py-2 px-3">'+x[1]+'</td><td class="py-2 px-3">'+x[2]+'</td><td class="py-2 px-3">'+x[3]+'</td></tr>';}).join('')
-    +'</tbody></table>';
+  var eqInt=P*r*g;
+  for(var i=0;i<m;i++)eqInt+=(P-P/m*i)*r;
+  return {P:P,r:r,n:n,g:g,m:m,pay:pay,ways:[
+    {name:'원리금균등',first:pay,int:P*r*g+pay*m-P},
+    {name:'원금균등',first:P/m+P*r,last:P/m+(P/m)*r,int:eqInt},
+    {name:'만기일시',first:P*r,int:P*r*n}]};
 }
-['amount','rate','years','grace'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
-calc();
+function yearly(L,w){
+  var bal=L.P,out=[],pr=0,it=0;
+  for(var i=1;i<=L.n;i++){
+    var x=bal*L.r,p=w===2?(i===L.n?bal:0):i<=L.g?0:w===0?L.pay-x:L.P/L.m;
+    bal-=p;pr+=p;it+=x;
+    if(i%12===0||i===L.n){out.push([Math.ceil(i/12),pr,it,Math.max(bal,0)]);pr=it=0;}
+  }
+  return out;
+}
+function run(){
+  var $=C3.$,L=loan(C3.num('amount'),C3.num('rate'),C3.num('years'),C3.num('grace')),w=+C3.pick('way');
+  if(!L){$('q').textContent='계산할 준비가 됐어요';$('big').textContent='0원';$('sub').textContent='빌릴 금액과 기간을 넣어 주세요.';$('cmp').innerHTML=$('yr').innerHTML='';return;}
+  var a=L.ways[w],min=Math.min.apply(null,L.ways.map(function(x){return x.int;})),max=Math.max.apply(null,L.ways.map(function(x){return x.int;}))+L.P;
+  $('q').textContent=w===1?(L.g?'거치가 끝난 첫 달에 갚는 돈':'첫 달에 갚는 돈'):w===2?'매달 내는 이자':(L.g?'거치가 끝난 뒤 매달 갚는 돈':'매달 갚는 돈');
+  $('big').innerHTML=won(a.first).replace('원','<small>원</small>');
+  $('sub').textContent='총 이자 '+won(a.int)+(w===1?' · 마지막 달 '+won(a.last):w===2?' · 만기에 '+C3.han(L.P)+' 갚기':L.g?' · 거치 중 매달 '+won(L.P*L.r):'');
+  $('cmp').innerHTML=L.ways.map(function(x,i){
+    return '<div class="cmp'+(i===w?' on':'')+'"><div class="n">'+x.name+(x.int===min&&max>min+L.P?'<span class="tag">이자 가장 적음</span>':'')
+      +'<b>'+(i===1?'첫 달 ':'월 ')+won(x.first)+'</b></div>'+C3.bar([[L.P,'#2563eb'],[x.int,'#f59e0b']],max)
+      +'<div class="v"><span>총 이자 <strong>'+won(x.int)+'</strong></span><span>모두 갚는 돈 '+won(L.P+x.int)+'</span></div></div>';
+  }).join('');
+  $('yrT').textContent='해마다 갚는 돈 보기 ('+a.name+')';
+  $('yr').innerHTML='<table><thead><tr><th>연차</th><th>원금</th><th>이자</th><th>남은 빚</th></tr></thead><tbody>'+yearly(L,w).map(function(y){return '<tr><td>'+y[0]+'년</td><td>'+won(y[1])+'</td><td>'+won(y[2])+'</td><td>'+won(y[3])+'</td></tr>';}).join('')+'</tbody></table>';
+}
+C3.init(run);
 </script>
 <div style="text-align:center;padding:16px 12px 28px;font-size:13px"><a href="/privacy" style="color:#8aa0b8;text-decoration:none">개인정보처리방침</a> · <a href="/terms" style="color:#8aa0b8;text-decoration:none">이용약관</a></div>
 </body>

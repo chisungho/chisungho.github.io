@@ -1,0 +1,96 @@
+/* 계산기 3종(대출·연봉·부동산) 공통 입체 화면 */
+.c3{--t:#2563eb;--e:#1e3a8a;--l:#e8efff;--s:#14254f;color:#1e293b;font-variant-numeric:tabular-nums}
+.c3.orange{--t:#c2410c;--e:#7c2d12;--l:#fff0e6;--s:#43190a}
+.c3.green{--t:#4d7c0f;--e:#365314;--l:#eff7e0;--s:#22330c}
+.c3[hidden],.c3 [hidden]{display:none!important}
+.c3 .panel{background:#fff;border-radius:22px;padding:22px;box-shadow:inset 0 0 0 1px #dbe3ee,0 7px 0 #cbd5e1,0 20px 30px -14px rgba(15,23,42,.35)}
+/* 표시창 */
+.c3 .scr{background:linear-gradient(180deg,var(--s),var(--e));color:#fff;border-radius:22px;padding:20px 22px;box-shadow:inset 0 5px 12px rgba(0,0,0,.5),0 0 0 6px #fff,0 0 0 7px #dbe3ee,0 13px 0 #cbd5e1,0 26px 30px -14px rgba(15,23,42,.4)}
+.c3 .scr .q{font-size:15px;font-weight:600;opacity:.92}
+.c3 .scr .big{font-size:clamp(32px,5vw,46px);font-weight:800;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.c3 .scr .big small{font-size:.5em;font-weight:700;margin-left:4px}
+.c3 .scr .sub{font-size:14px;opacity:.92;line-height:1.5}
+/* 입력 */
+.c3 .f{margin:0 0 22px;border:0;padding:0;min-width:0}
+.c3 .f:last-child{margin-bottom:0}
+.c3 .f>label,.c3 .f>legend{display:block;font-size:16px;font-weight:700;color:#0f172a;margin-bottom:8px;padding:0}
+.c3 .f .tip{font-weight:500;font-size:13px;color:#64748b;margin-left:6px}
+.c3 .box{display:flex;align-items:center;background:#f1f5f9;border-radius:14px;padding:0 14px;box-shadow:inset 0 3px 6px rgba(15,23,42,.2),inset 0 0 0 1px #cbd5e1;flex:1;min-width:0}
+.c3 .box:focus-within{box-shadow:inset 0 3px 6px rgba(15,23,42,.14),0 0 0 3px var(--t);background:#fff}
+.c3 .box input{flex:1;min-width:0;width:100%;height:54px;background:transparent;border:0;outline:0;text-align:right;font-size:24px;font-weight:800;color:#0f172a}
+.c3 .box span{font-weight:700;color:#475569;margin-left:6px;white-space:nowrap}
+.c3 .han{min-height:22px;margin-top:6px;text-align:right;font-size:14px;font-weight:700;color:var(--t)}
+.c3 .row{display:flex;gap:10px;align-items:center}
+.c3 .keys{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:8px}
+/* 눌리는 버튼 */
+.c3 .k,.c3 .opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;min-height:44px;padding:6px 8px;border-radius:13px;background:linear-gradient(180deg,#fff,#eaeff6);color:#1e293b;font-weight:700;font-size:15px;line-height:1.3;word-break:keep-all;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #cfd8e4,0 5px 0 #b6c2d1;margin-bottom:5px;transition:transform .08s,box-shadow .08s;user-select:none;touch-action:manipulation}
+.c3 .k.sq{width:54px;flex:none;min-height:50px;font-size:26px;color:var(--e);padding:0}
+.c3 .k.del{color:#b91c1c}
+.c3 .k:hover,.c3 .opt span:hover{background:linear-gradient(180deg,#fff,var(--l))}
+.c3 .k:active{transform:translateY(4px);box-shadow:inset 0 0 0 1px #cfd8e4,0 1px 0 #b6c2d1}
+.c3 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:9px}
+.c3 .opts.tri{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c3 .opt{position:relative;display:block}
+.c3 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.c3 .opt span{height:calc(100% - 5px);min-height:52px}
+.c3 .opt small{font-size:12.5px;font-weight:500;color:#526075}
+.c3 .opt input:checked+span{background:linear-gradient(180deg,var(--t),var(--e));color:#fff;transform:translateY(4px);box-shadow:inset 0 3px 6px rgba(0,0,0,.35),0 1px 0 var(--e)}
+.c3 .opt input:checked+span small{color:#fff}
+.c3 .k:focus-visible,.c3 .opt input:focus-visible+span,.c3 summary:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+/* 입체 막대 */
+.c3 .bar{display:flex;height:42px;padding:11px 11px 0 0;margin:4px 0 2px}
+.c3 .bar i{position:relative;display:block;height:31px;min-width:3px;background:var(--c);transition:width .25s}
+.c3 .bar i:before{content:"";position:absolute;left:0;right:0;top:-11px;height:11px;background:var(--c);filter:brightness(1.3);transform:skewX(-45deg);transform-origin:bottom}
+.c3 .bar i:last-child:after{content:"";position:absolute;top:0;bottom:0;right:-11px;width:11px;background:var(--c);filter:brightness(.68);transform:skewY(-45deg);transform-origin:left}
+.c3 .lg{list-style:none;margin:0;padding:0;font-size:15px}
+.c3 .lg li{display:flex;align-items:baseline;gap:9px;padding:9px 0;border-bottom:1px solid #e5eaf1}
+.c3 .lg li:last-child{border-bottom:0}
+.c3 .lg .d{width:13px;height:13px;border-radius:4px;background:var(--c);flex:none;align-self:center;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.c3 .lg b{margin-left:auto;font-weight:800;white-space:nowrap}
+.c3 .lg em{font-style:normal;font-size:13px;color:#64748b}
+.c3 .lg .in{padding-left:22px;font-size:14px;color:#475569}
+.c3 .lg .in b{font-weight:600}
+.c3 .lg .sum{font-size:16px;font-weight:800;color:var(--e);background:var(--l);border-radius:12px;padding:11px 12px;margin-top:6px}
+.c3 h2.h{font-size:17px;font-weight:800;color:#0f172a;margin:0 0 10px}
+.c3 .note{font-size:13px;line-height:1.6;color:#526075;margin-top:14px}
+.c3 .msg{font-size:14px;line-height:1.55;border-radius:12px;padding:10px 12px;margin-top:12px;background:var(--l);color:var(--e);font-weight:600}
+.c3 .msg.warn{background:#fef3c7;color:#7c2d12}
+/* 대출 비교 */
+.c3 .cmp{padding:12px 0;border-bottom:1px solid #e5eaf1}
+.c3 .cmp:last-child{border-bottom:0}
+.c3 .cmp .n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:800;font-size:16px;color:#0f172a}
+.c3 .cmp.on .n{color:var(--t)}
+.c3 .cmp .tag{font-size:12.5px;font-weight:700;color:#14532d;background:#dcfce7;border-radius:7px;padding:2px 8px}
+.c3 .cmp .n b{margin-left:auto;white-space:nowrap}
+.c3 .cmp .v{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font-size:14px;color:#475569}
+.c3 .key{display:flex;gap:16px;font-size:14px;font-weight:600;color:#475569}
+.c3 .key span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.c3 summary{cursor:pointer;font-weight:800;font-size:16px;color:var(--e)}
+.c3 .yr{max-height:340px;padding-right:12px;overflow:auto;margin-top:12px}
+.c3 .yr table{width:100%;border-collapse:collapse;font-size:14px}
+.c3 .yr th,.c3 .yr td{padding:8px 6px;text-align:right;border-bottom:1px solid #e5eaf1;white-space:nowrap}
+.c3 .yr th{position:sticky;top:0;background:var(--l);color:var(--e);font-weight:700}
+.c3 .yr th:first-child,.c3 .yr td:first-child{text-align:left}
+/* 탭 */
+.c3.tabs .opts{grid-template-columns:1fr 1fr;gap:12px}
+.c3.tabs .opt span{min-height:62px;font-size:18px}
+/* 배치: 휴대폰은 표시창이 위에 붙어 있고, PC는 왼쪽 입력·오른쪽 결과 */
+.c3.calc{display:flex;flex-direction:column;gap:26px}
+.c3 .scr{position:sticky;top:10px;z-index:5}
+@media(min-width:900px){
+ .c3.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:28px 24px;align-items:start}
+ .c3 .in-p{grid-column:1;grid-row:1/3}
+ .c3 .scr{grid-column:2;grid-row:1;position:static;margin:7px 7px 0}
+ .c3 .det{grid-column:2;grid-row:2}
+}
+@media(max-width:560px){
+ .c3 .panel{padding:18px 15px}
+ .c3 .scr{padding:12px 16px;margin:0 7px}
+ .c3 .scr .q,.c3 .scr .sub{font-size:13px}
+ .c3 .scr .big{font-size:32px}
+ .c3 .opts.list{grid-template-columns:1fr}
+ .c3 .opts.tri{gap:7px}.c3 .opts.tri span{padding:6px 3px;font-size:14.5px}.c3 .opts.tri small{font-size:12px}
+ .c3 .keys{gap:6px}.c3 .k{font-size:14px;padding:6px 2px}
+ .c3 .yr table{font-size:12.5px}.c3 .yr th,.c3 .yr td{padding:7px 3px}
+}
+@media(prefers-reduced-motion:reduce){.c3 *{transition:none!important}}

@@ -17,86 +17,49 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부동산 취득세·중개보수 계산기","url":"https://csh2020.com/realestate","applicationCategory":"FinanceApplication","operatingSystem":"All","inLanguage":"ko","isAccessibleForFree":true,"description":"주택 매매 취득세(취득세·지방교육세·농어촌특별세)와 부동산 중개보수 상한을 2026년 현행 세율로 계산합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>@import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap');*{font-family:'Pretendard',-apple-system,sans-serif}</style>
+<style>*{font-family:'Pretendard',-apple-system,sans-serif}</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="/calc3d.css?v=1">
 <meta name="google-adsense-account" content="ca-pub-2790239178229519">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2790239178229519" crossorigin="anonymous"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 <header class="bg-white border-b border-slate-200">
-<div class="max-w-4xl mx-auto px-4 py-4 flex items-center gap-3">
-<a href="/" class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white"><i class="fa-solid fa-house"></i></a>
+<div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-3">
+<a href="/" class="w-10 h-10 rounded-xl bg-lime-700 flex items-center justify-center text-white"><i class="fa-solid fa-house"></i></a>
 <div><h1 class="text-lg font-bold text-slate-900">부동산 세금·중개보수 계산기</h1>
 <p class="text-xs text-slate-500">주택 취득세와 복비(중개보수) 상한을 한 번에</p></div>
 </div>
 </header>
-<main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+<main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
 
-<section class="bg-white rounded-2xl border border-slate-200 p-5">
-<div class="flex items-center gap-2 mb-4">
-<span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-bold">1</span>
-<h2 class="text-base font-bold text-slate-900">주택 취득세 계산기</h2>
+<section class="c3 tabs green" aria-label="계산기 고르기"><div class="opts">
+<label class="opt"><input type="radio" name="tab" value="ac" checked><span>취득세<small>집을 살 때 내는 세금</small></span></label>
+<label class="opt"><input type="radio" name="tab" value="br"><span>중개보수(복비)<small>매매 · 전세 · 월세</small></span></label>
+</div></section>
+
+<section class="c3 calc green" id="acTab" aria-label="주택 취득세 계산기">
+<div class="scr" aria-live="polite"><p class="q">집 살 때 낼 세금</p><p class="big" id="acBig"></p><p class="sub" id="acSub"></p></div>
+<div class="panel in-p">
+<div class="f"><label for="acPrice">집값이 얼마인가요?<span class=tip>매매가</span></label><div class="box"><input id="acPrice" data-money inputmode="numeric" autocomplete="off" value="700000000"><span>원</span></div><p class="han" id="acPriceHan"></p><div class="keys"><button type="button" class="k" data-for="acPrice" data-add="100000000">+1억</button><button type="button" class="k" data-for="acPrice" data-add="10000000">+1천만</button><button type="button" class="k" data-for="acPrice" data-add="1000000">+100만</button><button type="button" class="k del" data-for="acPrice" data-set="0">지우기</button></div></div>
+<fieldset class="f"><legend>이 집을 사면 몇 채가 되나요?</legend><div class="opts tri"><label class="opt"><input type="radio" name="acHouse" value="1" checked><span>1주택</span></label><label class="opt"><input type="radio" name="acHouse" value="2"><span>2주택</span></label><label class="opt"><input type="radio" name="acHouse" value="3"><span>3주택 이상</span></label></div></fieldset>
+<fieldset class="f"><legend>조정대상지역인가요?</legend><div class="opts"><label class="opt"><input type="radio" name="acAdj" value="n" checked><span>아니요</span></label><label class="opt"><input type="radio" name="acAdj" value="y"><span>네<small>서울 25개구·경기 15곳 등</small></span></label></div></fieldset>
+<fieldset class="f"><legend>전용면적</legend><div class="opts"><label class="opt"><input type="radio" name="acArea" value="under" checked><span>85㎡ 이하</span></label><label class="opt"><input type="radio" name="acArea" value="over"><span>85㎡ 초과</span></label></div></fieldset>
+<fieldset class="f"><legend>감면받을 게 있나요?</legend><div class="opts"><label class="opt"><input type="radio" name="acRelief" value="none" checked><span>없음</span></label><label class="opt"><input type="radio" name="acRelief" value="first200"><span>생애최초 주택<small>한도 200만 원</small></span></label><label class="opt"><input type="radio" name="acRelief" value="first300"><span>생애최초 소형·인구감소지역<small>한도 300만 원</small></span></label><label class="opt"><input type="radio" name="acRelief" value="birth500"><span>출산·양육 가구<small>한도 500만 원</small></span></label></div></fieldset>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<label class="block"><span class="text-xs font-semibold text-slate-500">매매가 (취득가액, 원)</span>
-<input id="acPrice" type="number" value="700000000" step="1000000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">이 집을 사면 몇 주택인가요</span>
-<select id="acHouse" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="1" selected>1주택 (무주택자가 첫 집 / 세대 1주택)</option>
-<option value="2">2주택</option>
-<option value="3">3주택 이상</option>
-</select></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">조정대상지역 여부</span>
-<select id="acAdj" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="n" selected>조정대상지역 아님</option>
-<option value="y">조정대상지역 (서울 25개구·경기 15곳 등)</option>
-</select></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">전용면적 (국민주택규모 기준)</span>
-<select id="acArea" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="under" selected>전용 85㎡ 이하</option>
-<option value="over">전용 85㎡ 초과</option>
-</select></label>
-<label class="block sm:col-span-2"><span class="text-xs font-semibold text-slate-500">감면 적용 (해당될 때만)</span>
-<select id="acRelief" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="none" selected>적용 안 함</option>
-<option value="first200">생애최초 주택 구입 감면 - 그 밖의 주택 (한도 200만원)</option>
-<option value="first300">생애최초 주택 구입 감면 - 소형주택·인구감소지역 (한도 300만원)</option>
-<option value="birth500">출산·양육 가구 감면 (한도 500만원)</option>
-</select></label>
-</div>
-<div id="acResult" class="mt-5 overflow-x-auto"></div>
-<p class="mt-3 text-xs text-slate-500 leading-5">취득세는 잔금일(유상거래는 취득일)부터 60일 안에 신고·납부하며, 그 전에 소유권 이전 등기를 신청하면 등기 접수일까지 내야 합니다. 아래 결과는 2026년 현행 지방세법·지방세특례제한법을 기준(기준일 2026-12-15)으로 한 참고용 금액이며, 실제 고지액은 위택스(wetax.go.kr)나 관할 시·군·구 세무과에서 확인하세요.</p>
+<div class="panel det"><h2 class="h">세금 내역</h2><div id="acResult"></div><p class="note">취득세는 잔금일(유상거래는 취득일)부터 60일 안에 신고·납부하며, 그 전에 소유권 이전 등기를 신청하면 등기 접수일까지 내야 합니다. 이 결과는 2026년 현행 지방세법·지방세특례제한법을 기준(기준일 2026-12-15)으로 한 참고용 금액이며, 실제 고지액은 위택스(wetax.go.kr)나 관할 시·군·구 세무과에서 확인하세요.</p></div>
 </section>
 
-<section class="bg-white rounded-2xl border border-slate-200 p-5">
-<div class="flex items-center gap-2 mb-4">
-<span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">2</span>
-<h2 class="text-base font-bold text-slate-900">부동산 중개보수(복비) 계산기</h2>
+<section class="c3 calc green" id="brTab" aria-label="부동산 중개보수 계산기" hidden>
+<div class="scr" aria-live="polite"><p class="q" id="brQ"></p><p class="big" id="brBig"></p><p class="sub" id="brSub"></p></div>
+<div class="panel in-p">
+<fieldset class="f"><legend>어떤 거래인가요?</legend><div class="opts"><label class="opt"><input type="radio" name="brType" value="sale" checked><span>매매·교환</span></label><label class="opt"><input type="radio" name="brType" value="rent"><span>전세·월세</span></label></div></fieldset>
+<div class="f"><label for="brPrice"><span id="brPriceLabel">매매가</span></label><div class="box"><input id="brPrice" data-money inputmode="numeric" autocomplete="off" value="700000000"><span>원</span></div><p class="han" id="brPriceHan"></p><div class="keys"><button type="button" class="k" data-for="brPrice" data-add="100000000">+1억</button><button type="button" class="k" data-for="brPrice" data-add="10000000">+1천만</button><button type="button" class="k" data-for="brPrice" data-add="1000000">+100만</button><button type="button" class="k del" data-for="brPrice" data-set="0">지우기</button></div></div>
+<div id="brMonthlyWrap" class="f" hidden><div class="f"><label for="brMonthly">월세<span class=tip>관리비 제외, 전세면 0원</span></label><div class="box"><input id="brMonthly" data-money inputmode="numeric" autocomplete="off" value="0"><span>원</span></div><p class="han" id="brMonthlyHan"></p><div class="keys"><button type="button" class="k" data-for="brMonthly" data-add="1000000">+100만</button><button type="button" class="k" data-for="brMonthly" data-add="100000">+10만</button><button type="button" class="k" data-for="brMonthly" data-add="10000">+1만</button><button type="button" class="k del" data-for="brMonthly" data-set="0">지우기</button></div></div></div>
+<fieldset class="f"><legend>어떤 부동산인가요?</legend><div class="opts list"><label class="opt"><input type="radio" name="brKind" value="house" checked><span>주택<small>아파트·빌라·단독 등</small></span></label><label class="opt"><input type="radio" name="brKind" value="offi"><span>주거용 오피스텔<small>85㎡ 이하, 부엌·화장실·목욕시설</small></span></label><label class="opt"><input type="radio" name="brKind" value="other"><span>그 밖<small>상가·사무실·토지·다른 오피스텔</small></span></label></div></fieldset>
+<fieldset class="f"><legend>중개사무소 부가세</legend><div class="opts tri"><label class="opt"><input type="radio" name="brVat" value="0.1" checked><span>일반과세 10%</span></label><label class="opt"><input type="radio" name="brVat" value="0.04"><span>간이과세 4%</span></label><label class="opt"><input type="radio" name="brVat" value="0"><span>없음·모름</span></label></div></fieldset>
 </div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<label class="block"><span class="text-xs font-semibold text-slate-500">거래 유형</span>
-<select id="brType" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="sale" selected>매매·교환</option>
-<option value="rent">전세·월세 (임대차)</option>
-</select></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500">중개대상물 종류</span>
-<select id="brKind" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="house" selected>주택 (아파트·빌라·단독 등)</option>
-<option value="offi">주거용 오피스텔 (전용 85㎡ 이하·부엌·화장실·목욕시설)</option>
-<option value="other">그 밖의 오피스텔·상가·사무실·토지</option>
-</select></label>
-<label class="block"><span class="text-xs font-semibold text-slate-500" id="brPriceLabel">매매가 (원)</span>
-<input id="brPrice" type="number" value="700000000" step="1000000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block" id="brMonthlyWrap" hidden><span class="text-xs font-semibold text-slate-500">월 차임 (원, 관리비 제외)</span>
-<input id="brMonthly" type="number" value="0" step="10000" min="0" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2"></label>
-<label class="block sm:col-span-2"><span class="text-xs font-semibold text-slate-500">중개사무소 부가가치세 과세 유형</span>
-<select id="brVat" class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2">
-<option value="0.1" selected>일반과세자 (부가세 10% 별도)</option>
-<option value="0.04">간이과세자 (실효 4% - 부동산 관련 서비스업 부가가치율 40%)</option>
-<option value="0">부가세 없음·모름 (상한만 확인)</option>
-</select></label>
-</div>
-<div id="brResult" class="mt-5 overflow-x-auto"></div>
-<p class="mt-3 text-xs text-slate-500 leading-5">중개보수는 법이 정한 상한(한도) 안에서 의뢰인과 개업공인중개사가 협의해 정하는 금액입니다. 매도인·매수인, 임대인·임차인이 각각 부담하므로 위 금액은 한쪽이 낼 수 있는 최대치입니다. 상한요율은 시·도 조례로 정해지며(서울은 시행규칙 별표와 같음), 중개사무소 소재지 조례가 기준입니다.</p>
+<div class="panel det"><h2 class="h">복비 내역</h2><div id="brResult"></div><p class="note">중개보수는 법이 정한 상한(한도) 안에서 의뢰인과 개업공인중개사가 협의해 정하는 금액입니다. 매도인·매수인, 임대인·임차인이 각각 부담하므로 위 금액은 한쪽이 낼 수 있는 최대치입니다. 상한요율은 시·도 조례로 정해지며(서울은 시행규칙 별표와 같음), 중개사무소 소재지 조례가 기준입니다.</p></div>
 </section>
 
 <section class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3 text-sm leading-6">
@@ -197,9 +160,12 @@
 <p class="pt-2 text-xs text-slate-500">관련 도구: <a class="text-blue-600" href="/loan">대출이자 계산기</a> · <a class="text-blue-600" href="/salary">연봉 실수령액 계산기</a> · <a class="text-blue-600" href="/fin">예·적금 금리 비교</a> · <a class="text-blue-600" href="/">생활도구 홈</a></p>
 </section>
 </main>
+<script src="/calc3d.js?v=1"></script>
 <script>
 function won(n){return Math.floor(n).toLocaleString('ko-KR')+'원';}
 function pctTxt(r){var v=r*100;return (Math.round(v*10000)/10000).toString()+'%';}
+function big(el,n){el.innerHTML=won(n).replace('원','<small>원</small>');}
+function li(c,t,e,v,k){return '<li class="'+(k||'')+'">'+(c?'<span class="d" style="--c:'+c+'"></span>':'')+'<span>'+t+(e?' <em>'+e+'</em>':'')+'</span><b>'+v+'</b></li>';}
 
 /* ---------- 1) 주택 취득세 ---------- */
 function baseRate(p){
@@ -211,13 +177,8 @@ function baseRate(p){
   return 0.03;
 }
 function calcAcq(){
-  var p=+document.getElementById('acPrice').value||0;
-  var h=document.getElementById('acHouse').value;
-  var adj=document.getElementById('acAdj').value==='y';
-  var big=document.getElementById('acArea').value==='over';
-  var relief=document.getElementById('acRelief').value;
-  var box=document.getElementById('acResult');
-  if(!(p>0)){box.innerHTML='<p class="text-sm text-slate-500">매매가를 입력하면 세금이 계산됩니다.</p>';return;}
+  var $=C3.$,p=C3.num('acPrice'),h=C3.pick('acHouse'),adj=C3.pick('acAdj')==='y',over=C3.pick('acArea')==='over',relief=C3.pick('acRelief'),box=$('acResult');
+  if(!(p>0)){big($('acBig'),0);$('acSub').textContent='집값을 넣어 주세요.';box.innerHTML='';return;}
 
   var rate,heavy=false,label;
   if(h==='1'){rate=baseRate(p);label='1주택 일반세율';}
@@ -232,36 +193,26 @@ function calcAcq(){
   var tax=Math.floor(p*rate);
   var edu=Math.floor(heavy?p*0.004:tax*0.1);
   var farm=0;
-  if(big) farm=Math.floor(p*(heavy?(rate>=0.12?0.01:0.006):0.002));
+  if(over) farm=Math.floor(p*(heavy?(rate>=0.12?0.01:0.006):0.002));
 
-  var cut=0,limitTxt='',reliefNote='';
+  var note='';
   if(relief!=='none'){
     if(h==='1'&&p<=1200000000){
-      var limit=(relief==='first200')?2000000:(relief==='first300')?3000000:5000000;
-      cut=Math.min(limit,tax);
+      var limit=(relief==='first200')?2000000:(relief==='first300')?3000000:5000000,cut=Math.min(limit,tax);
       tax-=cut;
-      if(big) farm+=Math.floor(cut*0.2);
-      limitTxt=won(limit);
-      reliefNote='<p class="mt-2 text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">감면 한도 '+limitTxt+' 중 '+won(cut)+'을 공제했습니다. 지방교육세는 감면 전 취득세 기준으로 계산하고, 85㎡ 초과 주택은 감면세액의 20%가 농어촌특별세로 더해집니다.</p>';
-    }else{
-      reliefNote='<p class="mt-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">감면은 1주택이면서 취득가액 12억원 이하일 때만 적용됩니다. 입력한 조건에서는 감면을 적용하지 않았습니다.</p>';
-    }
+      if(over) farm+=Math.floor(cut*0.2);
+      note='<p class="msg">감면 한도 '+won(limit)+' 중 '+won(cut)+'을 뺐습니다. 지방교육세는 감면 전 취득세 기준으로 계산하고, 85㎡ 초과 주택은 감면세액의 20%가 농어촌특별세로 더해집니다.</p>';
+    }else note='<p class="msg warn">감면은 1주택이면서 취득가액 12억원 이하일 때만 적용됩니다. 입력한 조건에서는 감면을 적용하지 않았습니다.</p>';
   }
-
   var total=tax+edu+farm;
-  var rows=[
-    ['취득세',pctTxt(rate),won(tax)],
-    ['지방교육세',heavy?'0.4% (중과 고정)':pctTxt(rate*0.1),won(edu)],
-    ['농어촌특별세',big?(heavy?(rate>=0.12?'1.0%':'0.6%'):'0.2%'):'비과세(85㎡ 이하)',won(farm)]
-  ];
-  box.innerHTML='<div class="rounded-xl bg-slate-50 border border-slate-200 p-4">'
-    +'<p class="text-xs font-semibold text-slate-500">적용 세율 · '+label+' · '+pctTxt(rate)+'</p>'
-    +'<p class="text-2xl font-extrabold text-slate-900 mt-1">합계 '+won(total)+'</p>'
-    +'<p class="text-xs text-slate-500 mt-1">취득가액의 '+(total/p*100).toFixed(2)+'% · 매매가 '+won(p)+' 기준</p></div>'
-    +'<table class="w-full text-sm mt-3"><thead><tr class="bg-slate-100 text-left"><th class="py-2 px-3">항목</th><th class="py-2 px-3">세율</th><th class="py-2 px-3 text-right">금액</th></tr></thead><tbody>'
-    +rows.map(function(x){return '<tr class="border-b border-slate-100"><td class="py-2 px-3 font-semibold">'+x[0]+'</td><td class="py-2 px-3 text-slate-600">'+x[1]+'</td><td class="py-2 px-3 text-right">'+x[2]+'</td></tr>';}).join('')
-    +'<tr class="bg-blue-50"><td class="py-2 px-3 font-bold">합계</td><td class="py-2 px-3"></td><td class="py-2 px-3 text-right font-bold">'+won(total)+'</td></tr>'
-    +'</tbody></table>'+reliefNote;
+  big($('acBig'),total);
+  $('acSub').textContent=label+(label.indexOf('%')<0?' '+pctTxt(rate):'')+' · 집값의 '+(total/p*100).toFixed(2)+'%';
+  box.innerHTML=C3.bar([[tax,'#4d7c0f'],[edu,'#0369a1'],[farm,'#f59e0b']])+'<ul class="lg">'
+    +li('#4d7c0f','취득세',pctTxt(rate),won(tax))
+    +li('#0369a1','지방교육세',heavy?'0.4% (중과 고정)':pctTxt(rate*0.1),won(edu))
+    +li('#f59e0b','농어촌특별세',over?(heavy?(rate>=0.12?'1.0%':'0.6%'):'0.2%'):'85㎡ 이하 비과세',won(farm))
+    +li('','합계','',won(total),'sum')
+    +li('','집값과 세금을 더하면','',won(p+total))+'</ul>'+note;
 }
 
 /* ---------- 2) 부동산 중개보수 ---------- */
@@ -272,77 +223,52 @@ function pick(table,amt){
   return table[table.length-1];
 }
 function calcBr(){
-  var type=document.getElementById('brType').value;
-  var kind=document.getElementById('brKind').value;
-  var price=+document.getElementById('brPrice').value||0;
-  var monthly=+document.getElementById('brMonthly').value||0;
-  var vat=+document.getElementById('brVat').value;
-  var box=document.getElementById('brResult');
-  var amt,amtNote='';
-
+  var $=C3.$,type=C3.pick('brType'),kind=C3.pick('brKind'),price=C3.num('brPrice'),monthly=type==='rent'?C3.num('brMonthly'):0,vat=+C3.pick('brVat'),box=$('brResult');
+  $('brQ').textContent=kind==='other'?'내가 낼 복비, 많아도 (협의 상한)':'내가 낼 복비, 많아도';
+  var amt=price,amtNote='';
   if(type==='rent'){
     var by100=price+monthly*100;
     if(by100<50000000){ amt=price+monthly*70; amtNote='보증금 + 월세×100 = '+won(by100)+'으로 5천만원 미만이라 보증금 + 월세×70으로 다시 계산했습니다.'; }
     else{ amt=by100; amtNote='보증금 + 월세×100(환산보증금)으로 계산했습니다.'; }
-  }else{ amt=price; amtNote='매매가를 거래금액으로 계산했습니다.'; }
-
-  if(!(amt>0)){box.innerHTML='<p class="text-sm text-slate-500">매매가 또는 보증금을 입력하면 중개보수가 계산됩니다.</p>';return;}
+  }
+  if(!(amt>0)){big($('brBig'),0);$('brSub').textContent=(type==='rent'?'보증금이나 월세를':'매매가를')+' 넣어 주세요.';box.innerHTML='';return;}
 
   var rate,cap=0,rateNote;
   if(kind==='house'){
     var row=pick(type==='rent'?RENT_HOUSE:SALE_HOUSE,amt);
     rate=row[1];cap=row[2];
-    rateNote=(type==='rent'?'주택 임대차 ':'주택 매매 ') + pctTxt(rate) + (cap?', 한도 '+won(cap):', 한도 없음');
-  }else if(kind==='offi'){
-    rate=(type==='rent')?0.004:0.005;
-    rateNote='주거용 오피스텔(전용 85㎡ 이하) '+(type==='rent'?'임대차 0.4%':'매매 0.5%')+', 한도 없음(별표 2 상한요율)';
-  }else{
-    rate=0.009;
-    rateNote='주택 외 중개대상물 0.9% 이내 협의(법정 상한)';
-  }
+    rateNote=(type==='rent'?'주택 임대차 ':'주택 매매 ')+pctTxt(rate)+(cap?', 한도 '+won(cap):'');
+  }else if(kind==='offi'){ rate=(type==='rent')?0.004:0.005; rateNote='주거용 오피스텔 '+pctTxt(rate); }
+  else{ rate=0.009; rateNote='주택 외 0.9% 이내 협의'; }
 
-  var fee=amt*rate;
-  var capped=(cap>0&&fee>cap);
+  var fee=amt*rate,capped=(cap>0&&fee>cap);
   if(capped) fee=cap;
-  var vatAmt=Math.floor(fee*vat);
-  var total=fee+vatAmt;
-
-  var vatLabel=(vat===0.1)?'부가세 10% (일반과세자)':(vat===0.04)?'부가세 4% (간이과세자)':'부가세 없음';
-  var rows=[
-    ['거래금액'+(type==='rent'?' (환산보증금)':''),won(amt)],
-    ['적용 상한요율',rateNote],
-    ['중개보수 상한 (한쪽 부담)',won(fee)+(capped?' (한도 적용)':'')],
-    [vatLabel,vatAmt?won(vatAmt):'-'],
-    ['부가세 포함 합계',won(total)]
-  ];
-  box.innerHTML='<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">'
-    +'<p class="text-xs font-semibold text-emerald-700">'+ (kind==='other'?'협의 상한 금액':'법정 상한 금액') +' · 한쪽(매도인 또는 매수인·임대인 또는 임차인) 부담</p>'
-    +'<p class="text-2xl font-extrabold text-slate-900 mt-1">'+won(total)+'</p>'
-    +'<p class="text-xs text-slate-600 mt-1">중개보수 '+won(fee)+(vatAmt?(' + 부가세 '+won(vatAmt)):'')+' · 계약 양쪽을 합치면 '+won(total*2)+'</p></div>'
-    +'<table class="w-full text-sm mt-3"><tbody>'
-    +rows.map(function(x){return '<tr class="border-b border-slate-100"><td class="py-2 px-3 font-semibold text-slate-700 w-1/2">'+x[0]+'</td><td class="py-2 px-3 text-right">'+x[1]+'</td></tr>';}).join('')
-    +'</tbody></table>'
-    +'<p class="mt-2 text-xs text-slate-500">'+amtNote+'</p>';
+  var vatAmt=Math.floor(fee*vat),total=fee+vatAmt;
+  big($('brBig'),total);
+  $('brSub').textContent='상한요율 '+pctTxt(rate)+(vatAmt?' · 부가세 포함':' · 부가세 별도')+' · 협의 가능';
+  box.innerHTML=C3.bar([[fee,'#4d7c0f'],[vatAmt,'#f59e0b']])+'<ul class="lg">'
+    +li('',type==='rent'?'거래금액':'매매가',type==='rent'?'환산보증금':'',won(amt))
+    +li('#4d7c0f','중개보수 상한',rateNote+(capped?' 적용':''),won(fee))
+    +li('#f59e0b','부가세',vat?pctTxt(vat):'',vatAmt?won(vatAmt):'-')
+    +li('','한쪽이 내는 최대 금액','',won(total),'sum')
+    +li('','양쪽을 합치면','',won(total*2))+'</ul>'+(amtNote?'<p class="msg">'+amtNote+'</p>':'');
 }
 
 /* ---------- 입력 연결 ---------- */
-['acPrice','acHouse','acAdj','acArea','acRelief'].forEach(function(id){
-  var el=document.getElementById(id);
-  el.addEventListener('input',calcAcq);el.addEventListener('change',calcAcq);
-});
-['brType','brKind','brPrice','brMonthly','brVat'].forEach(function(id){
-  var el=document.getElementById(id);
-  el.addEventListener('input',calcBr);el.addEventListener('change',calcBr);
-});
-function syncBrForm(){
-  var rent=document.getElementById('brType').value==='rent';
-  document.getElementById('brMonthlyWrap').hidden=!rent;
-  document.getElementById('brPriceLabel').textContent=rent?'보증금 (원)':'매매가 (원)';
-  calcBr();
+var keep={sale:0,rent:300000000},nowType='sale';
+function run(id){
+  var $=C3.$;
+  if(id==='tab'){var ac=C3.pick('tab')==='ac';$('acTab').hidden=!ac;$('brTab').hidden=ac;return;}
+  var type=C3.pick('brType');
+  if(type!==nowType){ // 매매가와 보증금은 따로 기억한다
+    keep[nowType]=C3.num('brPrice');nowType=type;C3.set('brPrice',keep[type]);
+    $('brMonthlyWrap').hidden=type!=='rent';$('brPriceLabel').textContent=type==='rent'?'보증금':'매매가';
+  }
+  if(id==='acPrice'){if(type==='sale')C3.set('brPrice',C3.num('acPrice'));else keep.sale=C3.num('acPrice');} // 집값을 두 번 넣지 않게
+  calcAcq();calcBr();
 }
-document.getElementById('brType').addEventListener('change',syncBrForm);
-syncBrForm();
-calcAcq();
+C3.init(run);
+if(C3.pick('tab')==='br')run('tab');
 </script>
 <div style="text-align:center;padding:16px 12px 28px;font-size:13px"><a href="/privacy" style="color:#8aa0b8;text-decoration:none">개인정보처리방침</a> · <a href="/terms" style="color:#8aa0b8;text-decoration:none">이용약관</a></div>
 <script src="/track.js" data-k="realestate" defer></script>
