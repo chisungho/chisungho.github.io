@@ -69,16 +69,21 @@ async function walk(b) {
   if (pts.some((p) => p.length !== 2 || !p.every(Number.isFinite))) return { status: 'COORD' };
   if (pts.length === 2 && dist(pts[0], pts[1]) < 5) return { status: 'SAME_POINT' };
   if (pts.length === 2 && dist(pts[0], pts[1]) > 30000) return { status: 'TOO_FAR_AWAY' };
-  const body = {
-    locations: pts.map((p, i) => ({ lon: p[0], lat: p[1], type: i && i < pts.length - 1 ? 'break_through' : 'break' })),
+  const ask = (list, type) => ({
+    locations: list.map((p, i) => ({ lon: p[0], lat: p[1], type: i && i < list.length - 1 ? type : 'break' })),
     costing: 'pedestrian', costing_options: { pedestrian: COST[b.mode] || COST.BROAD_FIRST }, language: 'ko-KR', units: 'kilometers',
-  };
+  });
+  // 경유지가 물 위나 막다른 곳이면 실패할 수 있다. 조건을 풀어 다시, 그래도 안 되면 반대쪽으로 도는 코스(새 길 찾기 중이면 바로 돌아오는 길)로 찾는다.
+  const o = pts[0], end = pts[pts.length - 1], tries = [ask(pts, 'break_through')];
+  if (pts.length > 2) tries.push(ask(pts, 'break'), ask(dist(o, end) < 5 ? pts.map((p, i) => (i && i < pts.length - 1 ? [2 * o[0] - p[0], 2 * o[1] - p[1]] : p)) : [o, end], 'break'));
   let r;
-  try {
-    r = await viaRoute(() => getJson(VALHALLA, { method: 'POST', body: JSON.stringify(body) }));
-  } catch (e) {
-    if (e.status === 400 || e.status === 404) return { status: e.body?.error_code === 154 ? 'TOO_FAR_AWAY' : 'NOT_FOUND' };
-    throw e;
+  for (const [n, body] of tries.entries()) {
+    try { r = await viaRoute(() => getJson(VALHALLA, { method: 'POST', body: JSON.stringify(body) })); break; } catch (e) {
+      const no = e.status === 400 || e.status === 404;
+      if (n < tries.length - 1 && (no || e.status === 500)) continue;
+      if (no) return { status: e.body?.error_code === 154 ? 'TOO_FAR_AWAY' : 'NOT_FOUND' };
+      throw e;
+    }
   }
   const legs = r.trip.legs, steps = [];
   legs.forEach((l, leg) => {
