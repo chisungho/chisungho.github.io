@@ -353,6 +353,10 @@ footer .sub{margin-top:8px;color:#6ee7b7aa;font-size:12.5px}
   <button class="twbar pg mb" id="pgCalc" type="button" data-src="/calculator" data-title="공학용 계산기" aria-label="공학용 계산기 열기"><div class="wrap">
     <span class="ico">√</span><span class="nm">공학용 계산기</span><span class="desc">공식 96개 · 그래프 · 단위 변환</span>
     <span class="go">전체 화면 ⤢</span>
+  </div></button>
+  <button class="twbar pg mb" id="pgDobo" type="button" data-src="/dobojido/" data-title="도보지도" aria-label="도보지도 열기"><div class="wrap">
+    <span class="ico">⚑</span><span class="nm">도보지도</span><span class="desc">30분 산책 코스 · 길찾기 · 주변 상권</span>
+    <span class="go">전체 화면 ⤢</span>
   </div></button></div>
   <div class="cta">
     <a class="btn p" id="blogBtn" href="https://blog.naver.com/csh2020" target="_blank" aria-haspopup="true" aria-expanded="false" aria-controls="blogPick">블로그 바로가기 →</a>
@@ -466,14 +470,14 @@ footer .sub{margin-top:8px;color:#6ee7b7aa;font-size:12.5px}
 
 <div class="twov" id="pgOv" role="dialog" aria-label="프로그램">
   <div class="tb"><span id="pgTitle"></span><button type="button" id="pgClose">닫기 ✕</button></div>
-  <iframe id="pgFrame" title="프로그램"></iframe>
+  <iframe id="pgFrame" title="프로그램" allow="geolocation; autoplay; fullscreen; screen-wake-lock"></iframe>
 </div>
 <script>
 (function(){
   var ov=document.getElementById('pgOv'),fr=document.getElementById('pgFrame'),tt=document.getElementById('pgTitle');
   function open(b){var s=b.getAttribute('data-src');if(fr.getAttribute('src')!==s)fr.setAttribute('src',s);tt.textContent=b.getAttribute('data-title');ov.classList.add('on');document.body.classList.add('twlock');}
-  function close(){ov.classList.remove('on');document.body.classList.remove('twlock');}
-  ['pgFin','pgSaju','pgDream','pgLotto','pgMbti','pgCalc'].forEach(function(id){var b=document.getElementById(id);b.addEventListener('click',function(){open(b);});});
+  function close(){ov.classList.remove('on');document.body.classList.remove('twlock');if(fr.getAttribute('src')==='/dobojido/')fr.setAttribute('src','about:blank');}
+  ['pgFin','pgSaju','pgDream','pgLotto','pgMbti','pgCalc','pgDobo'].forEach(function(id){var b=document.getElementById(id);b.addEventListener('click',function(){open(b);});});
   var ln=document.getElementById('ltNav');if(ln)ln.addEventListener('click',function(e){e.preventDefault();open(document.getElementById('pgLotto'));});
   document.getElementById('pgClose').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
