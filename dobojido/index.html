@@ -25,7 +25,8 @@
 <script src="/dobojido/region.js"></script>
 </head>
 <body>
-<div class="webbar"><a href="/" target="_top">← csh2020.com</a><span>도보지도(해외포함)</span><a class="world" href="/dobojido/world/">🌏 해외판</a><a class="toss" target="_top" href="intoss://dobojido">토스 앱에서 열기</a></div>
+<style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
+<div class="webbar"><a href="/" target="_top">← <i class="lg">csh2020.com</i><i class="sm">홈</i></a><span>도보지도(해외포함)</span><a class="world" href="/dobojido/world/">🌏 해외판</a><a class="toss" target="_top" href="intoss://dobojido">토스 앱<i class="lg">에서 열기</i></a></div>
 <main>
 <section class="map" aria-label="지도"><div id="map"></div><button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p></section>
 <div class="side">
