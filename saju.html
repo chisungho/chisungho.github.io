@@ -751,6 +751,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="hgNote"></p>
     </div>
     <div class="card">
+      <h2>묘고 풀이 <span class="sub">墓庫 · 네 개의 창고 글자</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">진(辰)·술(戌)·축(丑)·미(未)는 계절의 끝에서 앞 기운을 거두어 담는 창고라고 봅니다. 진은 수, 술은 화, 축은 금, 미는 목을 담습니다. 담긴 것이 나에게 무엇인지에 따라 재고(財庫)·관고(官庫)처럼 부릅니다.</p>
+      <div id="mgBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="mgNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1604,6 +1610,27 @@ function render(r){
    if(!hit.some(o=>o.z===LOK||GWI.includes(o.z)))out.push(box(`내 일간 ${GK[dg]}(${GAN[dg]})의 건록은 <b>${zn(LOK)}</b>, 천을귀인은 <b>${GWI.map(zn).join('·')}</b>입니다. 이 글자가 두 지지 사이에 숨어 있으면 공록·공귀라고 부르는데, 이 원국에는 없습니다.`));
    $('hgBox').innerHTML=out.join('');
    $('hgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'옛 책에서는 일주와 시주의 천간까지 같을 때만 공록·공귀로 인정하기도 합니다. 여기서는 이웃한 지지만 넓게 봤고, 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 묘고 (진술축미에 담긴 기운)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const SEAT={y:'연지',m:'월지',d:'일지',h:'시지'}, ks=['y','m','d','h'].filter(k=>P[k]&&(k!=='h'||r.known));
+   const zn=z=>`${ZK[z]}(${ZHI[z]})`, STORE={4:4,10:1,1:3,7:0}, me=GEL[dg];
+   const KIND=[
+     ['비겁고','형제·동료와 내 고집','혼자 쌓아 둔 힘이 있어 뒷심이 좋은 대신 속마음을 잘 드러내지 않는다고 봅니다.'],
+     ['식상고','말과 재주, 표현력','재주를 품고도 아끼는 편이라 늦게 빛을 본다고 풀기도 합니다. 글이나 작품처럼 남는 것으로 꺼내면 좋습니다.'],
+     ['재고','돈과 살림','버는 것보다 모으고 지키는 데 재주가 있다고 봅니다. 묶인 돈이 되지 않게 쓸 곳을 정해 두면 좋습니다.'],
+     ['관고','직장과 책임, 규칙','맡은 자리를 오래 지키는 힘으로 봅니다. 혼자 떠안는 책임은 나누는 편이 좋습니다.'],
+     ['인성고','공부와 문서, 돌봄','배운 것을 차곡차곡 쌓아 두는 창고입니다. 자격증이나 기록으로 꺼내 쓰면 힘이 됩니다.']];
+   const kinds=z=>{const a=[(STORE[z]-me+5)%5]; if(z===10)a.push((2-me+5)%5); return a;};
+   const nextY=z=>{let Y=new Date().getFullYear(); while(((Y-4)%12+12)%12!==z)Y++; return Y;};
+   const list=[...new Set(ks.map(k=>P[k][1]))].filter(z=>z in STORE), all=ks.map(k=>P[k][1]), out=[];
+   list.forEach(z=>{const c=(z+6)%12, at=ks.filter(k=>P[k][1]===z).map(k=>SEAT[k]).join('·'), kd=kinds(z);
+     out.push(box(`<b>${at} ${zn(z)} · ${EL[STORE[z]]}(${ELH[STORE[z]]})의 창고 → ${kd.map(i=>KIND[i][0]).join(' · ')}</b> — ${KIND[kd[0]][1]}의 기운을 담고 있습니다. ${KIND[kd[0]][2]} ${all.includes(c)?`원국에 ${zn(c)}도 있어 <b>${ZK[z]}${ZK[c]}충</b>으로 창고 문이 열려 있다고 봅니다. 꺼내 쓰기 쉬운 만큼 드나듦도 잦습니다.`:`부딪쳐 문을 여는 글자는 ${zn(c)}이고, 가까운 ${zn(c)}의 해는 <b>${nextY(c)}년</b>입니다.`}`));});
+   if(!list.length)out.push(box('원국에 진·술·축·미가 없습니다. 쌓아 두기보다 그때그때 쓰고 움직이는 편으로 봅니다. 없어서 모자란 것은 아니고, 모으는 일은 습관으로 채우면 됩니다.'));
+   const JG=[4,1,3,7,10].filter(z=>z in STORE&&kinds(z).includes(2));
+   if(!JG.some(z=>all.includes(z)))out.push(box(`내 일간 ${GK[dg]}(${GAN[dg]})의 재고, 곧 재물 창고는 <b>${JG.map(zn).join('·')}</b>입니다. 이 원국에는 없고, 가까운 ${zn(JG[0])}의 해는 <b>${nextY(JG[0])}년</b>입니다.`));
+   $('mgBox').innerHTML=out.join('');
+   $('mgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'토(土)의 창고는 책마다 술로도 진으로도 보는데, 여기서는 화와 토를 함께 다루는 방식을 따라 술에 넣었습니다. 충이 창고를 연다는 풀이에도 이견이 있습니다. 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재물이나 앞날을 정하는 것이 아니니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
