@@ -757,6 +757,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="mgNote"></p>
     </div>
     <div class="card">
+      <h2>개두·절각 풀이 <span class="sub">蓋頭 · 截脚 · 기둥마다 위아래 글자의 사이</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">한 기둥은 위의 천간과 아래의 지지로 이루어집니다. 위가 아래를 누르면 머리를 덮었다 하여 개두, 아래가 위를 치면 다리가 잘렸다 하여 절각이라고 부릅니다. 서로 돕거나 같은 기운이면 기둥이 순하게 선다고 봅니다.</p>
+      <div id="gdBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="gdNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1631,6 +1637,26 @@ function render(r){
    if(!JG.some(z=>all.includes(z)))out.push(box(`내 일간 ${GK[dg]}(${GAN[dg]})의 재고, 곧 재물 창고는 <b>${JG.map(zn).join('·')}</b>입니다. 이 원국에는 없고, 가까운 ${zn(JG[0])}의 해는 <b>${nextY(JG[0])}년</b>입니다.`));
    $('mgBox').innerHTML=out.join('');
    $('mgNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시지는 빼고 봤습니다. ')+'토(土)의 창고는 책마다 술로도 진으로도 보는데, 여기서는 화와 토를 함께 다루는 방식을 따라 술에 넣었습니다. 충이 창고를 연다는 풀이에도 이견이 있습니다. 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재물이나 앞날을 정하는 것이 아니니 재미·참고용으로 봐 주세요.';}
+
+  {// 개두·절각 (기둥마다 천간과 지지의 생극)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const ALL=[['y','연주','집안·윗대'],['m','월주','부모·형제·사회생활'],['d','일주','나와 배우자'],['h','시주','자녀·늦은 나이']].filter(([k])=>P[k]&&(k!=='h'||r.known));
+   const gz=(g,z)=>`${GK[g]}${ZK[z]}(${GAN[g]}${ZHI[z]})`, el=e=>`${EL[e]}(${ELH[e]})`;
+   const rel=(g,z)=>(ZEL[z]-GEL[g]+5)%5;
+   const T=[
+     ['위아래 같은 기운','천간과 지지가 한 기운이라 뜻과 바탕이 같은 쪽을 봅니다. 힘이 곧고 뚜렷한 대신 한쪽으로 치우치기 쉽다고 봅니다.'],
+     ['위가 아래를 도움','천간이 지지를 낳아 기운이 아래로 내려갑니다. 생각한 것을 살림과 행동으로 옮기는 모습으로 봅니다.'],
+     ['개두(蓋頭)','천간이 지지를 눌러 아래 기운이 다 펴지지 못한다고 봅니다. 가진 바탕보다 겉의 책임이나 계획이 앞서기 쉬우니, 쉴 틈을 두면 바탕의 힘이 살아난다고 풉니다.'],
+     ['절각(截脚)','지지가 천간을 쳐서 위 기운이 설 자리가 약하다고 봅니다. 뜻은 있는데 여건이 받쳐 주지 않는 모습이라, 발판부터 다지고 움직이면 좋다고 풉니다.'],
+     ['아래가 위를 도움','지지가 천간을 낳아 받쳐 줍니다. 드러난 뜻에 든든한 밑받침이 있는 모습으로 봅니다.']];
+   const out=ALL.map(([k,lb,seat])=>{const [g,z]=P[k], t=T[rel(g,z)];
+     return box(`<b>${lb} ${gz(g,z)} · ${t[0]}</b> — 위는 ${el(GEL[g])}, 아래는 ${el(ZEL[z])}입니다. ${seat} 자리입니다. ${t[1]}`);});
+   const cut=ALL.filter(([k])=>[2,3].includes(rel(P[k][0],P[k][1]))).map(x=>x[1]);
+   out.push(box(`<b>한눈에</b> — ${cut.length?`${ALL.length}개 기둥 가운데 ${cut.join('·')}에서 위아래가 서로 누르거나 칩니다. 다른 기둥에 사이를 이어 주는 오행이 있으면 부딪침이 누그러진다고 봅니다.`:`${ALL.length}개 기둥 모두 위아래가 돕거나 같은 기운입니다. 겉과 속의 뜻이 어긋나는 일이 적은 편으로 봅니다.`}`));
+   const ny=new Date().getFullYear();
+   out.push(box(`<b>해의 기둥</b> — ${[0,1,2,3,4].map(i=>{const Y=ny+i,g=((Y-4)%10+10)%10,z=((Y-4)%12+12)%12;return `${Y}년 ${gz(g,z)} ${T[rel(g,z)][0]}`;}).join(' / ')}. 해의 기둥은 누구에게나 같으니, 내 원국과의 관계는 세운 칸에서 함께 봐 주세요.`));
+   $('gdBox').innerHTML=out.join('');
+   $('gdNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'개두와 절각은 주로 대운과 해의 기둥을 볼 때 쓰던 말인데, 여기서는 원국의 네 기둥에도 넓혀 봤습니다. 지지는 대표 오행 하나로만 견주었고 속에 든 글자까지 보면 풀이가 달라질 수 있습니다. 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
