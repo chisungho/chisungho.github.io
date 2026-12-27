@@ -2,38 +2,73 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>도보지도(해외포함) - 30분 산책 코스·도보 길찾기·주변 상권 | 웹 버전</title>
+<title>도보지도(해외포함) - 30분 산책 코스·도보 길찾기·산행길 | 웹 버전</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="토스 미니앱 '도보지도'를 토스 앱 없이 웹 브라우저에서 바로 쓰는 웹 버전입니다. 현재 위치와 출발·도착지 검색으로 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공합니다.">
+<meta name="description" content="토스 미니앱 '도보지도'를 토스 앱 없이 웹 브라우저에서 바로 쓰는 웹 버전입니다. 현재 위치와 출발·도착지 검색으로 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공합니다. 산행 모드에서 등산로 지도와 내 GPX 파일 열기, 들머리까지 도보 길찾기를 쓸 수 있습니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#02bc70">
 <link rel="canonical" href="https://csh2020.com/dobojido/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도보지도(해외포함)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기">
-<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 도보지도 웹 버전. 주변 상권 전체 표시와 한국어 음성 길안내까지.">
+<meta property="og:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기·산행길">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 도보지도 웹 버전. 주변 상권 전체 표시, 한국어 음성 길안내, 산행 모드 등산로·GPX까지.">
 <meta property="og:url" content="https://csh2020.com/dobojido/">
 <meta property="og:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기">
+<meta name="twitter:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기·산행길">
 <meta name="twitter:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
-  <script type="module" crossorigin src="/dobojido/assets/index-aJd1PNZW.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-BMefmTEW.css">
 <script src="/dobojido/region.js"></script>
+  <script type="module" crossorigin src="/dobojido/assets/index-qXBj2XzP.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-sF4n2W0J.css">
 </head>
 <body>
 <style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
 <div class="webbar"><a href="/" target="_top">← <i class="lg">csh2020.com</i><i class="sm">홈</i></a><span>도보지도(해외포함)</span><a class="world" href="/dobojido/world/">🌏 해외판</a><a class="toss" target="_top" href="intoss://dobojido">토스 앱<i class="lg">에서 열기</i></a></div>
 <main>
-<section class="map" aria-label="지도"><div id="map"></div><button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p></section>
+<section class="map" aria-label="지도"><div id="map"></div>
+<div class="hik-switch" id="hikSwitch" role="group" aria-label="지도 모드: 도보 또는 산행">
+  <button type="button" id="hikWalk" aria-pressed="true">도보</button>
+  <button type="button" id="hikTrail" aria-pressed="false">산행</button>
+</div>
+<button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p></section>
 <div class="side">
 <div class="top-row pl">
   <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">산책 코스</label><label><input type="radio" name="mode" value="nav">길찾기</label></div>
   <button id="voiceToggle" type="button" class="voice-btn" aria-pressed="true">🔊 음성 켜짐</button>
 </div>
+<section id="hikPanel" class="hik-panel" hidden>
+  <header class="hik-head">
+    <h1>산행길</h1>
+    <p id="hikMsg" aria-live="polite">광주권 산행길을 불러와요.</p>
+  </header>
+  <div class="hik-row">
+    <button type="button" id="hikAreaBtn" class="hik-main-btn">이 지역 산행길 불러오기</button>
+    <button type="button" id="hikFileBtn" class="hik-btn">내 GPX 열기</button>
+    <input id="hikFile" type="file" accept=".gpx,.geojson,.json" hidden>
+  </div>
+  <div class="hik-chips" id="hikAreas" role="group" aria-label="대표 산으로 이동"></div>
+  <div id="hikGpx" class="hik-gpx" hidden>
+    <b id="hikGpxName"></b>
+    <p id="hikGpxInfo"></p>
+    <p id="hikGpxEle"></p>
+    <button type="button" id="hikWalkTo" class="hik-main-btn">들머리까지 도보 길찾기</button>
+  </div>
+  <div class="hik-legend">
+    <button type="button" id="hikLegendBtn" class="hik-legend-btn" aria-expanded="false" aria-controls="hikLegend">난이도 색상 범례 <span aria-hidden="true">▾</span></button>
+    <ul id="hikLegend" hidden>
+      <li><i style="background:#16A34A"></i>쉬움 · 산책로</li>
+      <li><i style="background:#EA580C"></i>보통 (산행로)</li>
+      <li><i style="background:#DC2626"></i>어려움 · 험로</li>
+      <li><i style="background:#0F766E"></i>난이도 미분류</li>
+      <li><i style="background:#7C3AED"></i>내 GPX 파일</li>
+    </ul>
+  </div>
+  <p class="hik-safety">산불조심기간 입산통제·폐쇄 구간은 실시간 반영되지 않으며, 산간 통신 음영 지역에서는 오프라인 지도를 함께 준비하세요.</p>
+  <p class="hik-src">산행길 자료 © OpenStreetMap 기여자 (ODbL) · 실시간 조회 Overpass API</p>
+</section>
 <section class="pl">
 <div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 카카오맵에 전달하고, 저장하지 않아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
 <div class="f"><label for="from">출발</label><input id="from" type="search" autocomplete="off" placeholder="장소나 주소"><button id="gps">현재 위치</button></div>
