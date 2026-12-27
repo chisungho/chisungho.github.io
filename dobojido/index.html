@@ -21,8 +21,8 @@
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
 <script src="/dobojido/region.js"></script>
-  <script type="module" crossorigin src="/dobojido/assets/index--j5L-NKk.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-CqHulyjk.css">
+  <script type="module" crossorigin src="/dobojido/assets/index-BoQIUVUM.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-WRPAG1-q.css">
 </head>
 <body>
 <style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
@@ -86,13 +86,17 @@
 </section>
 <section id="crsPanel" class="hik-panel" hidden>
   <header class="hik-head">
-    <h1>둘레길·올레길</h1>
-    <p id="crsMsg" aria-live="polite">둘레길·올레길 자료를 불러와요.</p>
+    <h1>전국 둘레·올레길</h1>
+    <p id="crsMsg" aria-live="polite">전국 코스 목록을 불러와요.</p>
   </header>
+  <div class="crs-pick">
+    <label for="crsRegion" class="crs-pick-l">권역</label>
+    <select id="crsRegion" aria-label="권역 고르기"></select>
+  </div>
   <div class="hik-chips" id="crsCats" role="group" aria-label="길 종류 선택"></div>
   <div id="crsCourses" class="course-list"></div>
   <div id="crsCourseDetail" class="course-detail" hidden></div>
-  <p class="hik-src">둘레·올레 자료 © OpenStreetMap 기여자 (ODbL) · Overpass API 2026-12-27 조회 · 무등산 둘레길(무돌길)은 OSM에 없어 제외</p>
+  <p class="hik-src">전국 둘레·올레·트레킹 자료 © OpenStreetMap 기여자 (ODbL) · Overpass API 2026-12-27 조회 · 두루누비·산림청 자료 미포함</p>
 </section>
 <section class="pl">
 <div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 카카오맵에 전달하고, 저장하지 않아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
