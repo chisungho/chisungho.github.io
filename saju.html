@@ -763,6 +763,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="gdNote"></p>
     </div>
     <div class="card">
+      <h2>열두 시진 풀이 <span class="sub">十二時辰 · 하루 시간대와 내 일간</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">옛사람은 하루를 두 시간씩 열둘로 나누고 자시(子時)부터 해시(亥時)까지 이름을 붙였습니다. 시간대의 글자를 내 일간에 견주어, 어떤 일을 하기에 어울리는 때인지 봅니다.</p>
+      <div id="sijinBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="sijinNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1657,6 +1663,27 @@ function render(r){
    out.push(box(`<b>해의 기둥</b> — ${[0,1,2,3,4].map(i=>{const Y=ny+i,g=((Y-4)%10+10)%10,z=((Y-4)%12+12)%12;return `${Y}년 ${gz(g,z)} ${T[rel(g,z)][0]}`;}).join(' / ')}. 해의 기둥은 누구에게나 같으니, 내 원국과의 관계는 세운 칸에서 함께 봐 주세요.`));
    $('gdBox').innerHTML=out.join('');
    $('gdNote').innerHTML=(r.known?'':'태어난 시간을 모르면 시주는 빼고 봤습니다. ')+'개두와 절각은 주로 대운과 해의 기둥을 볼 때 쓰던 말인데, 여기서는 원국의 네 기둥에도 넓혀 봤습니다. 지지는 대표 오행 하나로만 견주었고 속에 든 글자까지 보면 풀이가 달라질 수 있습니다. 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 재미·참고용으로 봐 주세요.';}
+
+  {// 열두 시진 (시간대 지지와 일간·일지의 관계)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const dz=P.d[1], h2=n=>String(n%24).padStart(2,'0')+'시';
+   const tm=z=>`<b>${ZK[z]}시</b>(${ZHI[z]}時 ${h2(z*2+23)}~${h2(z*2+1)})`;
+   const kind=z=>SS_ORDER.indexOf(sipsin(dg,ZMAIN[z]))>>1;
+   const USE=[
+     ['비겁(比劫) · 내 힘을 쓰는 때','운동하거나 혼자 밀고 나갈 일, 동료와 손발을 맞추는 일에 어울린다고 봅니다.'],
+     ['식상(食傷) · 표현하는 때','글쓰기, 말하기, 요리처럼 만들고 꺼내 놓는 일에 어울린다고 봅니다.'],
+     ['재성(財星) · 살림하는 때','장보기, 가계부, 거래처럼 숫자를 챙기는 일에 어울린다고 봅니다.'],
+     ['관성(官星) · 책임지는 때','마감, 보고, 약속처럼 규칙을 지켜야 하는 일에 어울린다고 봅니다.'],
+     ['인성(印星) · 채우는 때','공부, 책 읽기, 쉬면서 생각을 고르는 일에 어울린다고 봅니다.']];
+   const all=[0,1,2,3,4,5,6,7,8,9,10,11], out=[];
+   const now=Math.floor((new Date().getHours()+1)/2)%12;
+   out.push(box(`<b>지금 이 시간</b> — ${tm(now)}이고, 내 일간 ${GK[dg]}(${GAN[dg]})에게는 <b>${sipsin(dg,ZMAIN[now])}</b>의 시간입니다. ${USE[kind(now)][1]}`));
+   USE.forEach((u,i)=>out.push(box(`<b>${u[0]}</b> — ${all.filter(z=>kind(z)===i).map(tm).join(' · ')}. ${u[1]}`)));
+   const hap=(13-dz)%12, chung=(dz+6)%12, GWI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][dg];
+   out.push(box(`<b>내 일지 ${ZK[dz]}(${ZHI[dz]})와의 사이</b> — 짝이 되는 때(육합)는 ${tm(hap)}, 마주 부딪치는 때(충)는 ${tm(chung)}입니다. 부딪치는 때는 나쁜 시간이 아니라 움직임이 많은 때로 보고, 급한 결정만 한 번 더 살피면 된다고 풉니다.`));
+   out.push(box(`<b>천을귀인 시간</b> — ${GWI.map(tm).join(' · ')}. 도움을 청하거나 사람을 만나기 좋은 때로 봅니다.`));
+   $('sijinBox').innerHTML=out.join('');
+   $('sijinNote').innerHTML='태어난 시간을 몰라도 볼 수 있습니다. 시간대 글자는 그 속의 중심 글자(정기) 하나로만 견주었습니다. 우리나라 표준시는 실제 해의 위치와 30분쯤 차이가 나서, 자시를 밤 11시 30분부터로 보는 곳도 있습니다. 한밤중과 새벽에 드는 시간은 일부러 깨어 있지 말고 푹 쉬세요. 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
