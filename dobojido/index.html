@@ -21,8 +21,8 @@
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
 <script src="/dobojido/region.js"></script>
-  <script type="module" crossorigin src="/dobojido/assets/index-BoQIUVUM.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-WRPAG1-q.css">
+  <script type="module" crossorigin src="/dobojido/assets/index-BJRusiBx.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-D6u4CWy7.css">
 </head>
 <body>
 <style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
@@ -61,7 +61,8 @@
   </div>
   <div class="hik-chips" id="hikAreas" role="group" aria-label="대표 산으로 이동"></div>
   <div class="crs-block">
-    <h2 class="crs-h">탐방로 번호별 코스 <span id="hikCourseCount" class="count-badge">0</span></h2>
+    <h2 class="crs-h">탐방로 번호별 코스 <span id="hikCourseCount" class="count-badge">0</span> <button type="button" id="hikChainToggle" class="chain-toggle" aria-pressed="false">🔗 코스 이어선택</button></h2>
+    <div id="hikChainBar" class="chain-bar" hidden></div>
     <div id="hikCourses" class="course-list"></div>
     <div id="hikCourseDetail" class="course-detail" hidden></div>
   </div>
@@ -94,6 +95,8 @@
     <select id="crsRegion" aria-label="권역 고르기"></select>
   </div>
   <div class="hik-chips" id="crsCats" role="group" aria-label="길 종류 선택"></div>
+  <div class="chain-row"><button type="button" id="crsChainToggle" class="chain-toggle" aria-pressed="false">🔗 코스 이어선택</button></div>
+  <div id="crsChainBar" class="chain-bar" hidden></div>
   <div id="crsCourses" class="course-list"></div>
   <div id="crsCourseDetail" class="course-detail" hidden></div>
   <p class="hik-src">전국 둘레·올레·트레킹 자료 © OpenStreetMap 기여자 (ODbL) · Overpass API 2026-12-27 조회 · 두루누비·산림청 자료 미포함</p>
