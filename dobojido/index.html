@@ -21,23 +21,33 @@
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
 <script src="/dobojido/region.js"></script>
-  <script type="module" crossorigin src="/dobojido/assets/index-qXBj2XzP.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-sF4n2W0J.css">
+  <script type="module" crossorigin src="/dobojido/assets/index-C-tQK_aL.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-CqHulyjk.css">
 </head>
 <body>
 <style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
 <div class="webbar"><a href="/" target="_top">← <i class="lg">csh2020.com</i><i class="sm">홈</i></a><span>도보지도(해외포함)</span><a class="world" href="/dobojido/world/">🌏 해외판</a><a class="toss" target="_top" href="intoss://dobojido">토스 앱<i class="lg">에서 열기</i></a></div>
 <main>
 <section class="map" aria-label="지도"><div id="map"></div>
-<div class="hik-switch" id="hikSwitch" role="group" aria-label="지도 모드: 도보 또는 산행">
+<div class="hik-switch" id="hikSwitch" role="group" aria-label="지도 모드: 도보, 산행, 둘레·올레">
   <button type="button" id="hikWalk" aria-pressed="true">도보</button>
   <button type="button" id="hikTrail" aria-pressed="false">산행</button>
+  <button type="button" id="hikCrs" aria-pressed="false">둘레·올레</button>
 </div>
-<button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p></section>
+<button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p>
+<div id="regionBanner" class="region-banner" role="status" aria-live="polite" hidden>
+  <span id="regionBannerText"></span>
+  <button type="button" id="regionBannerGo" class="rb-go" hidden>코스 선택</button>
+  <button type="button" id="regionBannerClose" class="rb-close" aria-label="안내 닫기">✕</button>
+</div></section>
 <div class="side">
 <div class="top-row pl">
   <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">산책 코스</label><label><input type="radio" name="mode" value="nav">길찾기</label></div>
   <button id="voiceToggle" type="button" class="voice-btn" aria-pressed="true">🔊 음성 켜짐</button>
+</div>
+<div class="walk-chips pl" id="walkTrails" role="group" aria-label="둘레길·올레길 보기">
+  <button type="button" class="wchip" data-kind="dulle">🌿 둘레길</button>
+  <button type="button" class="wchip" data-kind="olle">🌊 올레길</button>
 </div>
 <section id="hikPanel" class="hik-panel" hidden>
   <header class="hik-head">
@@ -50,6 +60,11 @@
     <input id="hikFile" type="file" accept=".gpx,.geojson,.json" hidden>
   </div>
   <div class="hik-chips" id="hikAreas" role="group" aria-label="대표 산으로 이동"></div>
+  <div class="crs-block">
+    <h2 class="crs-h">탐방로 번호별 코스 <span id="hikCourseCount" class="count-badge">0</span></h2>
+    <div id="hikCourses" class="course-list"></div>
+    <div id="hikCourseDetail" class="course-detail" hidden></div>
+  </div>
   <div id="hikGpx" class="hik-gpx" hidden>
     <b id="hikGpxName"></b>
     <p id="hikGpxInfo"></p>
@@ -68,6 +83,16 @@
   </div>
   <p class="hik-safety">산불조심기간 입산통제·폐쇄 구간은 실시간 반영되지 않으며, 산간 통신 음영 지역에서는 오프라인 지도를 함께 준비하세요.</p>
   <p class="hik-src">산행길 자료 © OpenStreetMap 기여자 (ODbL) · 실시간 조회 Overpass API</p>
+</section>
+<section id="crsPanel" class="hik-panel" hidden>
+  <header class="hik-head">
+    <h1>둘레길·올레길</h1>
+    <p id="crsMsg" aria-live="polite">둘레길·올레길 자료를 불러와요.</p>
+  </header>
+  <div class="hik-chips" id="crsCats" role="group" aria-label="길 종류 선택"></div>
+  <div id="crsCourses" class="course-list"></div>
+  <div id="crsCourseDetail" class="course-detail" hidden></div>
+  <p class="hik-src">둘레·올레 자료 © OpenStreetMap 기여자 (ODbL) · Overpass API 2026-12-27 조회 · 무등산 둘레길(무돌길)은 OSM에 없어 제외</p>
 </section>
 <section class="pl">
 <div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 카카오맵에 전달하고, 저장하지 않아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
