@@ -21,8 +21,8 @@
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
 <script src="/dobojido/region.js"></script>
-  <script type="module" crossorigin src="/dobojido/assets/index-BJRusiBx.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-D6u4CWy7.css">
+  <script type="module" crossorigin src="/dobojido/assets/index-Di5S7fbY.js"></script>
+  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-BZzuoNdI.css">
 </head>
 <body>
 <style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
@@ -39,7 +39,13 @@
   <span id="regionBannerText"></span>
   <button type="button" id="regionBannerGo" class="rb-go" hidden>코스 선택</button>
   <button type="button" id="regionBannerClose" class="rb-close" aria-label="안내 닫기">✕</button>
-</div></section>
+</div>
+<button type="button" id="v9Fab" class="v9-fab" aria-haspopup="dialog" aria-controls="v9Sheet">🧰 도구</button>
+<div id="v9SunBadge" class="v9-sun-badge" role="status" hidden></div>
+<div id="v9OffBadge" class="v9-off-badge" role="alert" hidden></div>
+<div id="v9Toast" class="v9-toast" role="status" aria-live="polite" hidden></div>
+<div id="v9ResumeBanner" class="v9-resume" role="status" aria-live="polite" hidden></div>
+</section>
 <div class="side">
 <div class="top-row pl">
   <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">산책 코스</label><label><input type="radio" name="mode" value="nav">길찾기</label></div>
@@ -70,6 +76,7 @@
     <b id="hikGpxName"></b>
     <p id="hikGpxInfo"></p>
     <p id="hikGpxEle"></p>
+    <div id="v9GpxEle" class="v9-ele-slot"></div>
     <button type="button" id="hikWalkTo" class="hik-main-btn">들머리까지 도보 길찾기</button>
   </div>
   <div class="hik-legend">
@@ -126,6 +133,11 @@
     <p id="poiDesc"></p>
   </div>
   <p id="warn" aria-live="polite" hidden></p>
+  <div class="v9-walk-tools">
+    <button type="button" id="v9Rest" class="v9-rest-btn">⏸ 휴식</button>
+    <button type="button" id="v9AlertBtn" class="v9-alert-btn" aria-pressed="true">🔔 이탈 경고음 켜짐</button>
+  </div>
+  <p id="v9PausedNote" class="v9-paused-note" hidden></p>
   <div class="go"><button id="stop">그만하기</button><button id="follow" class="p">내 위치 보기</button></div>
   <p class="tip">걸을 때는 주변을 먼저 살펴 주세요. 화면을 켜 둔 동안에만 안내해요.</p>
 </section>
@@ -145,6 +157,15 @@
 <section class="pl"><h2>산책 기록</h2><ul id="log"></ul></section>
 </div>
 </main>
+<div id="v9Sheet" class="v9-sheet" role="dialog" aria-modal="true" aria-labelledby="v9SheetTitle" hidden>
+  <div class="v9-sheet-card">
+    <header class="v9-sheet-head">
+      <h2 id="v9SheetTitle">도구</h2>
+      <button type="button" id="v9SheetClose" class="v9-sheet-close" aria-label="닫기">✕</button>
+    </header>
+    <div id="v9SheetBody" class="v9-sheet-body"></div>
+  </div>
+</div>
 <script src="/track.js?v=20261228" data-site="csh" defer></script>
 </body>
 </html>
