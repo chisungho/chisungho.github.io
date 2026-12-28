@@ -302,7 +302,7 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
 </main>
 
 <script>window.LOTTO_WIN_MANUAL=true</script>
-<script src="/lotto-win.js?v=20261228"></script>
+<script src="/lotto-win.js?v=20261228b"></script>
 <script src="/lotto-print.js"></script>
 <script>
 /* ===== 설정 ===== */
@@ -343,10 +343,13 @@ function expectedLatest(){
 }
 const missingRounds=()=>{const have=new Set(draws.map(d=>d.no)), out=[]; for(let n=1;n<=Math.max(expectedLatest(),draws.at(-1)?.no||0);n++) if(!have.has(n)) out.push(n); return out};
 let DRAWS_OK=false, DRAWS_SRC="";
-async function fetchMissing(miss){
+async function fetchMissing(miss, mirrorMax){
   const added=[];
-  for(const MIRROR of MIRRORS){
-    const left=miss.filter(n=>!added.some(r=>r[0]===n)); if(!left.length) break;
+  for(let mi=0; mi<MIRRORS.length; mi++){
+    const MIRROR=MIRRORS[mi];
+    // mirrorMax: 그 저장소 latest.json의 회차. 그보다 뒤 회차는 아직 없는 것이므로 404 요청을 만들지 않고 건너뜀
+    const lim=(mirrorMax&&mirrorMax.has(mi))?mirrorMax.get(mi):Infinity;
+    const left=miss.filter(n=>!added.some(r=>r[0]===n) && n<=lim); if(!left.length) continue;
     try{
       if(left.length>30){ const all=await getJSON(MIRROR+"all.json",20000); all.forEach(j=>{ if(left.includes(j.draw_no)) added.push(rowOf(j)) }) }
       else for(const n of left){ try{added.push(rowOf(await getJSON(MIRROR+n+".json")))}catch(e){} }
@@ -367,13 +370,14 @@ async function updateOnce(){
     merge(load(KEY+"draws_all")||[]); merge(load("lotto_cache")||[]);
   }
   // 마지막 회차 확인 (공개 자료 저장소)
-  for(const MIRROR of MIRRORS){ try{
-    const latest=await getJSON(MIRROR+"latest.json");
+  const mirrorMax=new Map();
+  for(let mi=0; mi<MIRRORS.length; mi++){ try{
+    const latest=await getJSON(MIRRORS[mi]+"latest.json");
+    mirrorMax.set(mi, Number(latest.draw_no)||0);
     if(!draws.some(d=>d.no===latest.draw_no)) merge([rowOf(latest)]);
-    break;
   }catch(e){} }
   let miss=missingRounds();
-  if(miss.length){ st.textContent=`빠진 회차 ${miss.length}개를 받는 중…`; const add=await fetchMissing(miss); merge(add); miss=missingRounds() }
+  if(miss.length){ st.textContent=`빠진 회차 ${miss.length}개를 받는 중…`; const add=await fetchMissing(miss, mirrorMax); merge(add); miss=missingRounds() }
   // 공개 저장소(smok95/lotto)에 아직 없는 최신 회차는 같은 사이트 /lotto-news.json "이번 회차" 자료로 보완
   if(miss.length && window.LottoWin && LottoWin.newsDraws){
     try{

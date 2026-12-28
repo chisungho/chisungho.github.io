@@ -83,6 +83,12 @@
       var saved = load(KEY + "draws_win") || []; saved = saved.filter(function (r) { return r[0] !== no }); saved.push(row); store(KEY + "draws_win", saved.slice(-80));
       cache = null; return known()[no] || null;
     }
+    function fromJson(j) {
+      if (Number(j.draw_no) !== no) return null;   // 다른 회차 자료는 쓰지 않음
+      var nums = (j.numbers || []).map(Number).sort(function (a, b) { return a - b }), bonus = Number(j.bonus_no);
+      if (nums.length !== 6 || nums.some(function (n) { return !(n >= 1 && n <= 45) }) || new Set(nums).size !== 6 || !(bonus >= 1 && bonus <= 45) || nums.indexOf(bonus) >= 0) return null;
+      return saveRow([no, String(j.date).slice(0, 10)].concat(nums).concat([bonus]));
+    }
     function fromNews() {   // 공개 저장소에 없으면 사이트 소식의 "이번 회차" 자료로 보완(회차가 정확히 같을 때만)
       return newsDraws().then(function (rows) {
         var hit = null;
@@ -93,14 +99,19 @@
     }
     function next() {
       if (i >= MIRRORS.length) return fromNews();
-      return getJSON(MIRRORS[i++] + no + ".json").then(function (j) {
-        if (Number(j.draw_no) !== no) return next();   // 다른 회차 자료는 쓰지 않음
-        var nums = (j.numbers || []).map(Number).sort(function (a, b) { return a - b }), bonus = Number(j.bonus_no);
-        if (nums.length !== 6 || nums.some(function (n) { return !(n >= 1 && n <= 45) }) || new Set(nums).size !== 6 || !(bonus >= 1 && bonus <= 45) || nums.indexOf(bonus) >= 0) return next();
-        return saveRow([no, String(j.date).slice(0, 10)].concat(nums).concat([bonus]));
-      }).catch(next);
+      var m = i++;
+      // 저장소의 최신 회차(latest.json)보다 뒤 회차면 그 저장소에는 아직 없다 → 404 요청을 만들지 않고 건너뜀
+      return repoLatest(m).then(function (lat) {
+        if (lat >= 0 && lat < no) return next();
+        return getJSON(MIRRORS[m] + no + ".json").then(function (j) { return fromJson(j) || next() }).catch(next);
+      });
     }
     return next();
+  }
+  var repoLatestMap = {};   // 저장소별 latest.json 결과(한 번만 조회, 실패는 -1)
+  function repoLatest(m) {
+    if (!(m in repoLatestMap)) repoLatestMap[m] = getJSON(MIRRORS[m] + "latest.json").then(function (j) { return Number(j && j.draw_no) || 0 }).catch(function () { return -1 });
+    return repoLatestMap[m];
   }
 
   function rankOf(m, b) { return m === 6 ? 1 : m === 5 && b ? 2 : m === 5 ? 3 : m === 4 ? 4 : m === 3 ? 5 : 0 }
