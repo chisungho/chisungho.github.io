@@ -62,6 +62,18 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
 .wqcongrats{background:var(--warn);color:#fff;border-radius:14px;padding:12px 14px;font-weight:700;text-align:center;font-size:15px}
 .wqmeta{font-size:11.5px;color:var(--muted);grid-column:2/-1;margin-top:-2px}
 .wqlist{display:grid;gap:6px}
+.wqlk,.wqsec{display:grid;gap:10px;min-width:0}
+.wqlk{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.wqsh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wqsh h3{margin:0;font-size:13.5px;font-weight:700}
+.wqsh span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wqlkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:center}
+.wqlkrow select{min-width:0;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:600 13.5px var(--ui);padding:8px 6px;cursor:pointer}
+.wqlkrow .ghost{padding:8px 11px;font-size:13px}
+.wqlkrow .ghost:disabled{opacity:.4;cursor:default}
+.wqsearch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.wqsearch input{min-width:0;width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;font:500 13.5px var(--ui);padding:8px 10px;-webkit-appearance:none;appearance:none}
+.wqlkrow select:focus-visible,.wqsearch input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;border-radius:13px;background:var(--accent);display:grid;place-items:center;box-shadow:0 8px 18px -8px var(--accent)}
 .logo i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffd9cf 60%,#ffc2b3);display:block}
@@ -188,9 +200,25 @@ body{color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webk
   <div class="wq" id="wq" hidden role="dialog" aria-modal="true" aria-labelledby="wqTitle">
     <section class="card">
       <div class="head"><h2 id="wqTitle">당첨 번호 조회</h2><button class="ghost" id="wqClose" type="button">닫기</button></div>
-      <div class="dates" id="wqDraws" role="group" aria-label="회차 선택"></div>
-      <div id="wqBody"></div>
-      <p class="hint">이 기기에서 생성한 번호를 <b>생성할 때 판매 중이던 회차</b>의 당첨번호와만 맞춰 봅니다. 실제로 구입한 복권 용지와 꼭 함께 확인하세요.</p>
+      <div class="wqlk" id="wqLookup" role="region" aria-label="회차별 당첨번호">
+        <div class="wqsh"><h3>회차별 당첨번호</h3><span id="wqLkMeta"></span></div>
+        <div class="wqlkrow">
+          <button class="ghost" id="wqPrev" type="button" aria-label="이전 회차">이전</button>
+          <select id="wqSel" aria-label="회차 선택"></select>
+          <button class="ghost" id="wqNext" type="button" aria-label="다음 회차">다음</button>
+        </div>
+        <div id="wqLkBalls" aria-live="polite"></div>
+        <form class="wqsearch" id="wqSearchForm" autocomplete="off">
+          <input id="wqInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="회차 번호 입력 (예: 1255)" aria-label="회차 번호 입력">
+          <button class="ghost" type="submit">조회</button>
+        </form>
+      </div>
+      <div class="wqsec" id="wqMine" role="region" aria-label="이 기기에서 생성한 번호 대조">
+        <div class="wqsh"><h3>이 기기에서 생성한 번호 대조</h3></div>
+        <div class="dates" id="wqDraws" role="group" aria-label="회차 선택"></div>
+        <div id="wqBody"></div>
+        <p class="hint">이 기기에서 생성한 번호를 <b>생성할 때 판매 중이던 회차</b>의 당첨번호와만 맞춰 봅니다. 실제로 구입한 복권 용지와 꼭 함께 확인하세요.</p>
+      </div>
     </section>
   </div>
 
@@ -346,6 +374,14 @@ async function updateOnce(){
   }catch(e){} }
   let miss=missingRounds();
   if(miss.length){ st.textContent=`빠진 회차 ${miss.length}개를 받는 중…`; const add=await fetchMissing(miss); merge(add); miss=missingRounds() }
+  // 공개 저장소(smok95/lotto)에 아직 없는 최신 회차는 같은 사이트 /lotto-news.json "이번 회차" 자료로 보완
+  if(miss.length && window.LottoWin && LottoWin.newsDraws){
+    try{
+      const nd=await LottoWin.newsDraws();
+      const fill=nd.filter(d=>miss.includes(d.no)).map(d=>[d.no,d.date,...d.nums,d.bonus]);
+      if(fill.length){ merge(fill); miss=missingRounds() }
+    }catch(e){}
+  }
   const rows=draws.map(d=>[d.no,d.date,...d.nums,d.bonus]);
   if(LOCAL){ try{ const j=await api("api/draws",{rows}); DRAWS_SRC=j.file||DRAWS_SRC }catch(e){} }
   else store(KEY+"draws_all",rows);
@@ -646,15 +682,61 @@ async function getRecords(){
 }
 
 /* ===== 당첨 번호 조회 (상단 버튼) =====
-   선택한 회차를 대상으로 생성한 번호 전부를 그 회차 당첨번호와만 비교합니다. */
-let WQ={recs:[],res:[],draw:null}, wqPrev=null;
+   1) 회차별 당첨번호: 이 기기 생성 기록과 상관없이 최신 회차(또는 고른 회차)의 당첨번호 6개+보너스 조회
+   2) 이 기기에서 생성한 번호 대조: 선택한 회차를 대상으로 생성한 번호 전부를 그 회차 당첨번호와만 비교합니다. */
+let WQ={recs:[],res:[],draws:[],draw:null}, wqPrev=null, NEWS_ROWS=null, LK_EXTRA=new Map(), WQLK={no:null};
 const wqMD=n=>LottoWin.drawDate(n).slice(5).replace("-","/");
+async function ensureNewsRows(){
+  if(NEWS_ROWS) return NEWS_ROWS;
+  try{ NEWS_ROWS=(window.LottoWin&&LottoWin.newsDraws)?await LottoWin.newsDraws():[]; }catch(e){ NEWS_ROWS=[] }
+  return NEWS_ROWS;
+}
+function lkGet(no){
+  for(let i=draws.length-1;i>=0;i--) if(draws[i].no===no) return draws[i];
+  const nd=(NEWS_ROWS||[]).find(d=>d.no===no); if(nd) return nd;
+  return LK_EXTRA.get(no)||null;
+}
+function lkLatest(){
+  let max=0;
+  draws.forEach(d=>{ if(LottoWin.isDrawn(d.no)&&d.no>max) max=d.no });
+  (NEWS_ROWS||[]).forEach(d=>{ if(LottoWin.isDrawn(d.no)&&d.no>max) max=d.no });
+  LK_EXTRA.forEach((v,k)=>{ if(LottoWin.isDrawn(k)&&k>max) max=k });
+  return max;
+}
+function lkFillSelect(){
+  const max=lkLatest(), have=new Set(draws.map(d=>d.no));
+  (NEWS_ROWS||[]).forEach(d=>have.add(d.no)); LK_EXTRA.forEach((v,k)=>have.add(k));
+  const list=[...have].filter(n=>n<=max&&LottoWin.isDrawn(n)).sort((a,b)=>b-a);
+  $("wqSel").innerHTML=list.map(n=>`<option value="${n}">제${n}회 (${wqMD(n)})</option>`).join("");
+}
+function renderLookup(){
+  const no=WQLK.no, max=lkLatest(), w=no?lkGet(no):null;
+  $("wqSel").value=no?String(no):"";
+  $("wqPrev").disabled=!no||no<=1; $("wqNext").disabled=!no||no>=max;
+  const dt=(w&&w.date)||(no?LottoWin.drawDate(no):"");
+  $("wqLkMeta").textContent=no?`${dt} (${wd(dt)}) 추첨`: "";
+  if(!no){ $("wqLkBalls").innerHTML='<div class="logempty">당첨번호 자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div>'; return; }
+  if(!w){ $("wqLkBalls").innerHTML=`<div class="logempty">제${no}회 당첨번호를 아직 받지 못했습니다. 잠시 뒤 다시 조회해 주세요.</div>`; return; }
+  $("wqLkBalls").innerHTML=`<div class="wqwin"><div class="t"><b>제${no}회</b> 당첨번호</div><div class="balls">${w.nums.map(n=>ballHTML(n,"")).join("")}<span class="wqplus">+</span>${ballHTML(w.bonus,"보너스")}</div></div>`;
+}
+async function lkGo(n){
+  const max=lkLatest();
+  if(!Number.isInteger(n)||n<1||n>max){ toast(max?`제1회 ~ 제${max}회 사이의 회차를 입력해 주세요`:"조회할 회차가 아직 없습니다"); return }
+  if(!lkGet(n)){
+    const r=await LottoWin.fetchDraw(n).catch(()=>null);
+    if(r) LK_EXTRA.set(n,r);
+  }
+  WQLK.no=n; renderLookup();
+}
 async function openWinQuery(){
   if(!window.LottoWin){ toast("당첨 확인 기능을 불러오지 못했습니다. 새로고침해 주세요"); return }
   wqPrev=document.activeElement;
   $("wq").hidden=false; document.documentElement.style.overflow="hidden";
   $("wqDraws").innerHTML=""; $("wqBody").innerHTML='<div class="logempty">이 기기의 생성 번호와 당첨번호를 맞춰 보는 중…</div>';
+  $("wqLkMeta").textContent="불러오는 중…"; $("wqLkBalls").innerHTML="";
   $("wqClose").focus();
+  await ensureNewsRows();
+  WQLK.no=lkLatest()||null; lkFillSelect(); renderLookup();
   const recs=await getRecords();
   const res=await LottoWin.check(recs).catch(()=>[]);
   WIN=new Map(res.map(w=>[wkey(w.rec),w]));
@@ -684,7 +766,9 @@ function renderWinQuery(){
   }
   const rs=res.filter(w=>w.drawNo===draw);
   if(!rs.length){
-    $("wqBody").innerHTML=`<div class="logempty">제${draw}회 당첨번호를 아직 받지 못했습니다. 인터넷 연결을 확인하거나 잠시 뒤 다시 조회해 주세요.</div>`;
+    const LW=lkGet(draw);
+    $("wqBody").innerHTML=(LW&&LottoWin.isDrawn(draw)?`<div class="wqwin"><div class="t"><b>제${draw}회</b> 당첨번호 · ${LW.date||LottoWin.drawDate(draw)} 추첨</div><div class="balls">${LW.nums.map(n=>ballHTML(n,"")).join("")}<span class="wqplus">+</span>${ballHTML(LW.bonus,"보너스")}</div></div>`:"")+
+      `<div class="logempty">${LW?"생성 번호 대조 결과를 받지 못했습니다.":`제${draw}회 당첨번호를 아직 받지 못했습니다.`} 인터넷 연결을 확인하거나 잠시 뒤 다시 조회해 주세요.</div>`;
     return;
   }
   const W=rs[0].win, c={}; rs.forEach(w=>{const k=w.rank||0;c[k]=(c[k]||0)+1});
@@ -702,6 +786,15 @@ function renderWinQuery(){
 }
 $("wqOpen").onclick=openWinQuery;
 $("wqClose").onclick=closeWinQuery;
+$("wqPrev").onclick=()=>{ if(WQLK.no>1) lkGo(WQLK.no-1) };
+$("wqNext").onclick=()=>{ const max=lkLatest(); if(WQLK.no&&WQLK.no<max) lkGo(WQLK.no+1) };
+$("wqSel").onchange=e=>{ const n=Number(e.target.value); if(n) lkGo(n) };
+$("wqSearchForm").onsubmit=e=>{
+  e.preventDefault();
+  const v=Number(String($("wqInput").value).replace(/[^0-9]/g,""));
+  if(!v){ toast("회차 번호를 입력해 주세요"); return }
+  lkGo(v).then(()=>{ $("wqInput").value="" });
+};
 $("wq").addEventListener("click",e=>{ if(e.target===$("wq")) closeWinQuery() });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("wq").hidden) closeWinQuery() });
 

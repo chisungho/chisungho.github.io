@@ -12,6 +12,8 @@
   var CLOSE1 = Date.UTC(2002, 11, 7, 11, 0);   // 제1회 판매 마감 2002-12-07 20:00 KST
   var DRAW1 = Date.UTC(2002, 11, 7, 11, 35);   // 제1회 추첨 20:35 KST
   var READY_AFTER = 40 * 60e3;                 // 추첨 40분 뒤부터 결과 확인
+  var NEWS_URL = "/lotto-news.json";           // 사이트 자체 소식(이번 회차 당첨번호 보완용)
+  var NEWS_RE = /제\s*(\d+)회.*?(\d+)월\s*(\d+)일.*?당첨번호\s*(\d+)[·,.\s]+(\d+)[·,.\s]+(\d+)[·,.\s]+(\d+)[·,.\s]+(\d+)[·,.\s]+(\d+).*?보너스\s*(\d+)/;
 
   function load(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
@@ -23,6 +25,35 @@
   function drawDate(no) { var d = new Date(Date.UTC(2002, 11, 7) + (no - 1) * WEEK); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate()) }
   function drawTime(no) { return DRAW1 + (no - 1) * WEEK }
   function isDrawn(no) { return Date.now() >= drawTime(no) + READY_AFTER }
+
+  /* ===== 사이트 소식(/lotto-news.json) 보완 =====
+     공개 저장소(smok95/lotto)에 아직 올라오지 않은 최신 회차(예: 제1256회)는
+     같은 사이트의 /lotto-news.json "이번 회차" 항목에서 읽어 보완한다.
+     숫자 1~45·중복 없음·보너스 비중복·회차와 추첨일(회차로 계산한 토요일) 일치를 모두 통과한 항목만 사용한다. */
+  function parseNews(j) {
+    var out = [], items = (j && Array.isArray(j.items)) ? j.items : [];
+    items.forEach(function (it) {
+      if (!it || String(it.tag || "").indexOf("이번 회차") < 0) return;
+      var m = NEWS_RE.exec(String(it.text || ""));
+      if (!m) return;
+      var no = Number(m[1]), mon = Number(m[2]), day = Number(m[3]);
+      var nums = [Number(m[4]), Number(m[5]), Number(m[6]), Number(m[7]), Number(m[8]), Number(m[9])];
+      var bonus = Number(m[10]);
+      if (!(no >= 1) || !(mon >= 1 && mon <= 12) || !(day >= 1 && day <= 31)) return;
+      if (nums.some(function (n) { return !(n >= 1 && n <= 45) }) || new Set(nums).size !== 6) return;
+      if (!(bonus >= 1 && bonus <= 45) || nums.indexOf(bonus) >= 0) return;
+      var dd = drawDate(no), p = dd.split("-");     // 회차로 계산한 추첨일(토요일)과 문구의 월·일이 같아야 함(연도 포함)
+      if (Number(p[1]) !== mon || Number(p[2]) !== day) return;
+      if (!isDrawn(no)) return;                      // 아직 추첨 전인 회차는 쓰지 않음
+      out.push({ no: no, date: dd, nums: nums.slice().sort(function (a, b) { return a - b }), bonus: bonus });
+    });
+    return out;
+  }
+  var newsPromise = null;
+  function newsDraws() {
+    if (!newsPromise) newsPromise = getJSON(NEWS_URL + "?t=" + Date.now()).then(parseNews).catch(function () { newsPromise = null; return [] });
+    return newsPromise;
+  }
 
   /* 기록 한 건의 생성 시각과 대상 회차 */
   function recTs(r) {
@@ -48,13 +79,25 @@
   }
   function fetchDraw(no) {
     var i = 0;
+    function saveRow(row) {
+      var saved = load(KEY + "draws_win") || []; saved = saved.filter(function (r) { return r[0] !== no }); saved.push(row); store(KEY + "draws_win", saved.slice(-80));
+      cache = null; return known()[no] || null;
+    }
+    function fromNews() {   // 공개 저장소에 없으면 사이트 소식의 "이번 회차" 자료로 보완(회차가 정확히 같을 때만)
+      return newsDraws().then(function (rows) {
+        var hit = null;
+        (rows || []).forEach(function (d) { if (Number(d.no) === no) hit = d });
+        if (!hit) return null;
+        return saveRow([no, hit.date].concat(hit.nums).concat([hit.bonus]));
+      }).catch(function () { return null });
+    }
     function next() {
-      if (i >= MIRRORS.length) return Promise.resolve(null);
+      if (i >= MIRRORS.length) return fromNews();
       return getJSON(MIRRORS[i++] + no + ".json").then(function (j) {
         if (Number(j.draw_no) !== no) return next();   // 다른 회차 자료는 쓰지 않음
-        var row = [no, String(j.date).slice(0, 10)].concat(j.numbers).concat([j.bonus_no]);
-        var saved = load(KEY + "draws_win") || []; saved = saved.filter(function (r) { return r[0] !== no }); saved.push(row); store(KEY + "draws_win", saved.slice(-80));
-        cache = null; return known()[no] || null;
+        var nums = (j.numbers || []).map(Number).sort(function (a, b) { return a - b }), bonus = Number(j.bonus_no);
+        if (nums.length !== 6 || nums.some(function (n) { return !(n >= 1 && n <= 45) }) || new Set(nums).size !== 6 || !(bonus >= 1 && bonus <= 45) || nums.indexOf(bonus) >= 0) return next();
+        return saveRow([no, String(j.date).slice(0, 10)].concat(nums).concat([bonus]));
       }).catch(next);
     }
     return next();
@@ -169,7 +212,7 @@
     return check(records || load(KEY + "records") || []).then(function (res) { celebrate(res); return res }).catch(function () { return [] });
   }
 
-  window.LottoWin = { drawFor: drawFor, drawDate: drawDate, isDrawn: isDrawn, recDraw: recDraw, check: check, celebrate: celebrate, label: label, run: run };
+  window.LottoWin = { drawFor: drawFor, drawDate: drawDate, isDrawn: isDrawn, recDraw: recDraw, check: check, celebrate: celebrate, label: label, run: run, fetchDraw: fetchDraw, newsDraws: newsDraws, parseNews: parseNews };
 
   // 홈페이지(생성기를 직접 다루지 않는 페이지)는 들어올 때 바로 확인
   if (!window.LOTTO_WIN_MANUAL) {
