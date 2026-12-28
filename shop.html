@@ -60,6 +60,7 @@ header p{color:#9aacc3;margin-top:6px;font-size:15px}
 .go{margin-top:auto;text-align:center;font-weight:800;font-size:14px;background:#fbbf24;color:#2a1a00;border-radius:10px;padding:9px}
 .sec{font-size:18px;font-weight:900;margin:8px 0 12px;color:#fff7e0}
 .em{text-align:center;color:#9aacc3;padding:40px;grid-column:1/-1}
+.pk{padding-bottom:22px}.cats{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{white-space:nowrap}
 .more{display:block;margin:0 auto 60px;font:inherit;font-weight:800;background:transparent;color:#fcd34d;border:1px solid rgba(251,191,36,.5);border-radius:99px;padding:11px 26px;cursor:pointer}
 footer{border-top:1px solid rgba(148,190,224,.12);padding:26px 0;text-align:center;font-size:13px;color:#9aacc3}
 footer a{color:#fcd34d}
@@ -86,6 +87,26 @@ footer a{color:#fcd34d}
   <p>인포크링크에 번호로 올린 추천 상품을 한 화면에 모두 모았습니다</p>
   <p class="disc">이 페이지의 상품은 모두 <b>광고</b>입니다. 쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받으며, 네이버 쇼핑·여행 커넥트 상품도 구매·예약 시 수수료를 받을 수 있습니다. 가격·재고는 판매처에서 확인하세요.</p>
 </header>
+
+
+
+<div class="tools"><div class="wrap">
+  <input class="q" id="q" type="search" placeholder="🔍 상품명 또는 번호로 검색 (예: 물티슈, 120번)" aria-label="상품 검색">
+  <div class="chips" id="chips" role="group" aria-label="판매처">
+    <button type="button" data-s="all" aria-pressed="true">전체<span class="n"></span></button>
+    <button type="button" data-s="coupang" aria-pressed="false">쿠팡<span class="n"></span></button>
+    <button type="button" data-s="naver" aria-pressed="false">네이버 쇼핑<span class="n"></span></button>
+    <button type="button" data-s="travel" aria-pressed="false">여행<span class="n"></span></button>
+  </div>
+  <div class="chips cats" id="cats" role="group" aria-label="상품 종류"></div>
+  <span class="count" id="count"></span>
+</div></div>
+
+<main class="wrap">
+  <section id="picks" hidden><h2 class="sec">이번 주 고른 상품</h2><div class="grid pk" id="pgrid"></div><h2 class="sec">전체 상품</h2></section>
+  <div class="grid" id="grid"><p class="em">상품을 불러오는 중...</p></div>
+  <button type="button" class="more" id="more" hidden>더 보기</button>
+</main>
 
 <section class="buyguide"><div class="wrap"><div class="in">
   <h2>고르기 전에 보는 카테고리별 구매 기준</h2>
@@ -142,22 +163,6 @@ footer a{color:#fcd34d}
   <p class="ad-note">이 페이지의 상품 링크는 모두 광고이며, 구매·예약 시 일정액의 수수료를 받습니다. 표시 가격과 재고는 판매처 기준이므로 결제 전 판매처의 최종 금액을 확인하세요.</p>
 </div></div></section>
 
-<div class="tools"><div class="wrap">
-  <input class="q" id="q" type="search" placeholder="🔍 상품명 또는 번호로 검색 (예: 물티슈, 120번)" aria-label="상품 검색">
-  <div class="chips" id="chips" role="group" aria-label="판매처">
-    <button type="button" data-s="all" aria-pressed="true">전체<span class="n"></span></button>
-    <button type="button" data-s="coupang" aria-pressed="false">쿠팡<span class="n"></span></button>
-    <button type="button" data-s="naver" aria-pressed="false">네이버 쇼핑<span class="n"></span></button>
-    <button type="button" data-s="travel" aria-pressed="false">여행<span class="n"></span></button>
-  </div>
-  <span class="count" id="count"></span>
-</div></div>
-
-<main class="wrap">
-  <div class="grid" id="grid"><p class="em">상품을 불러오는 중...</p></div>
-  <button type="button" class="more" id="more" hidden>더 보기</button>
-</main>
-
 <footer><div class="wrap"><b>새로운 도전을 위하여</b> · csh2020.com · <a href="https://link.inpock.co.kr/hgy671001" target="_blank" rel="noopener">인포크링크 원본</a> · <a href="/info">좋은 정보 보기</a> · <a href="/privacy">개인정보처리방침</a><br><span id="upd"></span></div></footer>
 
 <script>
@@ -165,6 +170,7 @@ footer a{color:#fcd34d}
   var $=function(id){return document.getElementById(id);};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function safe(u){u=String(u||'');return /^https:\/\//.test(u)?u:'';}
+  var CATS=[['생활·세제',/세제|세탁|유연제|물티슈|휴지|화장지|키친타[월올]|청소포|탈취|제습|수납|정리함|리빙 ?박스|샴푸|치약|칫솔|비누|옷걸이|건조대/],['주방',/냄비|프라이팬|도마|주방|식기|밀폐|텀블러|수저|식칼|칼세트|에어프라이어|그릇|머그|전자레인지/],['식품',/커피믹스|원두|김치|쌀|과자|라면|생수|음료|견과|한우|삼겹|사과|감귤|귤 |만두|두유|벌꿀|국수|도시락김|참기름|들기름|올리브오일|오뚜기|젤리|비타민|오메가/],['침구·욕실',/이불|베개|담요|침대|매트리스|토퍼|커튼|수건|샤워기|욕실|변기/],['가전',/가습기|청소기|선풍기|히터|전기요|전기장판|전기매트|공기청정|드라이기|다리미|안마|마사지기|주전자|무드등/],['휴대폰·전원',/케이스|맥세이프|갤럭시|아이폰|충전|보조배터리|케이블|이어폰|멀티탭|콘센트|노트북|키보드|마우스|모니터|거치대/],['겨울 준비',/핫팩|방한|내의|발열|기모|넥워머|귀마개|문풍지|결로|외풍|단열|장갑|털모자|비니/],['의류·잡화',/티셔츠|바지|자켓|패딩|양말|신발|운동화|가방|캐리어|니트|후드|슬리퍼|모자/],['육아·반려',/아기|유아|기저귀|분유|장난감|어린이|키즈|강아지|고양이|반려|사료/]],cat=-1;
   var all=[],src='all',q='',shown=0,PAGE=60,list=[];
   function card(n){
     return '<a class="it" href="'+esc(safe(n.url))+'" target="_blank" rel="sponsored noopener">'+
@@ -179,12 +185,14 @@ footer a{color:#fcd34d}
     var words=k.split(/\s+/).filter(Boolean);
     list=all.filter(function(n){
       if(src!=='all'&&n.src!==src)return false;
+      if(cat>=0&&(n.src==='travel'||!CATS[cat][1].test(n.name+' ')))return false;
       if(!k)return true;
       if(/^\d+$/.test(num))return n.no!=null&&String(n.no)===String(+num);
       var nm=n.name.toLowerCase(),flat=nm.replace(/\s+/g,'');
       return words.every(function(w){return nm.indexOf(w)>=0||flat.indexOf(w)>=0;});
     });
     shown=0;$('grid').innerHTML='';more();
+    $('picks').hidden=!($('pgrid').innerHTML&&src==='all'&&!k&&cat<0);
     $('count').textContent='상품 '+list.length+'개';
     if(!list.length)$('grid').innerHTML='<p class="em">찾는 상품이 없습니다.</p>';
   }
@@ -200,6 +208,11 @@ footer a{color:#fcd34d}
     var b=e.target.closest('button');if(!b)return;src=b.dataset.s;
     [].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b);});filter();
   };
+  $('cats').innerHTML='<button type="button" data-c="-1" aria-pressed="true">모든 종류</button>'+CATS.map(function(c,i){return '<button type="button" data-c="'+i+'" aria-pressed="false">'+c[0]+'</button>';}).join('');
+  $('cats').onclick=function(e){
+    var b=e.target.closest('button');if(!b)return;cat=+b.dataset.c;
+    [].forEach.call(this.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b);});filter();
+  };
   // show every product at once when the list is small enough to scroll comfortably
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting&&!$('more').hidden)more();},{rootMargin:'600px'}).observe($('more'));}
   fetch('/shop/products.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{items:[]};}).catch(function(){return {items:[]};}).then(function(j){
@@ -209,6 +222,11 @@ footer a{color:#fcd34d}
     if(j.updated)$('upd').textContent='상품 목록 갱신: '+j.updated;
     if(!all.length){$('grid').innerHTML='<p class="em">상품 목록을 불러오지 못했습니다. <a href="https://link.inpock.co.kr/hgy671001" target="_blank" rel="noopener" style="color:#fcd34d">인포크링크에서 보기 ↗</a></p>';return;}
     filter();
+    fetch('/shop/picks.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(p){
+      if(!p||!p.urls)return;var m={};all.forEach(function(n){m[n.url]=n;});
+      $('pgrid').innerHTML=p.urls.map(function(u){return m[u];}).filter(Boolean).map(card).join('');
+      $('picks').hidden=!($('pgrid').innerHTML&&src==='all'&&!q.trim()&&cat<0);
+    });
   });
 })();
 </script>
