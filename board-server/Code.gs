@@ -114,6 +114,7 @@ function doGet(e) {
   if (a === 'vc') return out_(visit_(String((e.parameter || {}).op || 'get')));
   if (a === 'ev') return out_(useHit_(String((e.parameter || {}).k || '')));
   if (a === 'usage') return out_(useStats_());
+  if (a === 'an') return out_(analytics_(e.parameter || {}));
   if (a === 'rates') {
     var r = loadRates_();
     return out_(r.ok ? r : { ok: false });
@@ -353,4 +354,50 @@ function useStats_() {
     } catch (x) {}
   });
   return { ok: true, today: Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd'), total: total, days: days };
+}
+
+// ===== csh2020.com·aoc-corp.com 익명 방문 통계 (2026-12-28) =====
+var ANALYTICS_SOURCES = ['direct', 'google', 'naver', 'daum', 'kakao', 'youtube', 'facebook', 'instagram', 'threads', 'tiktok', 'bing', 'other'];
+var ANALYTICS_DEVICES = ['mobile', 'tablet', 'desktop'];
+function analyticsEmpty_() { return { sessions: 0, pageviews: 0, sources: {}, landing: {}, pages: {}, events: {}, hours: {}, devices: {} }; }
+function analyticsPath_(value) { var path = String(value || '/').split('?')[0].split('#')[0]; path = path.replace(/[^A-Za-z0-9/_-]/g, '-').replace(/\/{2,}/g, '/'); if (path.length > 1) path = path.replace(/\/$/, ''); if (!path || path.charAt(0) !== '/') path = '/'; return path.slice(0, 90); }
+function analyticsInc_(obj, key, amount) { obj[key] = (Number(obj[key]) || 0) + (amount || 1); }
+function analyticsPage_(data, path) { if (!data.pages[path]) data.pages[path] = { views: 0, dwellSec: 0, dwellCount: 0, buckets: {} }; return data.pages[path]; }
+function analyticsBucket_(seconds) { if (seconds < 10) return 'under_10s'; if (seconds < 30) return '10_30s'; if (seconds < 60) return '30_60s'; if (seconds < 180) return '1_3m'; return 'over_3m'; }
+function analyticsRead_(site, day) { var raw = PropertiesService.getScriptProperties().getProperty('AN_' + site + '_' + day); if (!raw) return analyticsEmpty_(); try { var parsed = JSON.parse(raw); var empty = analyticsEmpty_(); Object.keys(empty).forEach(function (key) { if (parsed[key] == null) parsed[key] = empty[key]; }); return parsed; } catch (e) { return analyticsEmpty_(); } }
+function analyticsGet_(p) { var day = /^\d{8}$/.test(String(p.day || '')) ? String(p.day) : Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd'); if (p.site === 'all') return { ok: true, day: day, csh: analyticsRead_('csh', day), aoc: analyticsRead_('aoc', day) }; var site = p.site === 'aoc' ? 'aoc' : 'csh'; return { ok: true, day: day, site: site, data: analyticsRead_(site, day) }; }
+function analytics_(p) {
+  if (p.op === 'get') return analyticsGet_(p);
+  if (p.op !== 'hit') return { ok: false, error: 'unknown_op' };
+  var site = p.site === 'aoc' ? 'aoc' : p.site === 'csh' ? 'csh' : '';
+  var type = String(p.type || '');
+  if (!site || ['session', 'page', 'dwell', 'event'].indexOf(type) < 0) return { ok: false, error: 'invalid' };
+  var now = new Date();
+  var day = Utilities.formatDate(now, 'Asia/Seoul', 'yyyyMMdd');
+  var hour = Utilities.formatDate(now, 'Asia/Seoul', 'HH');
+  var path = analyticsPath_(p.path);
+  var props = PropertiesService.getScriptProperties();
+  var key = 'AN_' + site + '_' + day;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: false, busy: true };
+  try {
+    var data = analyticsRead_(site, day);
+    if (type === 'session') {
+      var source = ANALYTICS_SOURCES.indexOf(String(p.src || '')) >= 0 ? String(p.src) : 'other';
+      var device = ANALYTICS_DEVICES.indexOf(String(p.dev || '')) >= 0 ? String(p.dev) : 'desktop';
+      data.sessions += 1; analyticsInc_(data.sources, source); analyticsInc_(data.landing, path); analyticsInc_(data.devices, device); analyticsInc_(data.hours, hour);
+    } else if (type === 'page') {
+      data.pageviews += 1; analyticsPage_(data, path).views += 1;
+    } else if (type === 'dwell') {
+      var seconds = Math.max(0, Math.min(1800, Math.round(Number(p.sec) || 0)));
+      if (seconds >= 1) { var page = analyticsPage_(data, path); page.dwellSec += seconds; page.dwellCount += 1; analyticsInc_(page.buckets, analyticsBucket_(seconds)); }
+    } else if (type === 'event') {
+      var eventKey = String(p.k || '').replace(/[^a-z0-9_]/gi, '_').slice(0, 40);
+      if (eventKey) analyticsInc_(data.events, eventKey);
+    }
+    props.setProperty(key, JSON.stringify(data));
+    var cutoff = Utilities.formatDate(new Date(Date.now() - 120 * 864e5), 'Asia/Seoul', 'yyyyMMdd');
+    props.getKeys().forEach(function (propertyKey) { var match = /^AN_(csh|aoc)_(\d{8})$/.exec(propertyKey); if (match && match[2] < cutoff) props.deleteProperty(propertyKey); });
+    return { ok: true };
+  } finally { lock.releaseLock(); }
 }
