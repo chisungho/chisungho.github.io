@@ -769,6 +769,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="sijinNote"></p>
     </div>
     <div class="card">
+      <h2>이사 방위·손 없는 날 풀이 <span class="sub">大將軍方 · 三殺方 · 太白殺 · 올해 방향과 가까운 날짜</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">이사나 집수리를 앞두고 옛사람이 살피던 방향과 날짜를 모았습니다. 해마다 바뀌는 방위는 누구에게나 같고, 귀인 방향과 날짜의 합·충은 내 일주에 견주어 봅니다.</p>
+      <div id="bangBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="bangNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1684,6 +1690,25 @@ function render(r){
    out.push(box(`<b>천을귀인 시간</b> — ${GWI.map(tm).join(' · ')}. 도움을 청하거나 사람을 만나기 좋은 때로 봅니다.`));
    $('sijinBox').innerHTML=out.join('');
    $('sijinNote').innerHTML='태어난 시간을 몰라도 볼 수 있습니다. 시간대 글자는 그 속의 중심 글자(정기) 하나로만 견주었습니다. 우리나라 표준시는 실제 해의 위치와 30분쯤 차이가 나서, 자시를 밤 11시 30분부터로 보는 곳도 있습니다. 한밤중과 새벽에 드는 시간은 일부러 깨어 있지 말고 푹 쉬세요. 재미·참고용으로 봐 주세요.';}
+
+  {// 이사 방위·손 없는 날 (해의 지지 + 음력 날짜 + 일주)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const dz=P.d[1], DIR=['북쪽','북동쪽','북동쪽','동쪽','남동쪽','남동쪽','남쪽','남서쪽','남서쪽','서쪽','북서쪽','북서쪽'];
+   const DJG=['서쪽','북쪽','동쪽','남쪽'], SAM=['남쪽','동쪽','북쪽','서쪽']; // 대장군: 해자축·인묘진·사오미·신유술 / 삼살: 신자진·사유축·인오술·해묘미
+   const now=new Date(), md=(now.getMonth()+1)*100+now.getDate(), sy=now.getFullYear()-(md<204?1:0), out=[];
+   out.push(box('<b>해마다 바뀌는 방위</b> — '+[0,1,2].map(i=>{const Y=sy+i,g=((Y-4)%10+10)%10,z=((Y-4)%12+12)%12,a=DJG[Math.floor(((z+1)%12)/3)],b=SAM[z%4];
+     return `${Y}년 ${GK[g]}${ZK[z]}(${GAN[g]}${ZHI[z]})년: 대장군방 <b>${a}</b>, 삼살방 <b>${b}</b>`;}).join(' / ')+'. 옛사람은 이 두 방향으로 이사하거나 집을 고치는 일을 되도록 피했습니다.'));
+   const GWI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][dg];
+   out.push(box(`<b>내 귀인 방향</b> — 일간 ${GK[dg]}(${GAN[dg]})의 천을귀인은 ${GWI.map(z=>`${ZK[z]}(${ZHI[z]}) ${DIR[z]}`).join(', ')}입니다. 도움을 주는 사람이 있는 방향으로 보아, 책상이나 자리를 정할 때 참고했습니다.`));
+   const klc=new KoreanLunarCalendar(), W='일월화수목금토', days=[];
+   for(let i=0;i<60&&days.length<8;i++){const t=new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()+i,12)),y=t.getUTCFullYear(),m=t.getUTCMonth()+1,d=t.getUTCDate();
+     if(!klc.setSolarDate(y,m,d))break;const l=klc.getLunarCalendar();if(![9,0].includes(l.day%10))continue;
+     const e=ec(t,1),z=ZHI.indexOf(e.getDayZhi()),tag=z===(13-dz)%12&&z!==dz?' <b>내 일지와 합</b>':z===(dz+6)%12?' <b>내 일지와 충</b>':'';
+     days.push(`${m}월 ${d}일(${W[t.getUTCDay()]}) 음력 ${l.intercalation?'윤':''}${l.month}.${l.day} ${GK[GAN.indexOf(e.getDayGan())]}${ZK[z]}일${tag}`);}
+   if(days.length)out.push(box(`<b>가까운 손 없는 날</b> — ${days.join(' / ')}`));
+   out.push(box(`<b>손이 있는 방향</b> — 음력 끝자리가 1·2인 날은 동쪽, 3·4는 남쪽, 5·6은 서쪽, 7·8은 북쪽에 '손'이 있다고 보고, 9·0인 날에는 없다고 여겼습니다. 내 일지 글자 ${ZK[dz]}(${ZHI[dz]})에 합이 되는 날은 순하게, 충이 되는 날은 바쁘고 움직임이 많은 날로 봅니다.`));
+   $('bangBox').innerHTML=out.join('');
+   $('bangNote').innerHTML='방향은 지금 사는 집에서 바라본 쪽을 기준으로 합니다. 해는 입춘(2월 4일 무렵)에 바뀌는 것으로 봅니다. 손 없는 날은 이사 업체 예약이 몰려 비용이 오르기도 하니, 형편에 맞는 날을 고르는 편이 실속 있습니다. 민간 풍속으로 전해 온 이야기라 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
