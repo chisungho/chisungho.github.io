@@ -3,7 +3,7 @@
    MapLibre + OpenStreetMap 계열 서비스를 끼운다. 한국판을 새로 올려도 이 파일은 그대로 쓴다. */
 import PLACES from './places.js?v=20261224224346';
 
-const APP = '/dobojido/', TITLE = '도보지도 · 해외판';
+const APP = new URL('../', location.href).href, TITLE = '도보지도 · 해외판'; // 앱인토스 번들: 이 페이지(…/world/)의 한 단계 위가 한국판
 const STYLE = 'https://tiles.openfreemap.org/styles/liberty';
 const VALHALLA = 'https://valhalla1.openstreetmap.de/route';
 const OVERPASS = 'https://overpass-api.de/api/interpreter';
@@ -281,13 +281,14 @@ class CustomOverlay {
   }
   setMap(m) { if (m) this.m.addTo(gl); else this.m.remove(); }
 }
+const DASH = { shortdash: [1.4, 1.8], dashed: [2, 2], longdash: [4, 2] };
 class Polyline {
   constructor(o) {
     this.id = `walk-line-${++seq}`; this.live = true;
     whenStyled(() => {
       if (!this.live) return;
       gl.addSource(this.id, { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: o.path.map(pt) } } });
-      gl.addLayer({ id: this.id, type: 'line', source: this.id, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': o.strokeWeight, 'line-color': o.strokeColor, 'line-opacity': o.strokeOpacity } });
+      gl.addLayer({ id: this.id, type: 'line', source: this.id, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-width': o.strokeWeight, 'line-color': o.strokeColor, 'line-opacity': o.strokeOpacity, ...(DASH[o.strokeStyle] ? { 'line-dasharray': DASH[o.strokeStyle] } : {}) } });
     });
   }
   setMap(m) { if (m) return; this.live = false; if (gl.getLayer(this.id)) { gl.removeLayer(this.id); gl.removeSource(this.id); } }
@@ -307,6 +308,15 @@ document.head.append = (...n) => {                 // 카카오 지도 스크립
 /* ---------- 음성: 한국어 목소리가 못 읽는 글자(한자·가나·태국어 등)는 빼고 읽는다 ---------- */
 const FOREIGN = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Arabic}\p{Script=Cyrillic}\p{Script=Hebrew}\p{Script=Greek}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}\p{Script=Devanagari}]/u;
 const forVoice = (t) => t.split(' ').filter((w) => !FOREIGN.test(w)).join(' ').replace(/ +([.,])/g, '$1');
+// 산행 안내 음성: 가까운 명소가 속한 나라의 말을 고른다. 준비된 언어가 없는 나라는 영어.
+const LANG_OF = { 일본: 'ja', 대만: 'zh', 홍콩: 'zh', 중국: 'zh', 마카오: 'zh', 베트남: 'vi', 태국: 'th', 이탈리아: 'it', 프랑스: 'fr', '스페인·포르투갈': 'es', 인도네시아: 'id' };
+window.doboGuideLang = (x, y) => {
+  const k = Math.cos(y * Math.PI / 180); let best = null;
+  for (const p of PLACES) { const d = Math.hypot((p[1] - x) * k, p[2] - y); if (!best || d < best.d) best = { d, g: p[3] }; }
+  if (best && best.g === '스페인·포르투갈' && x < -6.5 && y < 42) return 'en';   // 포르투갈
+  return best && best.d < 9 ? LANG_OF[best.g] || 'en' : 'en';
+};
+window.doboVoiceText = (t) => forVoice(t) || '안내';
 const src = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'src');
 Object.defineProperty(HTMLMediaElement.prototype, 'src', { ...src, set(v) {
   const m = /^(https:\/\/walk-api\.[^?]+\/tts\?q=)(.+)$/.exec(v);
@@ -316,16 +326,18 @@ Object.defineProperty(HTMLMediaElement.prototype, 'src', { ...src, set(v) {
 /* ---------- 화면 꾸미기와 시작 ---------- */
 function dress() {
   const bar = document.querySelector('.webbar');
-  if (bar) { bar.querySelector('span').textContent = TITLE; const t = bar.querySelector('.toss'); if (t) { t.textContent = '🇰🇷 한국판'; t.href = APP; t.removeAttribute('target'); } bar.querySelector('.world')?.remove(); }
+  if (bar) { bar.querySelector('span').textContent = TITLE; let t = bar.querySelector('.toss'); if (!t) { t = document.createElement('a'); t.className = 'toss'; bar.append(t); } t.textContent = '🇰🇷 한국판'; t.href = APP; t.removeAttribute('target'); bar.querySelector('.world')?.remove(); }
   const w = document.createElement('div'); w.className = 'wbar';
   const sel = document.createElement('select'); sel.setAttribute('aria-label', '여행지 고르기');
   sel.append(new Option('🌏 여행지 고르기 (산책 코스 바로 보기)', ''), ...[...new Set(PLACES.map((p) => p[3]))].map((g) => { const o = document.createElement('optgroup'); o.label = g; o.append(...PLACES.filter((p) => p[3] === g).map((p) => new Option(p[0], p[0]))); return o; }));
   sel.value = city ? city[0] : '';
   sel.onchange = () => { if (sel.value) location.href = `${location.pathname}?city=${encodeURIComponent(sel.value)}`; };
   const tip = document.createElement('p'); tip.textContent = '목록에 없는 곳도 전 세계 어디나 돼요. 출발 칸에 지명을 쓰고 키보드의 검색(Enter)을 누르거나, 지도를 누르세요.';
-  w.append(sel, tip); bar ? bar.after(w) : document.body.prepend(w);
+  w.append(sel, tip);
+  const slot = $('worldSlot');                    // 새 화면(구글플레이·홈페이지)은 자리를 따로 둔다
+  if (slot) { slot.hidden = false; slot.append(w); } else if (bar) bar.after(w); else document.body.prepend(w);
   const ask = document.querySelector('#ask p');
-  if (ask) ask.textContent = '위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 해외 지도 서비스(OpenStreetMap 계열)에 전달하고, 저희는 저장하지 않아요.';
+  if (ask) ask.textContent = '위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 해외 지도 서비스(OpenStreetMap 계열)에 전달하고, 저희 서버에는 저장하지 않아요. 걸은 기록은 이 기기에만 남아요.';
   const n = document.createElement('p'); n.className = 'wnote';
   n.innerHTML = '나라에 따라 길·가게 정보가 실제와 다를 수 있으니 현장 표지판을 먼저 확인해 주세요. 중국은 정보가 적어요.<br>지도·장소 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 기여자</a> · 지도 화면 OpenFreeMap · 길찾기 Valhalla(FOSSGIS) · 검색 Nominatim·Photon·Wikidata';
   document.querySelector('main .side')?.append(n);
@@ -351,8 +363,8 @@ function begin() {
 }
 try {
   const doc = new DOMParser().parseFromString(await (await realFetch(APP, { cache: 'no-cache' })).text(), 'text/html');
-  const css = [...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href'));
-  const js = doc.querySelector('script[type="module"][src]').getAttribute('src');
+  const css = [...doc.querySelectorAll('link[rel="stylesheet"]')].map((l) => new URL(l.getAttribute('href'), APP).href);
+  const js = new URL(doc.querySelector('script[type="module"][src]').getAttribute('src'), APP).href;
   await Promise.all(css.map((h) => new Promise((ok) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.onload = l.onerror = ok; realAppend(l); })));
   doc.querySelectorAll('body script').forEach((s) => s.remove());
   $('wfail').remove();
@@ -362,5 +374,5 @@ try {
   begin();
 } catch (e) {
   console.error(e);
-  const f = $('wfail'); if (f) f.innerHTML = '해외판을 열지 못했어요. 잠시 뒤에 다시 시도해 주세요.<br><a href="/dobojido/">한국판으로 가기</a>';
+  const f = $('wfail'); if (f) f.innerHTML = `해외판을 열지 못했어요. 잠시 뒤에 다시 시도해 주세요.<br><a href="${APP}">한국판으로 가기</a>`;
 }

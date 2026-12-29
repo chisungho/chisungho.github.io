@@ -1,0 +1,35 @@
+/* 홈페이지판 오프라인 저장. 이 폴더(/dobojido/) 안의 화면·코스 자료만 맡고, 지도·길찾기 서버는 건드리지 않는다. */
+const NAME = 'dobojido-v10.4';
+const DATA = ['trails-index.json', 'trails-kr.json', ...['chungcheong', 'gangwon', 'gyeongsang', 'jeju', 'jeolla', 'long', 'sudo'].map((r) => `kr-courses-${r}.json`), 'hike/index.json', 'hike/signs.json', 'hike/places.json', 'pack/version.json'].map((f) => `./data/${f}`)
+  .concat(['start', 'sign', 'straight', 'left', 'right', 'half', 'summit', 'arrive', 'off', 'back', 'sunset', 'shelter', 'emergency', 'rest', 'resume', 'point', 'number', ...'01234567'.split('').map((n) => 'k' + n), ...'0123456789'.split('').map((n) => 'n' + n)].map((n) => `./voice/ko/${n}.mp3`));
+const key = (url) => { const u = new URL(url); return u.origin + u.pathname; };   // ?v= 등은 빼고 저장
+
+self.addEventListener('install', (e) => e.waitUntil((async () => {
+  const c = await caches.open(NAME), page = await fetch('./', { cache: 'reload' });
+  const html = await page.clone().text();
+  await c.put(key(self.registration.scope), page);
+  const files = [...html.matchAll(/(?:src|href)="(\.\/(?:assets\/|region\.js|dobojido-logo|manifest)[^"]*)"/g)].map((m) => m[1]);
+  await Promise.all([...new Set([...files, ...DATA])].map(async (f) => { const r = await fetch(f); if (r.ok) await c.put(key(r.url), r); }));
+  self.skipWaiting();
+})()));
+self.addEventListener('activate', (e) => e.waitUntil((async () => {
+  for (const n of await caches.keys()) if (n.startsWith('dobojido-') && n !== NAME) await caches.delete(n);
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', (e) => {
+  const u = new URL(e.request.url), scope = self.registration.scope;
+  if (e.request.method !== 'GET' || !u.href.startsWith(scope)) return;
+  const path = u.href.slice(scope.length).split(/[?#]/)[0];
+  if (path.startsWith('world/') || path.endsWith('hike-pack.json')) return;   // 해외판은 바깥 지도가 있어야 열리고, 자료 묶음은 받는 쪽이 따로 저장한다
+  e.respondWith((async () => {
+    const c = await caches.open(NAME);
+    const save = async () => { const r = await fetch(e.request); if (r.status === 200) await c.put(key(u.href), r.clone()).catch(() => {}); return r; };
+    const hit = (await c.match(key(u.href))) || (e.request.mode === 'navigate' && (path === '' || path === 'index.html') ? await c.match(key(scope)) : null);
+    if (!hit) return save();
+    if (path.startsWith('assets/')) return hit;               // 이름에 내용 표시가 있어 바뀌지 않는다
+    // 나머지는 새것 먼저. 신호가 약해 2.5초 안에 오지 않으면 저장해 둔 것으로 열고, 새것은 뒤에서 마저 받아 다음에 쓴다.
+    const net = save().then((r) => (r.ok ? r : hit), () => hit);
+    e.waitUntil(net);
+    return Promise.race([net, new Promise((ok) => setTimeout(ok, 2500, hit))]);
+  })());
+});

@@ -2,59 +2,58 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>도보지도(해외포함) - 30분 산책 코스·도보 길찾기·산행길 | 웹 버전</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="토스 미니앱 '도보지도'를 토스 앱 없이 웹 브라우저에서 바로 쓰는 웹 버전입니다. 현재 위치와 출발·도착지 검색으로 30분 산책 코스와 도보 길찾기, 주변 상권 전체 표시, 화면·한국어 음성 안내를 제공합니다. 산행 모드에서 등산로 지도와 내 GPX 파일 열기, 들머리까지 도보 길찾기를 쓸 수 있습니다.">
+<title>도보지도(해외포함) - 산책 코스·도보 길찾기·둘레길·산행길</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="내 자리에서 바로 만드는 산책 코스와 도보 길찾기, 전국 둘레길·올레길·산행길 358개 코스를 한국어 음성으로 안내하는 도보지도입니다. 119 위치 공유, 일몰 경고, 완주 도장, 고도 그래프와 GPX, 해외판 188곳을 로그인 없이 쓸 수 있어요.">
 <meta name="robots" content="index,follow">
-<meta name="theme-color" content="#02bc70">
+<meta name="theme-color" content="#12302a">
 <link rel="canonical" href="https://csh2020.com/dobojido/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="도보지도(해외포함)">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기·산행길">
-<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 도보지도 웹 버전. 주변 상권 전체 표시, 한국어 음성 길안내, 산행 모드 등산로·GPX까지.">
+<meta property="og:title" content="도보지도(해외포함) - 산책 코스·도보 길찾기·둘레길·산행길">
+<meta property="og:description" content="내 자리에서 만드는 산책 코스와 전국 358개 둘레길·올레길·산행길을 한국어 음성으로 안내해요.">
 <meta property="og:url" content="https://csh2020.com/dobojido/">
 <meta property="og:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="도보지도(해외포함) - 웹에서 바로 쓰는 30분 산책 코스·도보 길찾기·산행길">
+<meta name="twitter:title" content="도보지도(해외포함) - 산책 코스·도보 길찾기·둘레길·산행길">
 <meta name="twitter:image" content="https://csh2020.com/dobojido/dobojido-logo.png">
 <link rel="icon" type="image/png" href="./dobojido-logo.png">
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
-<script src="/dobojido/region.js"></script>
-  <script type="module" crossorigin src="/dobojido/assets/index-Di5S7fbY.js"></script>
-  <link rel="stylesheet" crossorigin href="/dobojido/assets/index-BZzuoNdI.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<script src="./region.js"></script>
+  <script type="module" crossorigin src="./assets/index-BfTG7MSy.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-7vp2_sZ6.css">
 </head>
 <body>
-<style>.webbar>*{white-space:nowrap}.webbar i{font-style:normal}.webbar .sm{display:none}@media(max-width:480px){.webbar .lg{display:none}.webbar .sm{display:inline}}</style>
-<div class="webbar"><a href="/" target="_top">← <i class="lg">csh2020.com</i><i class="sm">홈</i></a><span>도보지도(해외포함)</span><a class="world" href="/dobojido/world/">🌏 해외판</a><a class="toss" target="_top" href="intoss://dobojido">토스 앱<i class="lg">에서 열기</i></a></div>
-<main>
-<section class="map" aria-label="지도"><div id="map"></div>
-<div class="hik-switch" id="hikSwitch" role="group" aria-label="지도 모드: 도보, 산행, 둘레·올레">
-  <button type="button" id="hikWalk" aria-pressed="true">도보</button>
-  <button type="button" id="hikTrail" aria-pressed="false">산행</button>
-  <button type="button" id="hikCrs" aria-pressed="false">둘레·올레</button>
-</div>
-<button id="fullMapBtn" class="map-full-btn" type="button" aria-pressed="false">⛶ 전체화면</button><button id="shopScanBtn" class="map-fab" type="button">이 주변 상권 보기</button><div id="fsInfo" class="fs-info" hidden></div><p id="mapMsg">지도를 불러오는 중이에요.</p>
-<div id="regionBanner" class="region-banner" role="status" aria-live="polite" hidden>
-  <span id="regionBannerText"></span>
-  <button type="button" id="regionBannerGo" class="rb-go" hidden>코스 선택</button>
-  <button type="button" id="regionBannerClose" class="rb-close" aria-label="안내 닫기">✕</button>
-</div>
-<button type="button" id="v9Fab" class="v9-fab" aria-haspopup="dialog" aria-controls="v9Sheet">🧰 도구</button>
-<div id="v9SunBadge" class="v9-sun-badge" role="status" hidden></div>
-<div id="v9OffBadge" class="v9-off-badge" role="alert" hidden></div>
-<div id="v9Toast" class="v9-toast" role="status" aria-live="polite" hidden></div>
-<div id="v9ResumeBanner" class="v9-resume" role="status" aria-live="polite" hidden></div>
+<main data-tab="map">
+<section class="map" aria-label="지도">
+  <div id="map"></div>
+  <button type="button" id="searchPill" class="search-pill ic i-search"><span>어디까지 걸어갈까요?</span></button>
+  <button type="button" id="pillMic" class="pill-mic ic i-mic" aria-label="말로 찾기"></button>
+  <div class="map-tools" role="group" aria-label="지도 도구">
+    <button type="button" id="sosBtn" class="mt sos" aria-label="긴급 단추">112</button>
+    <button type="button" id="voiceToggle" class="mt ic i-sound" aria-pressed="true" aria-label="음성 안내"></button>
+    <button type="button" id="facBtn" class="mt ic i-toilet" aria-label="화장실·편의점 찾기"></button>
+    <button type="button" id="fullMapBtn" class="mt ic i-expand" aria-pressed="false" aria-label="지도 크게 보기"></button>
+    <button type="button" id="follow" class="mt ic i-locate" aria-label="내 위치로 이동"></button>
+  </div>
+  <button id="shopScanBtn" class="map-fab" type="button">이 주변 가게 보기</button>
+  <div id="fsInfo" class="fs-info" hidden></div>
+  <p id="mapMsg">지도를 불러오는 중이에요.</p>
+  <div id="offNote" class="off-note" role="status" hidden><span>인터넷이 끊겨 약도로 보여 드려요. 코스 선과 내 위치는 그대로 나와요.</span><button type="button" id="offRetry">지도 다시 받기</button></div>
+  <div id="regionBanner" class="region-banner" role="status" aria-live="polite" hidden>
+    <span id="regionBannerText"></span>
+    <button type="button" id="regionBannerGo" class="rb-go" hidden>코스 선택</button>
+    <button type="button" id="regionBannerClose" class="rb-close" aria-label="안내 닫기">✕</button>
+  </div>
+  <div id="v9SunBadge" class="v9-sun-badge" role="status" hidden></div>
+  <div id="v9OffBadge" class="v9-off-badge" role="alert" hidden></div>
 </section>
+<div class="sheet" id="sheet">
+<button type="button" class="grip" id="grip" aria-label="목록 크기 바꾸기" aria-expanded="true"><i></i></button>
 <div class="side">
-<div class="top-row pl">
-  <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">산책 코스</label><label><input type="radio" name="mode" value="nav">길찾기</label></div>
-  <button id="voiceToggle" type="button" class="voice-btn" aria-pressed="true">🔊 음성 켜짐</button>
-</div>
-<div class="walk-chips pl" id="walkTrails" role="group" aria-label="둘레길·올레길 보기">
-  <button type="button" class="wchip" data-kind="dulle">🌿 둘레길</button>
-  <button type="button" class="wchip" data-kind="olle">🌊 올레길</button>
-</div>
+<div id="worldSlot" class="pl" hidden></div>
 <section id="hikPanel" class="hik-panel" hidden>
   <header class="hik-head">
     <h1>산행길</h1>
@@ -67,7 +66,7 @@
   </div>
   <div class="hik-chips" id="hikAreas" role="group" aria-label="대표 산으로 이동"></div>
   <div class="crs-block">
-    <h2 class="crs-h">탐방로 번호별 코스 <span id="hikCourseCount" class="count-badge">0</span> <button type="button" id="hikChainToggle" class="chain-toggle" aria-pressed="false">🔗 코스 이어선택</button></h2>
+    <h2 class="crs-h">탐방로 번호별 코스 <span id="hikCourseCount" class="count-badge">0</span> <button type="button" id="hikChainToggle" class="chain-toggle" aria-pressed="false">코스 이어선택</button></h2>
     <div id="hikChainBar" class="chain-bar" hidden></div>
     <div id="hikCourses" class="course-list"></div>
     <div id="hikCourseDetail" class="course-detail" hidden></div>
@@ -80,17 +79,18 @@
     <button type="button" id="hikWalkTo" class="hik-main-btn">들머리까지 도보 길찾기</button>
   </div>
   <div class="hik-legend">
-    <button type="button" id="hikLegendBtn" class="hik-legend-btn" aria-expanded="false" aria-controls="hikLegend">난이도 색상 범례 <span aria-hidden="true">▾</span></button>
+    <button type="button" id="hikLegendBtn" class="hik-legend-btn" aria-expanded="false" aria-controls="hikLegend">난이도 보는 법 <span aria-hidden="true">▾</span></button>
     <ul id="hikLegend" hidden>
-      <li><i style="background:#16A34A"></i>쉬움 · 산책로</li>
-      <li><i style="background:#EA580C"></i>보통 (산행로)</li>
-      <li><i style="background:#DC2626"></i>어려움 · 험로</li>
-      <li><i style="background:#0F766E"></i>난이도 미분류</li>
+      <li><i class="lg-easy"></i>쉬움 (실선)</li>
+      <li><i class="lg-mod"></i>보통 (긴 점선)</li>
+      <li><i class="lg-hard"></i>어려움 (짧은 점선)</li>
+      <li><i style="background:#0F766E"></i>난이도 정보 없음</li>
       <li><i style="background:#7C3AED"></i>내 GPX 파일</li>
     </ul>
   </div>
-  <p class="hik-safety">산불조심기간 입산통제·폐쇄 구간은 실시간 반영되지 않으며, 산간 통신 음영 지역에서는 오프라인 지도를 함께 준비하세요.</p>
-  <p class="hik-src">산행길 자료 © OpenStreetMap 기여자 (ODbL) · 실시간 조회 Overpass API</p>
+  <p class="hik-safety">산불조심기간 입산통제와 폐쇄 구간은 여기에 바로 반영되지 않아요. 떠나기 전에 아래에서 확인해 주세요.</p>
+  <p class="hik-links"><a href="https://www.knps.or.kr" target="_blank" rel="noopener">국립공원공단 탐방 통제</a><a href="https://www.forest.go.kr" target="_blank" rel="noopener">산림청 입산 통제</a></p>
+  <p class="hik-src">산행길·표지판 자료 © OpenStreetMap 기여자 (ODbL), Overture Maps · 고도 Terrain Tiles · 실시간 조회 Overpass API</p>
 </section>
 <section id="crsPanel" class="hik-panel" hidden>
   <header class="hik-head">
@@ -102,61 +102,106 @@
     <select id="crsRegion" aria-label="권역 고르기"></select>
   </div>
   <div class="hik-chips" id="crsCats" role="group" aria-label="길 종류 선택"></div>
-  <div class="chain-row"><button type="button" id="crsChainToggle" class="chain-toggle" aria-pressed="false">🔗 코스 이어선택</button></div>
+  <div class="chain-row"><button type="button" id="crsChainToggle" class="chain-toggle" aria-pressed="false">코스 이어선택</button></div>
   <div id="crsChainBar" class="chain-bar" hidden></div>
   <div id="crsCourses" class="course-list"></div>
   <div id="crsCourseDetail" class="course-detail" hidden></div>
   <p class="hik-src">전국 둘레·올레·트레킹 자료 © OpenStreetMap 기여자 (ODbL) · Overpass API 2026-12-27 조회 · 두루누비·산림청 자료 미포함</p>
 </section>
-<section class="pl">
-<div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여주고 길과 주변 상권을 찾는 데만 써요. 카카오맵에 전달하고, 저장하지 않아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
-<div class="f"><label for="from">출발</label><input id="from" type="search" autocomplete="off" placeholder="장소나 주소"><button id="gps">현재 위치</button></div>
-<div class="sug" id="fromSug" hidden></div>
-<p id="gst" aria-live="polite"></p>
-<div class="n"><div class="f t"><label for="to">도착</label><input id="to" type="search" autocomplete="off" placeholder="장소나 주소, 또는 지도 누르기"></div><div class="sug" id="toSug" hidden></div></div>
+<div id="quick" class="quick pl" role="group" aria-label="바로 가기"></div>
+<section class="pl plan">
+  <div class="seg" id="tabs"><label><input type="radio" name="mode" value="walk">한 바퀴 산책</label><label><input type="radio" name="mode" value="nav">목적지까지</label></div>
+  <div id="ask"><b>현재 위치에서 출발할까요?</b><p>위치는 지도를 보여 주고 길과 주변 가게를 찾을 때만 지도 서비스(카카오)에 보내요. 저희 서버에는 저장하지 않고, 걸은 기록은 이 기기에만 남아요.</p><div class="go"><button id="askNo">직접 입력하기</button><button id="askYes" class="p">현재 위치 쓰기</button></div></div>
+  <div class="route-box">
+    <div class="f"><label for="from">출발</label><input id="from" type="search" autocomplete="off" placeholder="장소나 주소"><button id="gps" class="ic i-locate" aria-label="현재 위치로 출발"></button></div>
+    <div class="sug" id="fromSug" hidden></div>
+    <p id="gst" aria-live="polite"></p>
+    <div class="n"><div class="f t"><label for="to">도착</label><input id="to" type="search" autocomplete="off" placeholder="장소나 주소, 또는 지도 누르기"></div><div class="sug" id="toSug" hidden></div><div id="recent" class="recent" role="group" aria-label="최근 도착지" hidden></div></div>
+  </div>
 </section>
 <fieldset class="w pl"><legend>산책 시간</legend><div class="seg" id="mins"></div></fieldset>
+<fieldset class="w pl"><legend>오늘은 어떻게 걸을까요?</legend><div class="taste" id="taste"></div></fieldset>
 <header><h1 id="title"></h1><p id="sum" aria-live="polite"></p><button id="retry" class="line pl" hidden>다시 시도하기</button></header>
 <section class="n pl" id="routeBox" hidden><h2>길 고르기</h2><div id="routes"></div></section>
-<div class="go pl" id="goPlan" hidden><button id="other" class="w">다른 코스</button><button id="start" class="p"></button></div>
 <section id="walk" hidden>
-  <div class="walk-top">
-    <p id="now" aria-live="polite"></p>
-    <button id="replayGuide" type="button" class="mini-white">🔊 다시 듣기</button>
-  </div>
-  <p id="guideLine" class="guide-line"></p>
-  <p id="after"></p>
-  <div class="bar"><i id="fill"></i></div>
-  <p id="left"></p>
-  <div id="poiToast" class="poi-toast" hidden>
-    <b id="poiTitle"></b>
-    <p id="poiDesc"></p>
+  <div class="sign" id="sign" data-dir="go">
+    <span class="sign-ic" aria-hidden="true"></span>
+    <div><p id="now" aria-live="polite"></p><p id="after"></p></div>
   </div>
   <p id="warn" aria-live="polite" hidden></p>
-  <div class="v9-walk-tools">
-    <button type="button" id="v9Rest" class="v9-rest-btn">⏸ 휴식</button>
-    <button type="button" id="v9AlertBtn" class="v9-alert-btn" aria-pressed="true">🔔 이탈 경고음 켜짐</button>
-  </div>
   <p id="v9PausedNote" class="v9-paused-note" hidden></p>
-  <div class="go"><button id="stop">그만하기</button><button id="follow" class="p">내 위치 보기</button></div>
-  <p class="tip">걸을 때는 주변을 먼저 살펴 주세요. 화면을 켜 둔 동안에만 안내해요.</p>
+  <dl class="stats"><div><dt>남은 거리</dt><dd id="left"></dd></div><div><dt>남은 시간</dt><dd id="leftT"></dd></div><div><dt>도착 예정</dt><dd id="eta"></dd></div></dl>
+  <div class="bar"><i id="fill"></i></div>
+  <p id="guideLine" class="guide-line"></p>
+  <div class="walk-acts"><button type="button" id="walkMic" class="ic i-mic">말로 묻기</button><button type="button" id="soundOnly" class="ic i-sound" aria-pressed="false">소리만 듣기</button><button type="button" id="goBack" class="ic i-back">왔던 길로</button></div>
+  <div id="gridBox" class="grid-box" hidden>
+    <p><span>지금 위치의 국가지점번호</span><b id="gridNo"></b></p>
+    <button type="button" id="gridSay">번호 듣기</button><a href="tel:119">119 전화</a>
+  </div>
+  <div id="poiToast" class="poi-toast" hidden><b id="poiTitle"></b><p id="poiDesc"></p></div>
+  <p class="tip" id="walkTip"></p>
 </section>
 <p id="done" hidden></p>
+<section id="nearBox" class="pl" hidden><h2>가까운 둘레길과 산</h2><div id="nearList" class="near-list"></div></section>
 <section id="shopBox" class="shop-box">
   <div class="shop-head">
-    <h2>주변 상권 <span id="shopCount" class="count-badge">0</span></h2>
+    <h2>주변 가게 <span id="shopCount" class="count-badge">0</span></h2>
     <button id="shopRefresh" type="button" class="mini-btn">새로고침</button>
   </div>
-  <div id="shopCats" class="cat-chips" role="tablist" aria-label="상권 종류"></div>
-  <p id="shopMsg" class="shop-msg">지도 위치의 주변 상권을 불러오는 중이에요.</p>
+  <div id="shopCats" class="cat-chips" role="tablist" aria-label="가게 종류"></div>
+  <p id="shopMsg" class="shop-msg">지도 위치의 주변 가게를 불러오는 중이에요.</p>
   <ul id="shopList" class="shop-list"></ul>
 </section>
 <div id="opts" class="pl"><fieldset><legend>걷는 속도</legend><div class="seg" id="pace"></div></fieldset>
 <fieldset class="w"><legend>길 취향</legend><div class="seg" id="pref"></div></fieldset></div>
-<section id="stepBox" hidden><h2>가는 길 (포인트별 안내)</h2><ol id="steps"></ol></section>
-<section class="pl"><h2>산책 기록</h2><ul id="log"></ul></section>
+<section id="stepBox" hidden><h2>가는 길</h2><ol id="steps"></ol></section>
+</div>
+<div class="foot go pl" id="goPlan" hidden><button id="other" class="w">다른 코스</button><button id="start" class="p"></button></div>
+<div class="foot go" id="pickBar" hidden><p><b id="pickName"></b><small id="pickInfo"></small></p><button type="button" id="pickGo" class="p">따라가기</button></div>
+<div class="view" id="logView">
+  <h1>내 기록</h1>
+  <div id="logSum"></div>
+  <section><h2>찜한 코스</h2><div id="favList" class="near-list"></div></section>
+  <section><h2>걸은 기록</h2><ul id="log"></ul></section>
+  <section class="keep"><h2>기록 관리</h2><p>기록은 로그인 없이 이 기기에만 저장돼요. 휴대폰을 바꾸기 전에 백업해 두세요.</p>
+    <div class="keep-btns"><button type="button" id="bakSave" class="ic i-save">백업 파일 만들기</button><button type="button" id="bakLoad" class="ic i-load">백업 불러오기</button><button type="button" id="bakClear" class="ic i-trash danger">기록 모두 지우기</button></div>
+    <input type="file" id="bakFile" accept=".json,application/json" hidden></section>
+</div>
+<div class="view" id="moreView">
+  <h1>더보기</h1>
+  <div id="exMenu" class="ex-menu"></div>
+  <div id="hub"></div>
+  <button type="button" id="installBtn" class="row-link ic i-save web-only" hidden><b>홈 화면에 설치</b><small id="installSub">앱처럼 바로 열 수 있어요</small></button>
+  <a class="row-link ic i-globe" id="worldLink" href="./world/"><b>해외판으로 가기</b><small>여행지 188곳과 전 세계 산책 코스</small></a>
+  <section><h2>화면과 안내</h2>
+    <fieldset><legend>글자 크기</legend><div class="seg" id="uiSize"></div></fieldset>
+    <fieldset><legend>화면 밝기</legend><div class="seg" id="uiTheme"></div></fieldset>
+    <fieldset><legend>안내 방법</legend><div class="seg" id="uiMode"></div></fieldset>
+    <label class="sw app-only"><span><b>화면을 꺼도 안내</b><small>안내하는 동안 알림을 띄우고 위치를 계속 확인해요. 안내를 끝내면 함께 꺼져요.</small></span><input type="checkbox" id="uiBg"></label>
+    <label class="sw"><span><b>안내 중 화면 켜 두기</b><small>배터리를 더 써요.</small></span><input type="checkbox" id="uiAwake"></label>
+  </section>
+  <section class="kr-only"><h2>산길 자료</h2><p class="data-line">등산로·표지판·시설 <b id="dataDate"></b></p><button type="button" id="dataBtn" class="line">새 자료 확인</button></section>
+  <section><h2>알아 두기</h2>
+    <nav class="links"><a href="./legal/privacy.html">개인정보 처리방침</a><a href="./legal/location.html">위치정보 이용 안내</a><a href="./legal/sources.html">지도·자료 출처</a><a class="web-only" href="https://csh2020.com/" target="_top">csh2020.com 홈</a></nav>
+    <p class="ver">도보지도 <span id="ver"></span><br>제작·운영 주식회사 에이오씨</p></section>
+</div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="메뉴">
+  <button type="button" id="hikWalk" class="ic i-walk" aria-pressed="true">산책</button>
+  <button type="button" id="hikCrs" class="ic i-trail" aria-pressed="false">둘레길</button>
+  <button type="button" id="hikTrail" class="ic i-peak" aria-pressed="false">산행</button>
+  <button type="button" id="logTab" class="ic i-stamp" aria-pressed="false">기록</button>
+  <button type="button" id="v9Fab" class="ic i-more" aria-pressed="false">더보기</button>
+</nav>
+<div class="walkbar" id="walkbar" role="group" aria-label="안내 도구">
+  <button type="button" id="stop" class="ic i-stop">끝내기</button>
+  <button type="button" id="v9Rest" class="ic i-pause">휴식</button>
+  <button type="button" id="replayGuide" class="ic i-replay">다시 듣기</button>
+  <button type="button" id="v9AlertBtn" class="ic i-bell" aria-pressed="true">이탈음</button>
 </div>
 </main>
+<div id="v9Toast" class="v9-toast" role="status" aria-live="polite" hidden></div>
+<div id="v9ResumeBanner" class="v9-resume" role="status" aria-live="polite" hidden></div>
 <div id="v9Sheet" class="v9-sheet" role="dialog" aria-modal="true" aria-labelledby="v9SheetTitle" hidden>
   <div class="v9-sheet-card">
     <header class="v9-sheet-head">
@@ -166,6 +211,6 @@
     <div id="v9SheetBody" class="v9-sheet-body"></div>
   </div>
 </div>
-<script src="/track.js?v=20261228" data-site="csh" defer></script>
+<dialog id="askDlg" class="ask-dlg"><h2 id="askT"></h2><p id="askB"></p><form method="dialog"><button value="no" id="askN">취소</button><button value="ok" id="askO" class="p">확인</button></form></dialog>
 </body>
 </html>
