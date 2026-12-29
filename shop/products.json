@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 12:43",
+ "updated": "2026-12-29 14:43",
  "source": "https://link.inpock.co.kr/hgy671001",
  "items": [
   {
@@ -69476,6 +69476,116 @@
    "src": "naver",
    "srcName": "네이버 쇼핑",
    "note": "네이버 쇼핑 커넥트 활동으로, 판매 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141196,
+   "no": null,
+   "name": "H010 [광고] 아미아나 리조트 나트랑 (베트남 냐짱 5성급)",
+   "url": "https://naver.me/5AuByobW",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522964932.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141195,
+   "no": null,
+   "name": "H009 [광고] 그랑벨 호텔 스스키노 (일본 삿포로 3성급)",
+   "url": "https://naver.me/xWIftZPr",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522964063.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141194,
+   "no": null,
+   "name": "H008 [광고] 칸데오 호텔 오사카 난바 (일본 오사카 4성급)",
+   "url": "https://naver.me/GlRd2pQg",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522963212.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141193,
+   "no": null,
+   "name": "H007 [광고] 썬샤인 시티 프린스 호텔 (일본 도쿄 4성급)",
+   "url": "https://naver.me/FM9NBpez",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522962368.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141191,
+   "no": null,
+   "name": "H006 [광고] 캐널 시티 후쿠오카 워싱턴 호텔 (일본 후쿠오카 3성급)",
+   "url": "https://naver.me/I5wY0HzQ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522961501.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141190,
+   "no": null,
+   "name": "H005 [광고] 체스터톤스속초 (강원 속초시 4성급)",
+   "url": "https://naver.me/539JfLFQ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522960644.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141189,
+   "no": null,
+   "name": "H004 [광고] 에벤에셀호텔 (제주 제주시 4성급)",
+   "url": "https://naver.me/xzHNjtfe",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522959723.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141188,
+   "no": null,
+   "name": "H003 [광고] 호텔골든데이지 서귀포오션 (제주 서귀포시 4성급)",
+   "url": "https://naver.me/xRgeJvuC",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522958896.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141187,
+   "no": null,
+   "name": "H002 [광고] 마티에 오시리아 (부산 기장군 4성급)",
+   "url": "https://naver.me/G6Rjl8bc",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522958073.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9141185,
+   "no": null,
+   "name": "H001 [광고] 신라스테이 광화문 (서울 종로구 4성급)",
+   "url": "https://naver.me/59lr9meJ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/29/2026-12-29-1798522957194.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
    "group": "numbered"
   },
   {
