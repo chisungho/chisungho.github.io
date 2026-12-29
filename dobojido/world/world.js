@@ -268,7 +268,12 @@ class KMap {
   getCenter() { const c = gl.getCenter(); return new LatLng(c.lat, c.lng); }
   setLevel(n) { gl.jumpTo({ zoom: zoomOf(n) }); }
   panTo(l) { gl.easeTo({ center: pt(l), duration: 350 }); }
-  setBounds(b, t = 0, r = 0, m = 0, l = 0) { gl.fitBounds(b.b, { padding: { top: t, right: r, bottom: m, left: l }, duration: 0, maxZoom: 17 }); }
+  /* 안내 중: 내 둘레 m미터를 가는 방향이 위로 오게 보여 준다(heading.js) */
+  around(l, way, m) {
+    const c = gl.getContainer(), px = Math.min(c.clientWidth, c.clientHeight) / 2 || 150;
+    gl.easeTo({ center: pt(l), bearing: way, zoom: Math.log2((78271.517 * Math.cos((l.getLat() * Math.PI) / 180) * px) / m), duration: 500 });
+  }
+  setBounds(b, t = 0, r = 0, m = 0, l = 0) { gl.fitBounds(b.b, { bearing: 0, padding: { top: t, right: r, bottom: m, left: l }, duration: 0, maxZoom: 17 }); }
   relayout() { gl.resize(); }
 }
 class CustomOverlay {
