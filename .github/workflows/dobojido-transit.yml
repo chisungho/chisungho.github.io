@@ -1,0 +1,68 @@
+# 도보지도 교통 자리 자료(역·정류장·터미널·공항)를 매주 살핀다. 원본(OpenStreetMap, Overture 배포본)이 새로 나왔으면 다시 만들어 지금 것과 비교하고,
+# 별일 없으면 홈페이지의 dobojido/data/transit 을 바꾼다. 크게 줄거나 꼭 있어야 할 역이 빠지면 바꾸지 않고 이슈로 알린다.
+# 원본 파일: aoc-corp 저장소 projects/dobojido-monorepo/scripts/transit (여기 있는 것은 사본)
+name: dobojido-transit
+on:
+  schedule:
+    - cron: '7 19 * * 0'   # 월요일 새벽 4시 7분(한국)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/dobojido-transit.yml', '.github/dobojido/**']
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency: dobojido-transit
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install pyarrow==27.0.0
+      - name: 살피고 만들기
+        id: run
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set +e
+          T="python .github/dobojido/transit.py"; W="$RUNNER_TEMP/work"
+          $T check; code=$?
+          if [ $code != 0 ] && [ $code != 10 ]; then exit $code; fi
+          # 새것이 없으면 여기서 끝낸다. 이 파일을 고쳤을 때(push)는 처음부터 끝까지 돌아가는지 확인하려고 이어서 만든다.
+          if [ $code = 0 ] && [ "$EVENT" != push ]; then echo "result=same" >> "$GITHUB_OUTPUT"; exit 0; fi
+          $T fetch --work "$W" && $T make --work "$W" || exit 1
+          $T diff --work "$W" --md "$RUNNER_TEMP/diff.md"; code=$?
+          if [ $code = 2 ]; then echo "result=stopped" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ $code = 0 ] || exit $code
+          $T apply --work "$W" || exit 1
+          echo "result=updated" >> "$GITHUB_OUTPUT"
+      - name: 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.run.outputs.result }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os
+          v = json.load(open('dobojido/data/transit/version.json'))
+          json.dump(dict(checked=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), result=os.environ['RESULT'], version=v['version']), open('dobojido/data/transit/checked.json', 'w'))
+          PY
+          git config user.name dobojido-transit
+          git config user.email actions@users.noreply.github.com
+          git add dobojido/data/transit
+          git commit -m "도보지도 교통 자료 점검: $RESULT"
+          for n in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((n * 5)); [ $n = 5 ] && exit 1; done
+          # 자동 작업이 올린 것은 홈페이지가 저절로 다시 만들어지지 않을 때가 있어 한 번 더 부탁한다
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - name: 바꾸지 않았거나 실패했으면 알리기
+        if: failure() || steps.run.outputs.result == 'stopped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "교통 자료를 바꾸지 않았습니다. 앱과 홈페이지는 쓰던 자료를 그대로 씁니다."; echo; [ -f "$RUNNER_TEMP/diff.md" ] && cat "$RUNNER_TEMP/diff.md" || echo "작업이 도중에 멈췄습니다."; echo; echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > "$RUNNER_TEMP/body.md"
+          n=$(gh issue list --search 'in:title "도보지도 교통 자료 점검"' --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file "$RUNNER_TEMP/body.md"; else gh issue create --title '도보지도 교통 자료 점검' --body-file "$RUNNER_TEMP/body.md"; fi
