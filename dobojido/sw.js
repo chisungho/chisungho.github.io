@@ -1,5 +1,5 @@
 /* 홈페이지판 오프라인 저장. 이 폴더(/dobojido/) 안의 화면·코스 자료만 맡고, 지도·길찾기 서버는 건드리지 않는다. */
-const NAME = 'dobojido-v10.8';
+const NAME = 'dobojido-v10.9';
 const DATA = ['trails-index.json', 'trails-kr.json', ...['chungcheong', 'gangwon', 'gyeongsang', 'jeju', 'jeolla', 'long', 'sudo'].map((r) => `kr-courses-${r}.json`), 'hike/index.json', 'hike/signs.json', 'hike/places.json', 'pack/version.json'].map((f) => `./data/${f}`);
 const key = (url) => { const u = new URL(url); return u.origin + u.pathname; };   // ?v= 등은 빼고 저장
 

@@ -22,36 +22,44 @@
 <link rel="apple-touch-icon" href="./dobojido-logo.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <script src="./region.js"></script>
-  <script type="module" crossorigin src="./assets/index-BleqEviz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B1egiNRz.css">
+  <script type="module" crossorigin src="./assets/index-B1pGYlun.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cs8NUwYz.css">
 </head>
 <body>
 <main data-tab="map">
-<section class="map" aria-label="지도">
-  <div id="map"></div>
+<div class="topbar" id="topbar">
   <button type="button" id="searchPill" class="search-pill ic i-search"><span>어디까지 걸어갈까요?</span></button>
   <button type="button" id="pillMic" class="pill-mic ic i-mic" aria-label="말로 찾기"></button>
-  <div class="map-tools" role="group" aria-label="지도 도구">
-    <button type="button" id="sosBtn" class="mt sos" aria-label="긴급 단추">112</button>
-    <button type="button" id="voiceToggle" class="mt ic i-sound" aria-pressed="true" aria-label="음성 안내"></button>
-    <button type="button" id="facBtn" class="mt ic i-toilet" aria-label="화장실·편의점 찾기"></button>
-    <button type="button" id="fullMapBtn" class="mt ic i-expand" aria-pressed="false" aria-label="지도 크게 보기"></button>
-    <button type="button" id="follow" class="mt ic i-locate" aria-label="내 위치로 이동"></button>
+  <div class="sign" id="sign" data-dir="go">
+    <span class="sign-ic" aria-hidden="true"></span>
+    <div><p id="now" aria-live="polite"></p><p id="after"></p></div>
   </div>
-  <button id="shopScanBtn" class="map-fab" type="button">이 주변 가게 보기</button>
   <div id="fsInfo" class="fs-info" hidden></div>
+  <div id="v9OffBadge" class="off-badge" role="alert" hidden></div>
+  <button type="button" id="sosBtn" class="sos" aria-label="긴급 단추">112</button>
+</div>
+<section class="map" aria-label="지도">
+  <div id="map"></div>
   <p id="mapMsg">지도를 불러오는 중이에요.</p>
-  <div id="offNote" class="off-note" role="status" hidden><span>인터넷이 끊겨 약도로 보여 드려요. 코스 선과 내 위치는 그대로 나와요.</span><button type="button" id="offRetry">지도 다시 받기</button></div>
+</section>
+<div class="under" id="under">
+  <button type="button" class="grip" id="grip" aria-label="목록 크기 바꾸기" aria-expanded="true"><i></i></button>
   <div id="regionBanner" class="region-banner" role="status" aria-live="polite" hidden>
     <span id="regionBannerText"></span>
     <button type="button" id="regionBannerGo" class="rb-go" hidden>코스 선택</button>
     <button type="button" id="regionBannerClose" class="rb-close" aria-label="안내 닫기">✕</button>
   </div>
-  <div id="v9SunBadge" class="v9-sun-badge" role="status" hidden></div>
-  <div id="v9OffBadge" class="v9-off-badge" role="alert" hidden></div>
-</section>
+  <div class="map-tools" role="group" aria-label="지도 도구">
+    <button type="button" id="voiceToggle" class="mt ic i-sound" aria-pressed="true"><span>소리</span></button>
+    <button type="button" id="facBtn" class="mt ic i-toilet" aria-label="화장실·편의점 찾기"><span>화장실</span></button>
+    <button type="button" id="shopScanBtn" class="mt ic i-shop" aria-label="이 주변 가게 보기"><span>가게</span></button>
+    <button type="button" id="fullMapBtn" class="mt ic i-expand" aria-pressed="false"><span>크게</span></button>
+    <button type="button" id="follow" class="mt ic i-locate" aria-label="내 위치로 이동"><span>내 위치</span></button>
+  </div>
+</div>
 <div class="sheet" id="sheet">
-<button type="button" class="grip" id="grip" aria-label="목록 크기 바꾸기" aria-expanded="true"><i></i></button>
+<div id="v9SunBadge" class="sun-note" role="status" hidden></div>
+<div id="offNote" class="off-note" role="status" hidden><span>인터넷이 끊겨 약도로 보여 드려요. 코스 선과 내 위치는 그대로 나와요.</span><button type="button" id="offRetry">지도 다시 받기</button></div>
 <div class="side">
 <div id="worldSlot" class="pl" hidden></div>
 <section id="hikPanel" class="hik-panel" hidden>
@@ -124,10 +132,6 @@
 <header><h1 id="title"></h1><p id="sum" aria-live="polite"></p><button id="retry" class="line pl" hidden>다시 시도하기</button></header>
 <section class="n pl" id="routeBox" hidden><h2>길 고르기</h2><div id="routes"></div></section>
 <section id="walk" hidden>
-  <div class="sign" id="sign" data-dir="go">
-    <span class="sign-ic" aria-hidden="true"></span>
-    <div><p id="now" aria-live="polite"></p><p id="after"></p></div>
-  </div>
   <p id="warn" aria-live="polite" hidden></p>
   <p id="v9PausedNote" class="v9-paused-note" hidden></p>
   <dl class="stats"><div><dt>남은 거리</dt><dd id="left"></dd></div><div><dt>남은 시간</dt><dd id="leftT"></dd></div><div><dt>도착 예정</dt><dd id="eta"></dd></div></dl>
