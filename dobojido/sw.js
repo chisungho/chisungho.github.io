@@ -1,5 +1,5 @@
 /* 홈페이지판 오프라인 저장. 이 폴더(/dobojido/) 안의 화면·코스 자료만 맡고, 지도·길찾기 서버는 건드리지 않는다. */
-const NAME = 'dobojido-v11.2.0';
+const NAME = 'dobojido-v11.6.0';
 const DATA = ['trails-index.json', 'trails-kr.json', ...['chungcheong', 'gangwon', 'gyeongsang', 'jeju', 'jeolla', 'long', 'sudo'].map((r) => `kr-courses-${r}.json`), 'hike/index.json', 'hike/signs.json', 'hike/places.json', 'pack/version.json', 'transit-kr.json'].map((f) => `./data/${f}`);
 const key = (url) => { const u = new URL(url); return u.origin + u.pathname; };   // ?v= 등은 빼고 저장
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url), scope = self.registration.scope;
   if (e.request.method !== 'GET' || !u.href.startsWith(scope)) return;
   const path = u.href.slice(scope.length).split(/[?#]/)[0];
-  if (path.startsWith('world/') || path.endsWith('hike-pack.json')) return;   // 해외판은 바깥 지도가 있어야 열리고, 자료 묶음은 받는 쪽이 따로 저장한다
+  if (path.startsWith('world/') || path.endsWith('hike-pack.json') || path.startsWith('data/walk/')) return;   // 해외판은 바깥 지도가 있어야 열리고, 자료 묶음과 걷는 길 조각은 받는 쪽이 따로 저장한다
   e.respondWith((async () => {
     const c = await caches.open(NAME);
     const save = async () => { const r = await fetch(e.request); if (r.status === 200) await c.put(key(u.href), r.clone()).catch(() => {}); return r; };
