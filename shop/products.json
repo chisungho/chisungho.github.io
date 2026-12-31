@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 12:43",
+ "updated": "2026-12-31 13:43",
  "source": "https://link.inpock.co.kr/hgy671001",
  "items": [
   {
@@ -71126,6 +71126,116 @@
    "src": "naver",
    "srcName": "네이버 쇼핑",
    "note": "네이버 쇼핑 커넥트 활동으로, 판매 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190641,
+   "no": null,
+   "name": "H030 [광고] 호텔 콜렉티브 (일본 나하 5성급)",
+   "url": "https://naver.me/5qLQGd0H",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685628514.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190640,
+   "no": null,
+   "name": "H029 [광고] 교토 우메코지 카덴쇼 (일본 교토 4성급)",
+   "url": "https://naver.me/xeFdZCNQ",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685627658.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190638,
+   "no": null,
+   "name": "H028 [광고] 더 솔즈베리 - YMCA 오브 홍콩 (홍콩 홍콩 4성급)",
+   "url": "https://naver.me/GZDdeSfX",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685626811.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190637,
+   "no": null,
+   "name": "H027 [광고] 타이베이 가든 호텔 (대만 타이베이 5성급)",
+   "url": "https://naver.me/G2Y4k70h",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685625411.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190636,
+   "no": null,
+   "name": "H026 [광고] 그랜드 센터 포인트 터미널 21 (태국 방콕 5성급)",
+   "url": "https://naver.me/FSvGTYqD",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685624519.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190635,
+   "no": null,
+   "name": "H025 [광고] 라마다 속초 호텔 (강원 속초시 4성급)",
+   "url": "https://naver.me/5746zdG0",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685623671.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190634,
+   "no": null,
+   "name": "H024 [광고] 호텔 휘슬락 제주 (제주 제주시 4성급)",
+   "url": "https://naver.me/5YoypjIo",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685622834.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190633,
+   "no": null,
+   "name": "H023 [광고] 호텔 더본 제주 (제주 서귀포시 4성급)",
+   "url": "https://naver.me/xllHg6Tg",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685622009.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190631,
+   "no": null,
+   "name": "H022 [광고] 신라스테이 해운대 (부산 해운대구 4성급)",
+   "url": "https://naver.me/GQGCQhLv",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685621160.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
+   "group": "numbered"
+  },
+  {
+   "id": 9190630,
+   "no": null,
+   "name": "H021 [광고] 서울올림픽파크텔 (서울 송파구 4성급)",
+   "url": "https://naver.me/GuC2Ssvo",
+   "img": "https://d13k46lqgoj3d6.cloudfront.net/2026/12/31/2026-12-31-1798685620295.webp?w=400",
+   "src": "travel",
+   "srcName": "여행",
+   "note": "네이버 여행 커넥트 활동으로, 예약 시 수수료를 받습니다.",
    "group": "numbered"
   },
   {
