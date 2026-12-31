@@ -787,6 +787,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="bjNote"></p>
     </div>
     <div class="card">
+      <h2>나에게 돌아오는 날 <span class="sub">六十日 · 내 일주가 다시 오는 날과 합·충이 드는 날</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">날마다 붙는 간지는 60일에 한 바퀴를 돕니다. 내가 태어난 날과 똑같은 간지가 언제 다시 오는지, 내 일주와 위아래로 짝이 맞거나 부딪치는 날은 언제인지 오늘부터 찾아 봅니다.</p>
+      <div id="dolBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="dolNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1786,6 +1792,25 @@ function render(r){
      nx?box(`<b>다시 돌아오는 ${q[0]}</b> — ${kd(nx.u)}입니다. 생일과 함께 한 해를 돌아보고 새로 마음먹기 좋은 날로 삼아 보세요.`):''
     ].join('');
     $('bjNote').innerHTML=(near?'절기가 바뀌는 때에서 하루 안에 태어났습니다. '+(r.known?'태어난 시각이 조금만 달라도 절기가 바뀔 수 있습니다. ':'태어난 시간을 몰라 낮 12시로 보았으니 바로 옆 절기일 수도 있습니다. '):'')+'날짜는 한국 시각 기준입니다. 절기의 모습에 빗대어 새로 풀어 쓴 이야기이며, 사주 여덟 글자의 풀이를 대신하지 않습니다. 재미·참고용으로 봐 주세요.';}}
+
+  {// 나에게 돌아오는 날 (60일 주기: 같은 일주 · 천지합 · 천극지충 · 천을귀인일)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const dz=P.d[1], W='일월화수목금토', now=new Date(), t0=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate(),12);
+   const nm=(g,z)=>`${GK[g]}${ZK[z]}(${GAN[g]}${ZHI[z]})`, at=i=>new Date(t0+i*864e5);
+   const day=i=>{const t=at(i);return `${t.getUTCFullYear()}년 ${t.getUTCMonth()+1}월 ${t.getUTCDate()}일(${W[t.getUTCDay()]})`+(i===0?' 오늘':'');};
+   const e=ec(at(0),1), g0=GAN.indexOf(e.getDayGan()), z0=ZHI.indexOf(e.getDayZhi());
+   const next=(g,z)=>{for(let i=0;i<60;i++)if((g0+i)%10===g&&(z0+i)%12===z)return i;return -1;};
+   const two=(g,z)=>{const i=next(g,z);return `<b>${day(i)}</b>, 그다음은 ${day(i+60)}`;};
+   const hg=(dg+5)%10, hz=(13-dz)%12, cg=(dg+6)%10, cz=(dz+6)%12, mg=(dg+4)%10;
+   const GWI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[6,2],[5,3],[5,3]][dg], gd=[];
+   for(let i=0;i<60&&gd.length<5;i++){const z=(z0+i)%12;if(GWI.includes(z)){const t=at(i);gd.push(`${t.getUTCMonth()+1}월 ${t.getUTCDate()}일(${W[t.getUTCDay()]}) ${GK[(g0+i)%10]}${ZK[z]}일`);}}
+   $('dolBox').innerHTML=[
+    box(`<b>내 일주 ${nm(dg,dz)}일이 다시 오는 날</b> — ${two(dg,dz)}입니다.<br>태어난 날의 기운이 겹치는 날이라 내 성격이 평소보다 또렷이 드러난다고 봅니다. 60일마다 오는 작은 생일로 삼아 지난 두 달을 돌아보기 좋습니다.`),
+    box(`<b>위아래가 모두 합하는 날 ${nm(hg,hz)}일</b> — ${two(hg,hz)}입니다.<br>천간은 천간끼리, 지지는 지지끼리 내 일주와 짝을 이루는 날입니다. 화해·부탁·첫 만남처럼 마음을 맞추는 일에 어울린다고 봅니다. 분위기에 이끌려 쉽게 약속하지 않도록 살피면 됩니다.`),
+    box(`<b>위아래가 부딪치는 날</b> — ${nm(cg,cz)}일은 ${day(next(cg,cz))}, ${nm(mg,cz)}일은 ${day(next(mg,cz))}입니다.<br>${nm(cg,cz)}일은 바깥에서 나를 누르는 모습, ${nm(mg,cz)}일은 내가 밀어붙이는 모습으로 봅니다. 나쁜 날이라기보다 움직임과 변동이 많은 날이니, 일정에 여유를 두고 말을 한 번 고르면 충분합니다.`),
+    box(`<b>가까운 천을귀인 날</b> — ${gd.join(' / ')}<br>일간 ${GK[dg]}(${GAN[dg]})에게 귀인이 되는 지지 ${GWI.map(z=>`${ZK[z]}(${ZHI[z]})`).join('·')}가 드는 날입니다. 조언을 구하거나 어려운 말을 꺼내기 좋은 날로 여겼습니다.`)
+   ].join('');
+   $('dolNote').innerHTML=`오늘은 ${nm(g0,z0)}일입니다. 날짜는 이 기기의 오늘을 기준으로 자정에 바뀌는 것으로 셉니다. 중요한 일정은 날의 간지보다 준비와 형편을 먼저 보고, 재미·참고용으로 봐 주세요.`;}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
