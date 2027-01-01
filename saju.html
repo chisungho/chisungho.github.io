@@ -793,6 +793,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="dolNote"></p>
     </div>
     <div class="card">
+      <h2>내 띠가 바뀌는 날 <span class="sub">立春 · 설날 · 띠를 세는 세 가지 기준</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">1월이나 2월에 태어난 사람은 띠가 헷갈리기 쉽습니다. 양력 1월 1일, 설날, 입춘 가운데 어느 날을 기준으로 삼느냐에 따라 띠가 어떻게 달라지는지 내 생일로 견주어 봅니다.</p>
+      <div id="ttiBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="ttiNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1811,6 +1817,29 @@ function render(r){
     box(`<b>가까운 천을귀인 날</b> — ${gd.join(' / ')}<br>일간 ${GK[dg]}(${GAN[dg]})에게 귀인이 되는 지지 ${GWI.map(z=>`${ZK[z]}(${ZHI[z]})`).join('·')}가 드는 날입니다. 조언을 구하거나 어려운 말을 꺼내기 좋은 날로 여겼습니다.`)
    ].join('');
    $('dolNote').innerHTML=`오늘은 ${nm(g0,z0)}일입니다. 날짜는 이 기기의 오늘을 기준으로 자정에 바뀌는 것으로 셉니다. 중요한 일정은 날의 간지보다 준비와 형편을 먼저 보고, 재미·참고용으로 봐 주세요.`;}
+
+  {// 내 띠가 바뀌는 날 (양력 1월 1일 · 설날 · 입춘 기준 비교)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'], COL=['푸른','붉은','누런','흰','검은'];
+   const gi=y=>((y-4)%10+10)%10, zi=y=>((y-4)%12+12)%12, tti=y=>`${COL[gi(y)>>1]} ${ANI[zi(y)]}띠`, gz=y=>`${GK[gi(y)]}${ZK[zi(y)]}년(${GAN[gi(y)]}${ZHI[zi(y)]})`;
+   const seol=y=>{const k=new KoreanLunarCalendar();if(!k.setLunarDate(y,1,1,false))return null;const c=k.getSolarCalendar();return `${c.month}월 ${c.day}일`;};
+   const ipU=y=>{const o=Lunar.fromYmd(y,1,1).getJieQiTable()['立春'];return Date.UTC(o.getYear(),o.getMonth()-1,o.getDay(),o.getHour()-8,o.getMinute(),o.getSecond());};
+   const ip=y=>{const d=new Date(ipU(y)+stdOffset(y,2,4)*3600e3);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일 ${d.getUTCHours()}시 ${d.getUTCMinutes()}분`;};
+   const by=r.solar.y, ly=r.lunarInfo.y, sy=gi(by)===P.y[0]?by:by-1, same=by===ly&&ly===sy;
+   const now=new Date(), ny=now.getFullYear(), cy=(now.getMonth()>1||(now.getMonth()===1&&now.getDate()>25))?ny+1:ny;
+   const why=same?`세 기준이 모두 ${tti(sy)}로 같습니다. 어디에서 띠를 묻든 헷갈릴 일이 없는 생일입니다.`
+    :ly===sy?`양력 해로만 세면 ${tti(by)}이지만, 설날과 입춘이 모두 오기 전에 태어났으므로 생활에서도 사주에서도 <b>${tti(sy)}</b>입니다.`
+    :ly<sy?`입춘은 지났고 설날은 오기 전에 태어났습니다. 집안 어른이 말하는 띠는 <b>${tti(ly)}</b>, 사주에서 보는 띠는 <b>${tti(sy)}</b>로 서로 다릅니다.`
+    :`설날은 지났고 입춘은 오기 전에 태어났습니다. 집안 어른이 말하는 띠는 <b>${tti(ly)}</b>, 사주에서 보는 띠는 <b>${tti(sy)}</b>로 서로 다릅니다.`;
+   const near=r.jie&&r.jie.birth!=null&&Math.abs(r.jie.birth-ipU(by))<864e5;
+   const sb=seol(by), sc=seol(cy);
+   $('ttiBox').innerHTML=[
+    box(`<b>기준마다 본 내 띠</b><br>양력 1월 1일 기준: ${tti(by)} · ${gz(by)}<br>설날 기준: ${tti(ly)} · ${gz(ly)}<br>입춘 기준(사주): <b>${tti(sy)} · ${gz(sy)}</b>`),
+    box(`<b>태어난 ${by}년의 두 경계</b> — ${sb?`설날은 ${sb}, `:''}입춘은 ${ip(by)}에 들었습니다.`),
+    box(`<b>풀어 보면</b> — ${why}`),
+    box(`<b>${cy}년 ${tti(cy)}는 언제부터일까요</b> — ${gz(cy)}은 사주로는 입춘인 ${ip(cy)}부터, 생활에서는 ${sc?`설날인 ${sc}`:'설날'}부터로 봅니다. 그 사이에 태어나는 아기는 두 기준의 띠가 다릅니다.`)
+   ].join('');
+   $('ttiNote').innerHTML=(near?'입춘이 드는 때에서 하루 안에 태어났습니다. '+(r.known?'태어난 시각이 조금만 달라도 사주의 해가 바뀔 수 있습니다. ':'태어난 시간을 몰라 낮 12시로 보았으니 사주의 해가 바로 옆 해일 수도 있습니다. '):'')+'생활 속 띠는 흔히 설날에, 사주 명리는 입춘에 해가 바뀌는 것으로 봅니다. 이 페이지의 풀이는 모두 입춘 기준입니다. 어느 한쪽이 틀린 것이 아니라 쓰임이 다른 것이니 재미·참고용으로 봐 주세요.';}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
