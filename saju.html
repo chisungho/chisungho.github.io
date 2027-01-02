@@ -799,6 +799,12 @@ details.ft{border-top:4px solid var(--c);padding-top:0}
       <p class="note" id="ttiNote"></p>
     </div>
     <div class="card">
+      <h2>내 나이와 환갑 <span class="sub">還甲 · 태어난 해가 한 바퀴 돌아오는 때</span></h2>
+      <p class="mini" style="margin:-4px 0 10px">간지는 60년마다 제자리로 돌아옵니다. 지금 내가 그 한 바퀴의 어디쯤 와 있는지, 내 띠의 해와 환갑·칠순은 언제인지 헤아려 봅니다.</p>
+      <div id="nagBox" style="display:grid;gap:8px"></div>
+      <p class="note" id="nagNote"></p>
+    </div>
+    <div class="card">
       <h2>대운 <span class="sub">大運 · 10년 단위</span></h2>
       <p class="mini" id="yunInfo" style="margin:-4px 0 10px"></p>
       <div class="scroll"><div class="luck" id="dayun"></div></div>
@@ -1840,6 +1846,31 @@ function render(r){
     box(`<b>${cy}년 ${tti(cy)}는 언제부터일까요</b> — ${gz(cy)}은 사주로는 입춘인 ${ip(cy)}부터, 생활에서는 ${sc?`설날인 ${sc}`:'설날'}부터로 봅니다. 그 사이에 태어나는 아기는 두 기준의 띠가 다릅니다.`)
    ].join('');
    $('ttiNote').innerHTML=(near?'입춘이 드는 때에서 하루 안에 태어났습니다. '+(r.known?'태어난 시각이 조금만 달라도 사주의 해가 바뀔 수 있습니다. ':'태어난 시간을 몰라 낮 12시로 보았으니 사주의 해가 바로 옆 해일 수도 있습니다. '):'')+'생활 속 띠는 흔히 설날에, 사주 명리는 입춘에 해가 바뀌는 것으로 봅니다. 이 페이지의 풀이는 모두 입춘 기준입니다. 어느 한쪽이 틀린 것이 아니라 쓰임이 다른 것이니 재미·참고용으로 봐 주세요.';}
+
+  {// 내 나이와 환갑 (만 나이·세는 나이, 내 띠의 해, 60년 주기)
+   const box=t=>`<div style="border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.7">${t}</div>`;
+   const ANI=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+   const gi=y=>((y-4)%10+10)%10, zi=y=>((y-4)%12+12)%12, gz=y=>`${GK[gi(y)]}${ZK[zi(y)]}년(${GAN[gi(y)]}${ZHI[zi(y)]})`;
+   const ipU=y=>{const o=Lunar.fromYmd(y,1,1).getJieQiTable()['立春'];return Date.UTC(o.getYear(),o.getMonth()-1,o.getDay(),o.getHour()-8,o.getMinute(),o.getSecond());};
+   const ip=y=>{const d=new Date(ipU(y)+stdOffset(y,2,4)*3600e3);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`;};
+   const by=r.solar.y, bm=r.solar.m, bd=r.solar.d, sy=gi(by)===P.y[0]?by:by-1;
+   const now=new Date(), ny=now.getFullYear(), past=(now.getMonth()+1)*100+now.getDate()>=bm*100+bd;
+   const man=ny-by-(past?0:1), sen=ny-by+1, cy=Date.now()>=ipU(ny)?ny:ny-1, gone=cy-sy;
+   if(man<0){$('nagBox').innerHTML=box('아직 오지 않은 날짜라 나이를 셀 수 없습니다.');$('nagNote').textContent='';}
+   else{
+    const lap=Math.floor(gone/60), pos=gone%60+1, hw=sy+60;
+    let nt=sy+12;while(nt<cy)nt+=12;
+    const MS=[[20,'약관(弱冠)'],[30,'이립(而立)'],[40,'불혹(不惑)'],[50,'지천명(知天命)'],[60,'이순(耳順)'],[61,'환갑(還甲)'],[62,'진갑(進甲)'],[70,'칠순(七旬)·고희(古稀)'],[77,'희수(喜壽)'],[80,'팔순(八旬)'],[88,'미수(米壽)'],[90,'구순(九旬)'],[99,'백수(白壽)']];
+    const nx=MS.filter(m=>by+m[0]-1>ny).slice(0,3), cur=MS.find(m=>m[0]===sen);
+    $('nagBox').innerHTML=[
+     box(`<b>오늘 내 나이</b> — 만 <b>${man}세</b>, 세는 나이로 <b>${sen}세</b>입니다.${cur?` 올해가 ${cur[1]}의 나이입니다.`:''}`),
+     box(`<b>60년 가운데 지금 자리</b> — ${gz(sy)}에 태어나 지금은 ${gz(cy)}입니다. ${lap?`한 바퀴를 ${lap>1?lap+'번 ':''}돌고 새로 시작한 길에서`:'첫 바퀴에서'} <b>${pos===1?'첫 ':pos}번째 해</b>를 지나고 있습니다.`),
+     box(`<b>내 띠의 해</b> — ${nt===cy?`지금이 바로 ${ANI[zi(sy)]}의 해입니다. 다음은 ${nt+12}년 ${gz(nt+12)}입니다.`:`${ANI[zi(sy)]}의 해는 12년마다 옵니다. 다음은 <b>${nt}년 ${gz(nt)}</b>입니다.`} 태어난 해와 지지가 같은 해라 나를 돌아보고 생활을 가다듬기 좋은 때로 봅니다.`),
+     box(`<b>환갑</b> — 태어난 해와 천간·지지가 모두 같은 ${gz(sy)}은 <b>${hw}년 ${ip(hw)}</b> 입춘부터입니다. 환갑 생일은 만 60세가 되는 ${by+60}년에 ${by+60>ny||(by+60===ny&&!past)?'맞습니다':'맞았습니다'}.`),
+     nx.length?box(`<b>다가오는 나이 이름</b> — ${nx.map(m=>`${m[1]} ${m[0]}세 · ${by+m[0]-1}년`).join('<br>')}`):box('<b>나이 이름</b> — 백수(白壽)를 넘긴 귀한 나이입니다. 오래 건강하시기를 바랍니다.')
+    ].join('');
+    $('nagNote').innerHTML='나이 이름은 전통대로 세는 나이(태어나면 한 살, 새해마다 한 살 더함)로 셌고, 양력 생일을 기준으로 합니다. 요즘은 칠순·팔순을 만 나이로 지내는 집도 많습니다. 간지의 해는 입춘에 바뀌는 것으로 보므로 1월과 2월 초에는 달력의 해와 하나 차이가 날 수 있습니다. 재미·참고용으로 봐 주세요.';
+   }}
 
   // 대운
   const y=r.yun, birthY=r.solar.y, nowY=new Date().getFullYear();
